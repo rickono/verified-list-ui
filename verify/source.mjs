@@ -106,17 +106,90 @@ function binding(env, id) {
   return found;
 }
 
+// A binding keeps its declaration's cell identity. Reading its payload uses
+// the invocation's current heap, including writes after closure creation.
+function localValue(found, node, env, cx) {
+  if (found.value?.sort !== "cell") return found.value;
+  if (cx.pure || cx.contract) fail("Owned lexical cells cannot be read by pure callbacks or contracts; capture an immutable primitive snapshot.", node);
+  const read = heap.readCell(cx.unit, getHeap(env, node), found.value.ref);
+  cx.unit.events.push({guard: cx.guard, safe: read.initialized, assume: "true",
+    label: {kind: "owned-cell-tdz", span: {start: node.start, end: node.end}}});
+  return read.value;
+}
+
+function ownedClosure(node, env, cx) {
+  if (cx.contract || cx.pure) fail("Owned function values cannot be created by contracts or pure callbacks.", node);
+  if (cx.loop) fail("Owned-function allocation inside loops requires new induction and is unsupported.", node);
+  if (node.async || node.generator || node.params.length) fail("Owned local functions must be synchronous, non-generator and take zero arguments.", node);
+  const made = heap.freshIdentity(cx.unit, getHeap(env, node));
+  setHeap(env, made.state);
+  cx.unit.events.push({guard: cx.guard, safe: "true", assume: made.facts,
+    label: {kind: "owned-function-alloc", span: {start: node.start, end: node.end}}});
+  const target = {node, env: new Map(env), scope: cx.scope, ref: made.ref, guard: cx.guard};
+  return {sort: "function", kind: "owned", ref: made.ref, present: "true", targets: [target]};
+}
+
+// Each selected original body goes through statements/expression. There is no
+// effect summary to supply: all writes update the same persistent heap.
+function applyOwned(f, node, env, cx) {
+  if (cx.contract || cx.pure) fail("Owned stateful closures cannot be used as pure predicates.", node);
+  if (cx.loop) fail("Owned-function invocation inside loops requires new induction and is unsupported.", node);
+  if (node.arguments.length) fail("Owned local functions take exactly zero arguments.", node);
+  const selected = (target) => and(target.guard, `(= ${f.ref} ${target.ref})`);
+  cx.unit.events.push({guard: cx.guard, safe: and(f.present, or(...f.targets.map(selected))), assume: "true",
+    label: {kind: "owned-not-callable", span: {start: node.callee.start, end: node.callee.end}}});
+  const before = getHeap(env, node), results = [];
+  for (const target of f.targets) {
+    if (cx.ownedStack?.includes(target.node)) fail("Recursive owned-function calls are unsupported.", node);
+    // The preceding safety obligation establishes the sole target before
+    // its body is usable. Multiple alternatives retain their selection paths.
+    const path = f.targets.length === 1 ? cx.guard : and(cx.guard, f.present, selected(target));
+    const inner = new Map(target.env);
+    setHeap(inner, before);
+    if (target.node.id) inner.set(target.node.id.name, {declaration: target.node.id, kind: "self", value: SELF});
+    const scx = {...cx, scope: target.scope, guard: path, ownedCall: true, ownedCells: true,
+      ownedStack: [...(cx.ownedStack ?? []), target.node]};
+    if (target.node.body.type === "BlockStatement") {
+      varBindings(target.node.body, inner, scx);
+      const remaining = scopedStatements(target.node.body.body, [{path, env: inner}], results, scx);
+      for (const r of remaining) results.push({path: r.path, value: data.undef(), heap: getHeap(r.env, node)});
+    } else {
+      const value = expression(target.node.body, inner, scx);
+      if (value.sort === "function") fail("Function-valued returns are unsupported; owned functions cannot escape.", target.node.body);
+      results.push({path, value, heap: getHeap(inner, node)});
+    }
+  }
+  // Undefined is also the continuation placeholder for an unsafe call. Its
+  // ordered callability check must be discharged before any later body facts.
+  let state = before, value = data.undef();
+  for (const r of results.slice().reverse()) {
+    state = heap.join(cx.unit, r.path, r.heap, state, node);
+    value = data.merge(r.path, r.value, value, node);
+  }
+  setHeap(env, state);
+  return value;
+}
+
 function writable(node, env, cx) {
   if (cx.contract) fail("Assignments and updates are unsupported in contracts.", node);
   while (node.type === "ParenthesizedExpression") node = node.expression;
   if (node.type !== "Identifier") fail("Only local scalar bindings can be assigned; heap writes and destructuring are unsupported.", node);
-  const found = binding(env, node);
+  const found = env.get(node.name)?.value?.sort === "cell" ? env.get(node.name) : binding(env, node);
   if (!["let", "var"].includes(found.kind)) fail(`Cannot write ${found.kind} binding ${node.name}; parameter contracts describe entry arguments.`, node);
+  if (found.value.sort === "cell") {
+    if (cx.pure || cx.loop) fail("Owned lexical-cell writes require ordinary non-loop source compilation.", node);
+    const value = localValue(found, node, env, cx);
+    return { name: node.name, found, value };
+  }
   if (!["number", "boolean", "undefined"].includes(found.value.sort)) fail("Array and record bindings retain immutable views; reference assignments are unsupported.", node);
   return { name: node.name, found };
 }
 
-function assign(env, target, value, node) {
+function assign(env, target, value, node, cx) {
+  if (target.found.value.sort === "cell") {
+    setHeap(env, heap.writeCell(cx.unit, getHeap(env, node), target.found.value.ref, value, node));
+    return value;
+  }
   const old = target.found.value;
   if (value.sort === "undefined" && ["number", "boolean"].includes(old.sort)) value = { ...old, present: "false" };
   if (value.sort !== old.sort) fail("Local assignments must preserve the primitive scalar type; type changes are unsupported.", node);
@@ -128,7 +201,7 @@ function joinEnvironment(env, condition, yes, no, node, unit) {
   for (const [name, original] of env) {
     const a = yes.get(name), b = no.get(name);
     if (a === b) continue;
-    if (name === HEAP) { env.set(HEAP, { ...original, value: heap.join(unit, condition, a.value, b.value) }); continue; }
+    if (name === HEAP) { env.set(HEAP, { ...original, value: heap.join(unit, condition, a.value, b.value, node) }); continue; }
     env.set(name, { ...original, value: data.merge(condition, a.value, b.value, node) });
   }
 }
@@ -154,7 +227,7 @@ function every(node, env, cx) {
 }
 
 // Pure numeric predicate values.
-// A function value is never stored, merged, compared or returned. Applications
+// These predicate values are never stored, merged, compared or returned. Applications
 // produce terms plus closed checks; under binders they never become events.
 const FP_SORT = "(_ FloatingPoint 11 53)";
 const { isFunctionType } = data;
@@ -177,7 +250,7 @@ function closure(node, env, cx) {
   if (node.body.type === "BlockStatement") fail("Callbacks are expression-bodied arrows in this slice.", node.body);
   if (node.params.length !== 1) fail("Numeric predicates take one parameter in this slice.", node);
   const params = new Set();
-  const captures = [];
+  const captures = [], capturedEnv = new Map(env);
   for (const p of node.params) {
     if (p.type !== "Identifier" || RESERVED.has(p.name)) fail("Callback parameters need simple, nonreserved names.", p);
     if (params.has(p.name) || env.has(p.name)) fail("Callback parameters cannot shadow other bindings.", p);
@@ -188,8 +261,10 @@ function closure(node, env, cx) {
     const b = binding(env, { type: "Identifier", name, start: node.start, end: node.end });
     if (b.value === SELF) fail("Recursive callbacks are unsupported.", node);
     if (!["const", "parameter"].includes(b.kind)) fail(`Callback captures ${b.kind} binding ${name}; only immutable const/parameter captures are supported.`, node);
-    if (!["number", "boolean", "undefined"].includes(b.value.sort)) fail(`Callback captures ${name}, a ${b.value.sort} reference or function; only number/boolean/undefined captures are supported.`, node);
-    captures.push({ declaration: b.declaration, kind: b.kind, value: b.value });
+    const value = localValue(b, node, env, cx);
+    if (!["number", "boolean", "undefined"].includes(value.sort)) fail(`Callback captures ${name}, a ${value.sort} reference or function; only number/boolean/undefined captures are supported.`, node);
+    capturedEnv.set(name, {...b, value});
+    captures.push({ declaration: b.declaration, kind: b.kind, value });
   }
   const { source, tokens } = cx.scope;
   const arrow = tokens.find((t) => t.start >= (node.params.at(-1)?.end ?? node.start) && t.type.label === "=>");
@@ -203,7 +278,7 @@ function closure(node, env, cx) {
   };
   const complete = annotations.params.every((t) => t !== undefined) && annotations.result !== undefined;
   if (annotations.params.some((t) => t !== undefined && t !== "number") || annotations.result !== undefined && annotations.result !== "boolean") fail("Numeric predicates take one number and return a present boolean.", node);
-  return { sort: "function", kind: "closure", node, env: new Map(env), scope: cx.scope, owner: cx.unit.owner, annotations,
+  return { sort: "function", kind: "closure", node, env: capturedEnv, scope: cx.scope, owner: cx.unit.owner, annotations,
     purity: { kind: "checked", origin: "closure", captures },
     type: complete ? { kind: "function", params: annotations.params, result: annotations.result } : undefined };
 }
@@ -346,7 +421,11 @@ function call(node, env, cx) {
     return specifications.embed(expression(arg, env, cx), node, (safe) => oblige(cx, safe));
   }
   if (env.has(name)) {
-    const local = binding(env, node.callee).value;
+    const local = localValue(env.get(name)?.value?.sort === "cell" ? env.get(name) : binding(env, node.callee), node.callee, env, cx);
+    if (local.kind === "owned") return applyOwned(local, node, env, cx);
+    if (local.sort === "undefined" && cx.ownedCells) {
+      return applyOwned({sort: "function", kind: "owned", present: "false", targets: []}, node, env, cx);
+    }
     if (local.sort === "function" && local !== SELF) return apply(local, node, env, cx);
     fail(local === SELF ? "Recursive calls are unsupported." : `${name} is a local data value, not a top-level function.`, node.callee);
   }
@@ -505,7 +584,10 @@ function expression(node, env, cx) {
   }
   if (node.type === "Identifier") {
     if (env.has(node.name)) {
-      const value = binding(env, node).value;
+      const found = env.get(node.name)?.value?.sort === "cell" ? env.get(node.name) : binding(env, node);
+      const value = localValue(found, node, env, cx);
+      if (cx.ownedCall && heap.isRef(value))
+        fail("Owned closures capture only primitive local state and internal callable cells; collection captures are unsupported.", node);
       if (value === SELF) fail("A named function expression cannot reference itself (recursion is unsupported).", node);
       return value;
     }
@@ -552,6 +634,7 @@ function expression(node, env, cx) {
         const key = p.key.type === "Identifier" ? p.key.name : String(p.key.value);
         if (key === "__proto__") fail("__proto__ is not an ordinary object-literal data field.", p);
         const field = read(p.value);
+        if (field.sort === "function") fail("Function values cannot be stored in record fields.", p.value);
         if (field.sort === "real") fail("Mathematical values cannot be stored in JavaScript records.", p.value);
         value = data.property(value, key, field);
       }
@@ -591,15 +674,16 @@ function expression(node, env, cx) {
     const target = writable(node.left, env, cx);
     if (!["=", "+=", "-=", "*=", "/="].includes(node.operator)) fail(`Unsupported compound assignment ${node.operator}.`, node);
     const right = read(node.right);
-    const value = node.operator === "=" ? right : data.binary(node.operator.slice(0, -1), target.found.value, right, node);
-    return assign(env, target, value, node);
+    const value = node.operator === "=" ? right : data.binary(node.operator.slice(0, -1), target.value ?? target.found.value, right, node);
+    return assign(env, target, value, node, cx);
   }
   if (node.type === "UpdateExpression") {
     const target = writable(node.argument, env, cx);
-    if (target.found.value.sort !== "number") fail("Increment and decrement require numeric local bindings; other coercions are unsupported.", node);
-    const before = data.unary("+", target.found.value, node);
+    const current = target.value ?? target.found.value;
+    if (current.sort !== "number") fail("Increment and decrement require numeric local bindings; other coercions are unsupported.", node);
+    const before = data.unary("+", current, node);
     const after = data.binary(node.operator === "++" ? "+" : "-", before, data.literal(1), node);
-    assign(env, target, after, node);
+    assign(env, target, after, node, cx);
     return node.prefix ? after : before;
   }
   if (node.type === "SequenceExpression") {
@@ -607,7 +691,10 @@ function expression(node, env, cx) {
     for (const child of node.expressions) value = read(child);
     return value;
   }
+  if (node.type === "FunctionExpression" || node.type === "ArrowFunctionExpression" && node.params.length === 0) return ownedClosure(node, env, cx);
   if (node.type === "ArrowFunctionExpression") return closure(node, env, cx);
+  if (node.type === "CallExpression" && !node.optional && ["ArrowFunctionExpression", "FunctionExpression"].includes(strip(node.callee).type))
+    return applyOwned(expression(node.callee, env, cx), node, env, cx);
   if (node.type === "CallExpression" && !node.optional && node.callee.type === "Identifier") return call(node, env, cx);
   if (node.type === "CallExpression" && !node.optional && node.callee.type === "MemberExpression" && !node.callee.computed && !node.callee.optional) {
     const c = node.callee;
@@ -715,28 +802,43 @@ function localName(id) {
   if (id.type !== "Identifier" || LOCAL_RESERVED.has(id.name)) fail("Local declarations need simple, nonreserved names.", id);
 }
 
-function varBindings(node, env) {
+function varBindings(node, env, cx) {
   if (node.type === "VariableDeclaration" && node.kind === "var") {
+    if (cx?.ownedCells) fail("var hoisting with owned lexical cells is unsupported; use let or const.", node);
     for (const d of node.declarations) {
       localName(d.id);
       if (env.has(d.id.name) && env.get(d.id.name).value !== SELF) fail("Repeated var declarations and var redeclarations of parameters are unsupported.", d.id);
       env.set(d.id.name, { declaration: d.id, kind: "var", value: null });
     }
-  } else if (node.type === "BlockStatement") node.body.forEach((n) => varBindings(n, env));
+  } else if (node.type === "BlockStatement") node.body.forEach((n) => varBindings(n, env, cx));
   else if (node.type === "IfStatement") {
-    varBindings(node.consequent, env);
-    if (node.alternate) varBindings(node.alternate, env);
+    varBindings(node.consequent, env, cx);
+    if (node.alternate) varBindings(node.alternate, env, cx);
   }
 }
 
-function lexicalBindings(list, outer, functionBody) {
+function lexicalBindings(list, outer, functionBody, cx) {
   const env = new Map(outer), names = new Set();
   for (const node of list) if (node.type === "VariableDeclaration" && node.kind !== "var") {
     for (const d of node.declarations) {
       localName(d.id);
       if (names.has(d.id.name) || functionBody && env.has(d.id.name) && env.get(d.id.name).value !== SELF) fail("Duplicate local declaration in this scope.", d.id);
       names.add(d.id.name);
-      env.set(d.id.name, { declaration: d.id, kind: node.kind, value: null });
+      let value = null;
+      // Collection views and H predicates keep their existing representation.
+      // Ordinary scalars and zero-argument functions use invocation-owned cells.
+      const init = d.init && strip(d.init);
+      const plainView = ["ArrayExpression", "ObjectExpression"].includes(init?.type)
+        || init?.type === "ArrowFunctionExpression" && init.params.length === 1;
+      if (cx?.ownedCells && !plainView) {
+        if (cx.loop) fail("Lexical-cell allocation inside loops requires new induction and is unsupported.", d);
+        const made = heap.allocCell(cx.unit, getHeap(env, d));
+        setHeap(env, made.state);
+        cx.unit.events.push({guard: cx.guard, safe: "true", assume: made.facts,
+          label: {kind: "owned-cell-alloc", span: {start: d.id.start, end: d.id.end}}});
+        value = {sort: "cell", ref: made.ref};
+      }
+      env.set(d.id.name, { declaration: d.id, kind: node.kind, value });
     }
   }
   return env;
@@ -753,7 +855,7 @@ function restore(outer, inner) {
 
 function scopedStatements(list, states, returns, cx, functionBody = false) {
   return states.flatMap((s) => {
-    const env = lexicalBindings(list, s.env, functionBody);
+    const env = lexicalBindings(list, s.env, functionBody, {...cx, guard: s.path});
     const leave = (v) => ({ path: v.path, env: restore(s.env, v.env) });
     const marks = cx.loop ? [cx.loop.breaks.length, cx.loop.continues.length] : [];
     const out = statements(list, [{ path: s.path, env }], returns, cx).map(leave);
@@ -765,8 +867,8 @@ function scopedStatements(list, states, returns, cx, functionBody = false) {
   });
 }
 
-// Continuations remain disjoint paths. Binding replacement preserves captured
-// values, while scope exit keeps writes to outer declaration identities.
+// Continuations remain disjoint paths. Scalar binding replacement preserves
+// H snapshots; owned closures share cells by declaration identity.
 function statements(list, states, returns, cx) {
   const at = (s) => ({ ...cx, guard: s.path });
   for (const node of list) {
@@ -775,9 +877,9 @@ function statements(list, states, returns, cx) {
     if (!states.length && node.completionFallthrough) continue;
     if (!states.length) fail("Unreachable statements are outside the supported source subset.", node);
     if (node.type === "ReturnStatement") {
-      if (!node.argument) fail("Every path must return a supported value.", node);
+      if (!node.argument && !cx.ownedCall) fail("Every path must return a supported value.", node);
       for (const s of states) {
-        const value = expression(node.argument, s.env, at(s));
+        const value = node.argument ? expression(node.argument, s.env, at(s)) : data.undef();
         if (value.sort === "function") fail("Function-valued returns are unsupported.", node.argument);
         returns.push({ path: s.path, value, heap: s.env.get(HEAP)?.value,
           ...(cx.control ? { exit: node.completionExit, span: { start: node.start, end: node.end } } : {}) });
@@ -797,14 +899,19 @@ function statements(list, states, returns, cx) {
       states = [];
     } else if (node.type === "VariableDeclaration") {
       for (const d of node.declarations) {
-        if (!d.init) fail("Uninitialized local declarations are unsupported; provide an initializer.", d);
-        const assignment = cx.scope.tokens.find((t) => t.start >= d.id.end && t.start < d.init.start && t.value === "=");
-        const annotation = readAnnotation(cx.scope.source.slice(d.id.end, assignment.start), d.id);
+        if (!d.init && (!cx.ownedCells || node.kind !== "let")) fail("Uninitialized local declarations are supported only for owned let cells.", d);
+        const assignment = d.init && cx.scope.tokens.find((t) => t.start >= d.id.end && t.start < d.init.start && t.value === "=");
+        const annotation = readAnnotation(cx.scope.source.slice(d.id.end, assignment?.start ?? d.end), d.id);
         if (annotation !== undefined) cx.scope.validateType(annotation, d.id);
         for (const s of states) {
-          const value = expression(d.init, s.env, at(s));
-          if (value.sort === "function" && node.kind !== "const") fail("Function values can be bound only with const.", d);
-          s.env.set(d.id.name, { declaration: d.id, kind: node.kind, value });
+          const value = d.init ? expression(d.init, s.env, at(s)) : data.undef();
+          const slot = s.env.get(d.id.name);
+          if (slot.value?.sort === "cell") {
+            setHeap(s.env, heap.writeCell(cx.unit, getHeap(s.env, d), slot.value.ref, value, d));
+          } else {
+            if (value.sort === "function" && node.kind !== "const") fail("Function values can be bound only with const.", d);
+            s.env.set(d.id.name, { declaration: d.id, kind: node.kind, value });
+          }
         }
       }
     } else if (node.type === "IfStatement") {
@@ -823,7 +930,7 @@ function statements(list, states, returns, cx) {
     } else if (node.type === "ExpressionStatement") {
       for (const s of states) {
         const value = expression(node.expression, s.env, at(s));
-        if (value.sort === "function") fail("Unused function values are unsupported.", node);
+        if (value.sort === "function" && !(value.kind === "owned" && strip(node.expression).type === "AssignmentExpression")) fail("Unused function values are unsupported.", node);
         if (cx.control && node.completionReturnExpression && !["number", "boolean", "undefined"].includes(value.sort))
           fail("Completion return expressions must be scalar; Promise adoption is unsupported.", node.expression);
       }
@@ -874,7 +981,7 @@ function mergeStates(states, node, unit) {
     for (const [name, b] of env) {
       const a = s.env.get(name);
       if (a === b || a.value === b.value) continue;
-      if (name === HEAP) { env.set(HEAP, { ...b, value: heap.join(unit, s.path, a.value, b.value) }); continue; }
+      if (name === HEAP) { env.set(HEAP, { ...b, value: heap.join(unit, s.path, a.value, b.value, node) }); continue; }
       if (a.value === null || b.value === null || a.declaration !== b.declaration) fail("Loop entry states disagree on a binding.", node);
       env.set(name, { ...b, value: data.merge(s.path, a.value, b.value, node) });
     }
@@ -934,6 +1041,7 @@ function naturalNames(invariants, { candidates, written }, env, cx, mode = "u32"
 }
 
 function loop(node, states, returns, cx) {
+  if (cx.ownedCells) fail("Loops with owned lexical cells or functions require new induction and are unsupported.", node);
   const spec = cx.loops.get(node);
   if (cx.loop) fail("Nested loops are outside this slice.", node);
   if (!spec) fail("This compiler entry does not support loops without parsed contracts.", node);
@@ -944,7 +1052,7 @@ function loop(node, states, returns, cx) {
   const before = mergeStates(states, node, cx.unit);
   const init = node.type === "ForStatement" && node.init
     ? [node.init.type === "VariableDeclaration" ? node.init : { type: "ExpressionStatement", expression: node.init, start: node.init.start, end: node.init.end }] : [];
-  const [entry] = statements(init, [{ path: before.path, env: lexicalBindings(init, before.env, false) }], returns, cx);
+  const [entry] = statements(init, [{ path: before.path, env: lexicalBindings(init, before.env, false, cx) }], returns, cx);
   const written = [...writtenNames([node.test, node.update, node.body])].filter((name) => entry.env.has(name));
   for (const name of written) {
     const b = entry.env.get(name);
@@ -1203,10 +1311,12 @@ function body(h, scope) {
       }
     }
     const returns = [];
-    const cx = { ...spec, contract: h.spec, phase: "body", checks: [], loops: h.loops, ...(h.control ? { control: h.control } : {}) };
+    let ownedCells = false;
+    walk(fn.body, (n) => { if (n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression" && n.params.length === 0) ownedCells = true; });
+    const cx = { ...spec, ownedCells, contract: h.spec, phase: "body", checks: [], loops: h.loops, ...(h.control ? { control: h.control } : {}) };
     if (fn.body.type === "BlockStatement") {
       const bodyEnv = new Map(env);
-      varBindings(fn.body, bodyEnv);
+      varBindings(fn.body, bodyEnv, cx);
       const remaining = scopedStatements(fn.body.body, [{ env: bodyEnv, path: "true" }], returns, cx, true);
       if (remaining.length || !returns.length) fail("Every syntactic path must return a supported value.", fn.body);
     } else {
@@ -1214,6 +1324,7 @@ function body(h, scope) {
       const value = expression(fn.body, bodyEnv, cx);
       returns.push({ path: "true", value, heap: bodyEnv.get(HEAP)?.value });
     }
+    if (ownedCells) heap.loopWrites(entryHeap, [], returns.map((r) => r.heap));
     if (returns.some((r) => r.value.sort === "function")) fail("Function-valued returns are unsupported.", fn.body);
     if (returns.some((r) => r.value.sort === "object" && !heap.isRef(r.value))) fail("Runtime records are returned by reference.", fn.body);
     let result = returns.at(-1).value;
@@ -1222,7 +1333,7 @@ function body(h, scope) {
     env.set("result", { kind: "contract", value: result });
     {
       let final = returns.at(-1).heap;
-      for (const r of returns.slice(0, -1).reverse()) final = heap.join(unit, r.path, r.heap, final);
+      for (const r of returns.slice(0, -1).reverse()) final = heap.join(unit, r.path, r.heap, final, fn.body);
       env.set(HEAP, { declaration: HEAP_DECL, kind: "heap", value: final });
     }
     spec.phase = "ensures";

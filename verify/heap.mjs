@@ -1,7 +1,8 @@
 // Identity-indexed heap with immutable shapes and persistent content versions.
 // Refs are SMT Ints. The shape layer (has / sort tag / nested ref) is one
 // immutable set of UFs, because writes are restricted to existing, required,
-// present primitive fields. Only primitive contents are versioned; every
+// present primitive fields. Internal lexical cells add a closed typed schema.
+// Only contents are versioned; every
 // version is a define-fun over its predecessor, so the encoding stays
 // quantifier free and needs only Int beyond the current theories.
 import { fail } from "./error.mjs";
@@ -10,6 +11,16 @@ import { and, or, not, numberView, bool, literal } from "./data.mjs";
 export const HEAP = Symbol("heap");
 const slotKey = (key) => Buffer.from(key).toString("hex");
 const FP = "(_ FloatingPoint 11 53)";
+// These slots are internal lexical cells, never fields of caller records.
+const CELL = Object.freeze({
+  cellNum: { sort: "number", smt: FP, tag: "1" },
+  cellBool: { sort: "boolean", smt: "Bool", tag: "2" },
+  cellFn: { sort: "function", smt: "Int", tag: "3" },
+  cellTag: { sort: "cell-tag", smt: "Int" },
+  cellInit: { sort: "boolean", smt: "Bool" },
+});
+const cellFn = (state, kind) => state.cells?.[kind] ?? `heap_${kind}0`;
+const cellSlot = (kind) => ({kind, key: `@${kind}`});
 const TAG = { undefined: 0, number: 1, boolean: 2, object: 3, array: 4 };
 const ENCODING = Object.freeze({ arrayKind: 1, tags: TAG,
   kind: "heap_kind", length: "heap_length", element: "heap_element",
@@ -39,7 +50,7 @@ function ownership(state) {
 const isElements = (l) => l.kind === undefined ? l.key === "@elements" : l.kind === "elements";
 const locationKey = (l) => JSON.stringify([l.ref, l.key, l.sort, l.kind]);
 const sameSlot = (a, b) => a.kind === b.kind && a.key === b.key;
-const baseFn = ({kind, key}) => key === undefined
+const baseFn = ({kind, key}) => CELL[kind] ? `heap_${kind}0` : key === undefined
   ? kind === "num" ? `${ENCODING.arrayNum}0` : kind === "bool" ? ENCODING.arrayBool : ENCODING.has
   : kind === "num" ? fieldSymbols(key).numberView : fieldSymbols(key).boolean;
 function provenance(owner, slot, name) {
@@ -61,14 +72,17 @@ function contentVersion(unit, slot, body, change) {
   const locations = change.kind === "join" ? [] : change.locations;
   if (!Array.isArray(locations) || (change.kind !== "join" && !locations.length)) auditError("missing write location");
   for (const l of locations) {
-    if (!l || typeof l.ref !== "string" || !l.ref.trim() || typeof l.key !== "string" || !["number", "boolean"].includes(l.sort)
-      || l.key !== (key ?? "@elements") || (kind !== "has" && kindOf(l.sort) !== kind)
-      || (l.kind !== undefined && l.kind !== (key === undefined ? "elements" : "field"))) auditError("invalid write location for content slot");
+    const cell = CELL[kind];
+    if (!l || typeof l.ref !== "string" || !l.ref.trim() || typeof l.key !== "string"
+      || (cell ? l.sort !== cell.sort || key !== `@${kind}` || l.kind !== "cell"
+        : !["number", "boolean"].includes(l.sort) || (kind !== "has" && kindOf(l.sort) !== kind)
+          || (l.kind !== undefined && l.kind !== (key === undefined ? "elements" : "field")))
+      || l.key !== (key ?? "@elements")) auditError("invalid write location for content slot");
   }
   const name = `heap_${key === undefined ? `array_${kind}` : `${kind}_${slotKey(key)}`}_v${++registry(unit).versions}`;
-  unit.declarations.push(`(define-fun ${name} ((r Int)${key === undefined ? " (i (_ BitVec 32))" : ""}) ${kind === "num" ? FP : "Bool"} ${body})`);
-  owner.versions.set(name, { slot: {...slot}, kind: change.kind, parents: [...change.parents],
-    locations: locations.map((l) => Object.freeze({ref: l.ref, key: l.key, sort: l.sort, kind: key === undefined ? "elements" : "field"})) });
+  unit.declarations.push(`(define-fun ${name} ((r Int)${key === undefined ? " (i (_ BitVec 32))" : ""}) ${CELL[kind]?.smt ?? (kind === "num" ? FP : "Bool")} ${body})`);
+  owner.versions.set(name, { slot: {...slot}, body, kind: change.kind, parents: [...change.parents],
+    locations: locations.map((l) => Object.freeze({ref: l.ref, key: l.key, sort: l.sort, kind: CELL[kind] ? "cell" : key === undefined ? "elements" : "field"})) });
   return name;
 }
 
@@ -239,7 +253,7 @@ export function focus(unit, state, v) {
 function copy(s, unit) {
   const owned = ownership(s);
   if (owned.owner !== ownerFor(unit)) auditError("content update uses a different heap owner");
-  return { role: "current", next: s.next, num: new Map(s.num), bool: new Map(s.bool), array: { ...s.array }, [OWNERSHIP]: owned };
+  return { role: "current", next: s.next, num: new Map(s.num), bool: new Map(s.bool), array: { ...s.array }, ...(s.cells ? {cells: {...s.cells, types: new Map(s.cells.types)}} : {}), [OWNERSHIP]: owned };
 }
 
 // One primitive store; a new content version for one key.
@@ -354,7 +368,7 @@ export function havoc(unit, state, footprint, refResult) {
   return { state: { ...s, role: "summary", next }, facts: `(>= ${next} ${state.next})` };
 }
 
-export function join(unit, c, a, b) {
+export function join(unit, c, a, b, node) {
   if (a === b || c === "true") return a;
   if (c === "false") return b;
   const out = { role: "current", next: ite(c, a.next, b.next), num: new Map(), bool: new Map(), array: {}, [OWNERSHIP]: mergeOwnership(a, b) };
@@ -369,10 +383,20 @@ export function join(unit, c, a, b) {
       out[kind].set(k, fa === fb ? fa : contentVersion(unit, {kind, key: k}, `(ite ${c} (${fa} r) (${fb} r))`, {kind: "join", parents: [fa, fb]}));
     }
   }
+  if (a.cells || b.cells) {
+    out.cells = { types: new Map() };
+    for (const kind of Object.keys(CELL)) {
+      const fa = cellFn(a, kind), fb = cellFn(b, kind);
+      out.cells[kind] = fa === fb ? fa : contentVersion(unit, cellSlot(kind), `(ite ${c} (${fa} r) (${fb} r))`, {kind: "join", parents: [fa, fb]});
+    }
+    for (const ref of new Set([...(a.cells?.types.keys() ?? []), ...(b.cells?.types.keys() ?? [])])) {
+      out.cells.types.set(ref, cellType(a.cells?.types.get(ref), b.cells?.types.get(ref), node));
+    }
+  }
   return out;
 }
 
-export const sameState = (a, b) => a.next === b.next && ["num", "bool", "has"].every((k) => arrayFn(a,k) === arrayFn(b,k)) && ["num", "bool"].every((kind) =>
+export const sameState = (a, b) => a.next === b.next && Object.keys(CELL).every((k) => cellFn(a,k) === cellFn(b,k)) && ["num", "bool", "has"].every((k) => arrayFn(a,k) === arrayFn(b,k)) && ["num", "bool"].every((kind) =>
   new Set([...a[kind].keys(), ...b[kind].keys()]).size === 0 ||
   [...new Set([...a[kind].keys(), ...b[kind].keys()])].every((k) => contentFn(a, kind, k) === contentFn(b, kind, k)));
 
@@ -460,10 +484,12 @@ function slots(state) {
   if (!(state.num instanceof Map) || !(state.bool instanceof Map) || !state.array
     || Object.entries(state.array).some(([k,v]) => !["num", "bool", "has"].includes(k) || typeof v !== "string")
     || [state.num, state.bool].some((map) => [...map].some(([k,v]) => typeof k !== "string" || typeof v !== "string"))) auditError("invalid content maps");
-  return [ ...["num", "bool", "has"].map((kind) => ({kind})),
+  if (state.cells && (!(state.cells.types instanceof Map) || Object.entries(state.cells)
+    .some(([k,v]) => k !== "types" && (!CELL[k] || typeof v !== "string")))) auditError("invalid cell content maps");
+  return [ ...(state.cells ? Object.keys(CELL).map(cellSlot) : []), ...["num", "bool", "has"].map((kind) => ({kind})),
     ...["num", "bool"].flatMap((kind) => [...state[kind].keys()].map((key) => ({kind, key}))) ];
 }
-const atSlot = (state, {kind, key}) => key === undefined ? arrayFn(state, kind) : contentFn(state, kind, key);
+const atSlot = (state, {kind, key}) => CELL[kind] ? cellFn(state, kind) : key === undefined ? arrayFn(state, kind) : contentFn(state, kind, key);
 
 // Inspect actual content roots and all their predecessors, independently of the
 // ownership log. A missing log or an unknown function is never an empty frame.
@@ -524,4 +550,100 @@ export function loopWrites(head, backs, exits = []) {
     }
   }
   return {locations: [...locations.values()], allocated};
+}
+
+
+// The source compiler owns this closed cell schema. Static payload sorts and
+// callable alternatives follow persistent states; contents always come from
+// the audited SMT writer. Undefined does not change an established sort.
+function cellType(a = {sort: "undefined"}, b = {sort: "undefined"}, node) {
+  if (a.sort === "undefined") return b;
+  if (b.sort === "undefined") return a;
+  if (a.sort !== b.sort) fail("Owned local cells must preserve their number, boolean or function payload sort.", node);
+  return a.sort === "function" ? {sort: "function", targets: [...new Set([...a.targets, ...b.targets])]} : a;
+}
+
+function cellSchema(unit) {
+  const reg = registry(unit);
+  if (reg.cells) return;
+  reg.cells = true;
+  for (const [kind, slot] of Object.entries(CELL)) reg.decls.push(`(declare-fun heap_${kind}0 (Int) ${slot.smt})`);
+}
+
+// Shared unbounded allocator: the host's version counter only names terms.
+// It never supplies the identity, which is Int addition over the current next.
+export function freshIdentity(unit, state) {
+  writableState(state);
+  const next = `heap_next_v${++registry(unit).versions}`;
+  unit.declarations.push(`(define-fun ${next} () Int (+ ${state.next} 1))`);
+  registry(unit).allocated = true;
+  return {state: {...state, role: "current", next}, ref: state.next, facts: `(>= ${state.next} 0)`};
+}
+
+function cellStore(unit, state, ref, kind, term, purpose) {
+  const parent = cellFn(state, kind), slot = cellSlot(kind);
+  const name = contentVersion(unit, slot, `(ite (= r ${ref}) ${term} (${parent} r))`,
+    {kind: purpose, parents: [parent], locations: [{ref, key: slot.key, sort: CELL[kind].sort, kind: "cell"}]});
+  const changed = copy(state, unit);
+  changed.cells[kind] = name;
+  return logged(changed, [name]);
+}
+
+export function allocCell(unit, state) {
+  cellSchema(unit);
+  const made = freshIdentity(unit, state);
+  let s = copy(made.state, unit);
+  s.cells ??= {types: new Map()};
+  s.cells.types.set(made.ref, {sort: "undefined"});
+  s = cellStore(unit, s, made.ref, "cellInit", "false", "allocation");
+  s = cellStore(unit, s, made.ref, "cellTag", "0", "allocation");
+  return {...made, state: s};
+}
+
+export function writeCell(unit, state, ref, value, node) {
+  writableState(state);
+  if (!state.cells?.types.has(ref)) auditError("store to an unowned lexical cell");
+  if (!["number", "boolean", "undefined"].includes(value.sort) && !(value.sort === "function" && value.kind === "owned"))
+    fail("Owned cells store only primitive scalars or local owned functions; references and pure callbacks cannot escape into them.", node);
+  const type = cellType(state.cells.types.get(ref), value, node);
+  let s = copy(state, unit);
+  s.cells.types.set(ref, {sort: type.sort, ...(type.sort === "function" ? {targets: type.targets} : {})});
+  const kind = value.sort === "number" ? "cellNum" : value.sort === "boolean" ? "cellBool" : "cellFn";
+  if (value.sort !== "undefined") s = cellStore(unit, s, ref, kind, value.ref ?? value.smt, "write");
+  const tag = value.sort === "undefined" ? "0" : ite(value.present, CELL[kind].tag, "0");
+  s = cellStore(unit, s, ref, "cellTag", tag, "write");
+  s = cellStore(unit, s, ref, "cellInit", "true", "write");
+  registry(unit).writes = true;
+  return s;
+}
+
+// Expand the selected slot's writer-owned definitions when focusing a cell.
+// This is SMT definition substitution (including both join arms), not a second
+// source evaluator. A changed store payload is visible in the postcondition
+// term as well as its persistent declarations and audited write history.
+function cellTerm(unit, state, kind, ref) {
+  const owner = ownerFor(unit), memo = new Map();
+  const expand = (name) => {
+    if (memo.has(name)) return memo.get(name);
+    const p = provenance(owner, cellSlot(kind), name);
+    if (!p) return `(${name} r)`;
+    let body = p.body;
+    for (const parent of p.parents) body = body.replaceAll(`(${parent} r)`, () => expand(parent));
+    memo.set(name, body);
+    return body;
+  };
+  return `(let ((r ${ref})) ${expand(cellFn(state, kind))})`;
+}
+
+export function readCell(unit, state, ref) {
+  const type = state.cells?.types.get(ref);
+  if (!type) auditError("read of an unowned lexical cell");
+  registry(unit).reads = true;
+  const initialized = cellTerm(unit, state, "cellInit", ref);
+  if (type.sort === "undefined") return {value: {sort: "undefined", present: "false"}, initialized};
+  const kind = type.sort === "number" ? "cellNum" : type.sort === "boolean" ? "cellBool" : "cellFn";
+  const present = `(= ${cellTerm(unit, state, "cellTag", ref)} ${CELL[kind].tag})`, payload = cellTerm(unit, state, kind, ref);
+  const value = type.sort === "function" ? {sort: "function", kind: "owned", ref: payload, present, targets: type.targets}
+    : type.sort === "number" ? {...numberView(payload), present} : bool(payload, present);
+  return {value, initialized};
 }
