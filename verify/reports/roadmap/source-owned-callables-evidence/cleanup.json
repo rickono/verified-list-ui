@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-11-15T05:41:37.343684+00:00",
+  "checkout": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98",
+  "implementationHead": "b7e82d12f774d495edc777f85a747727919711c0",
+  "implementationMatchesCommit": true,
+  "packageAndLockMatchParent": true,
+  "dependencyLinkRemoved": true,
+  "temporaryCompilerCopies": [],
+  "ownedProcesses": [],
+  "finishedProcessGroupsChecked": [
+    35697,
+    60505
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "/Users/rick/verification-vibes/artifacts/ready-now/serial-verify.py",
+    "--",
+    "node",
+    "--test",
+    "tests/verify/owned-callables.test.mjs"
+  ],
+  "head": "776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2",
+  "hashes": {
+    "verify/source.mjs": "dd22b15fcc2718901dfce8d5cffc009e26d618141f8645c12c631f163f05656b",
+    "verify/heap.mjs": "f2b67070a0471608acce2b3ad7da40cc3c5e706846630f4b504f4697f777a3b5",
+    "verify/data.mjs": "fc32db734a64fbc182eca5ae9ad11824948c459943aed6e24abb2a3354862be5",
+    "pnpm-lock.yaml": "8a0e19b686e00939f10a597f1a9c3b8ae2c25c1dae10d340cba0a365830afa21",
+    "tests/verify/owned-callables.test.mjs": "46a86713e43769537b02fe4e8c9900bc0862b3f4ab7d6162e9719519da22cbcd"
+  },
+  "elapsedSeconds": 7.118622779846191,
+  "exit": 0
+}

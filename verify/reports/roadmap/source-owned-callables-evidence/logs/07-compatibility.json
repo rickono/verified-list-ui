@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "/Users/rick/verification-vibes/artifacts/ready-now/serial-verify.py",
+    "--",
+    "env",
+    "OWNED_CALLABLE_EVIDENCE=/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/source-owned-callables-evidence",
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/verify/owned-callable-parity.test.mjs"
+  ],
+  "head": "776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2",
+  "hashes": {
+    "verify/source.mjs": "02271373b8b77b4242e33e94235e386f1e7bf5d55e066c687f50a939074e1cf9",
+    "verify/heap.mjs": "053a6312e80573f3e85a2dcabb21395bb52e7fc3cd7d19eb218d67d277b86b69",
+    "verify/data.mjs": "fc32db734a64fbc182eca5ae9ad11824948c459943aed6e24abb2a3354862be5",
+    "pnpm-lock.yaml": "8a0e19b686e00939f10a597f1a9c3b8ae2c25c1dae10d340cba0a365830afa21",
+    "tests/verify/owned-callable-parity.test.mjs": "de50e2c11be077eeb789838eafe191b6e937eb5c8254fe2d9911b541e5ca99c5",
+    "tests/verify/owned-callables.test.mjs": "cd3cd4dade262ced0f390bfef076abfb8c55cd9f5880f5de38988a12f83c10eb",
+    "tests/verify/owned-cell-audit.test.mjs": "4497eb99e2e4582b7f4bb17c788ee1f15848e3ebf2c6ce588cf547a026e661bf"
+  },
+  "elapsedSeconds": 32.51099395751953,
+  "exit": 0
+}

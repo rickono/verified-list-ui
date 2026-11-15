@@ -1,0 +1,406 @@
+{
+  "summary": {
+    "tests": 580,
+    "pass": 562,
+    "fail": 18,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "allNewTestsPassed": true,
+  "newTests": 49,
+  "failures": [
+    {
+      "number": 17,
+      "name": "cold/warm/audit, API default, source/label changes and equivalent-query sharing",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/cache.test.mjs:54:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 52,
+      "name": "out-of-range, fractional, infinite and NaN indices give undefined",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/collections.test.mjs:42:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 75,
+      "name": "empty bodies, all-tail branches and normal fallthrough have compiler-covered terminal exits",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/conditional-completion-grammar.test.mjs:38:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 77,
+      "name": "no-temporal modules preserve ec325c7 compile artifacts, every phase query, full reports and native cuts byte for byte",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/conditional-completion-parity.test.mjs:18:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 79,
+      "name": "native return, suppressed tail, rejection and arbitrary other-entry interference retain action cuts",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/conditional-completion.test.mjs:55:1'",
+      "firstReason": null,
+      "error": "\"Cannot read properties of undefined (reading 'steps')\""
+    },
+    {
+      "number": 87,
+      "name": "the seeded corpus compares accepted semantics and reported witnesses with independent native execution",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/conformance.test.mjs:19:1'",
+      "firstReason": null,
+      "error": "|-"
+    },
+    {
+      "number": 88,
+      "name": "semantic and verdict-policy mutants are detected in isolated verifier copies after passing controls",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/conformance.test.mjs:27:1'",
+      "firstReason": null,
+      "error": "|-"
+    },
+    {
+      "number": 99,
+      "name": "pinned harmonicMean proves total positive-singleton return and reproduces reciprocal-overflow +0 through P",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/harmonic-mean.test.mjs:5:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 9,
+      "name": "fresh-local",
+      "nested": true,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/heap-write-audit.test.mjs:203:33'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 116,
+      "name": "public straightline scenarios agree with independent native execution",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/heap-write-audit.test.mjs:202:1'",
+      "firstReason": null,
+      "error": "'1 subtest failed'"
+    },
+    {
+      "number": 163,
+      "name": "a u32 predecessor initialization retains its -1 sentinel and both zero signs",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/integer-shadows.test.mjs:108:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 177,
+      "name": "a wrong invariant about the local result is an induction gap, not a proof",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/local-result.test.mjs:198:1'",
+      "firstReason": null,
+      "error": "|-"
+    },
+    {
+      "number": 432,
+      "name": "a pinned imported take proves composition, catches a shifted prefix and invalidates a weakened summary",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/remeda-imports.test.mjs:5:1'",
+      "firstReason": "request-timeout",
+      "error": "|-"
+    },
+    {
+      "number": 20,
+      "name": "variants/V18-two-awaits.ts",
+      "nested": true,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/stateful-outcomes.test.mjs:19:49'",
+      "firstReason": null,
+      "error": "|-"
+    },
+    {
+      "number": 506,
+      "name": "six pilots and all corrected judge variants run through production",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/stateful-outcomes.test.mjs:18:1'",
+      "firstReason": null,
+      "error": "'1 subtest failed'"
+    },
+    {
+      "number": 510,
+      "name": "C2a keeps the published K/throw/budget synchronous artifacts, queries, graph hashes and complete reports exact",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/stateful-protocol-regression.test.mjs:15:1'",
+      "firstReason": null,
+      "error": "|-"
+    },
+    {
+      "number": 531,
+      "name": "illegal action types, identities, args/results and outcomes are refused",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/stateful-replay.test.mjs:25:1'",
+      "firstReason": null,
+      "error": "|-"
+    },
+    {
+      "number": 539,
+      "name": "the unchanged Lodash search proves first match, absence, bounds and termination; seeded bugs replay",
+      "nested": false,
+      "location": "'/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/tests/verify/upstream-search.test.mjs:8:1'",
+      "firstReason": null,
+      "error": "|-"
+    }
+  ],
+  "claim": "Broader suite is not green. Reasons reflect raw output; no environment-cause claim.",
+  "newTestResults": [
+    {
+      "status": "ok",
+      "number": 317,
+      "name": "owned-callable extension preserves 776fa71 compile artifacts, every phase query, full reports and native cuts byte for byte"
+    },
+    {
+      "status": "ok",
+      "number": 318,
+      "name": "original source and native behavior: late-assignment"
+    },
+    {
+      "status": "ok",
+      "number": 319,
+      "name": "original source and native behavior: empty-body"
+    },
+    {
+      "status": "ok",
+      "number": 320,
+      "name": "original source and native behavior: changed-body"
+    },
+    {
+      "status": "ok",
+      "number": 321,
+      "name": "original source and native behavior: early-assignment"
+    },
+    {
+      "status": "ok",
+      "number": 322,
+      "name": "original source and native behavior: branch-statements"
+    },
+    {
+      "status": "ok",
+      "number": 323,
+      "name": "original source and native behavior: branch-expression"
+    },
+    {
+      "status": "ok",
+      "number": 324,
+      "name": "original source and native behavior: optional-assignment"
+    },
+    {
+      "status": "ok",
+      "number": 325,
+      "name": "original source and native behavior: declaration-is-undefined"
+    },
+    {
+      "status": "ok",
+      "number": 326,
+      "name": "original source and native behavior: mixed-pure-callback"
+    },
+    {
+      "status": "ok",
+      "number": 327,
+      "name": "original source and native behavior: current-scalar"
+    },
+    {
+      "status": "ok",
+      "number": 328,
+      "name": "original source and native behavior: function-expression"
+    },
+    {
+      "status": "ok",
+      "number": 329,
+      "name": "original source and native behavior: per-invocation"
+    },
+    {
+      "status": "ok",
+      "number": 330,
+      "name": "original source and native behavior: shadowed-declaration"
+    },
+    {
+      "status": "ok",
+      "number": 331,
+      "name": "original source and native behavior: function-local-shadow"
+    },
+    {
+      "status": "ok",
+      "number": 332,
+      "name": "original source and native behavior: shadowed-outer-write"
+    },
+    {
+      "status": "ok",
+      "number": 333,
+      "name": "original source and native behavior: reassignment"
+    },
+    {
+      "status": "ok",
+      "number": 334,
+      "name": "original source and native behavior: identity-one-expression"
+    },
+    {
+      "status": "ok",
+      "number": 335,
+      "name": "original source and native behavior: identity-alias"
+    },
+    {
+      "status": "ok",
+      "number": 336,
+      "name": "original source and native behavior: fp64"
+    },
+    {
+      "status": "ok",
+      "number": 337,
+      "name": "original source and native behavior: undefined-scalar"
+    },
+    {
+      "status": "ok",
+      "number": 338,
+      "name": "body edits change actual postconditions, compiled writes, and replay tokens"
+    },
+    {
+      "status": "ok",
+      "number": 339,
+      "name": "verifyFile compiles the exact ordinary JS fixture"
+    },
+    {
+      "status": "ok",
+      "number": 340,
+      "name": "compiler unit allocates a fresh unbounded Int for each evaluation at one source site"
+    },
+    {
+      "status": "ok",
+      "number": 341,
+      "name": "undefined call and pre-declaration read cannot verify; obligations retain original spans"
+    },
+    {
+      "status": "ok",
+      "number": 342,
+      "name": "ordered original-body calls cannot borrow a later contradictory helper fact"
+    },
+    {
+      "status": "ok",
+      "number": 343,
+      "name": "requires-only feasibility excludes allocation, cells, and later helper facts"
+    },
+    {
+      "status": "ok",
+      "number": 344,
+      "name": "fails closed at an original span: escape-return"
+    },
+    {
+      "status": "ok",
+      "number": 345,
+      "name": "fails closed at an original span: function-arithmetic"
+    },
+    {
+      "status": "ok",
+      "number": 346,
+      "name": "fails closed at an original span: function-coercion"
+    },
+    {
+      "status": "ok",
+      "number": 347,
+      "name": "fails closed at an original span: function-array"
+    },
+    {
+      "status": "ok",
+      "number": 348,
+      "name": "fails closed at an original span: function-field"
+    },
+    {
+      "status": "ok",
+      "number": 349,
+      "name": "fails closed at an original span: function-field-write"
+    },
+    {
+      "status": "ok",
+      "number": 350,
+      "name": "fails closed at an original span: recursion"
+    },
+    {
+      "status": "ok",
+      "number": 351,
+      "name": "fails closed at an original span: async"
+    },
+    {
+      "status": "ok",
+      "number": 352,
+      "name": "fails closed at an original span: bind"
+    },
+    {
+      "status": "ok",
+      "number": 353,
+      "name": "fails closed at an original span: unsupported-called-body"
+    },
+    {
+      "status": "ok",
+      "number": 354,
+      "name": "fails closed at an original span: pure-capture"
+    },
+    {
+      "status": "ok",
+      "number": 355,
+      "name": "fails closed at an original span: mutable-sort"
+    },
+    {
+      "status": "ok",
+      "number": 356,
+      "name": "fails closed at an original span: collection-capture"
+    },
+    {
+      "status": "ok",
+      "number": 357,
+      "name": "owned closures cannot enter H pure callback parameters"
+    },
+    {
+      "status": "ok",
+      "number": 358,
+      "name": "loops with owned allocation or invocation are explicitly unsupported at the source loop"
+    },
+    {
+      "status": "ok",
+      "number": 359,
+      "name": "both unchanged pinned p-event modules remain unsupported at the strict directive"
+    },
+    {
+      "status": "ok",
+      "number": 360,
+      "name": "H immutable primitive snapshots still work beside owned stateful closures"
+    },
+    {
+      "status": "ok",
+      "number": 361,
+      "name": "typed function content uses Int, joins both writes, retains the other cell, and derives exact effects"
+    },
+    {
+      "status": "ok",
+      "number": 362,
+      "name": "unknown, detached, wrong-slot, foreign-owner and rolled-back function content is rejected"
+    },
+    {
+      "status": "ok",
+      "number": 363,
+      "name": "private omission of function-slot write log fails the audit on back edge and return"
+    },
+    {
+      "status": "ok",
+      "number": 364,
+      "name": "private omission of one joined function log cannot hide either branch"
+    },
+    {
+      "status": "ok",
+      "number": 365,
+      "name": "private missing location in the new writer cannot construct a content version"
+    }
+  ],
+  "testedCode": "b7e82d12f774d495edc777f85a747727919711c0"
+}

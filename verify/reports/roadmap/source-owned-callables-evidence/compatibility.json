@@ -1,0 +1,63 @@
+{
+  "prepared": "776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2",
+  "defaults": [
+    "bugs.ts",
+    "callback-bugs.ts",
+    "callbacks.ts",
+    "calls-bugs.ts",
+    "calls.ts",
+    "collections.ts",
+    "heap-bugs.ts",
+    "heap.ts",
+    "loop-gaps.ts",
+    "loops.ts",
+    "valid.ts"
+  ],
+  "stateful": [
+    "pilots/search-env.ts",
+    "pilots/search-gap.ts",
+    "pilots/search-overclaim.ts",
+    "pilots/search-stale.ts",
+    "pilots/search.ts",
+    "variants/V11-rejects.ts",
+    "variants/V18-two-awaits.ts",
+    "variants/V18b-two-awaits-annotated.ts",
+    "variants/V6-inflight-count.ts",
+    "variants/V7-latest-2p53.ts",
+    "variants/V8-second-entry-clear.ts",
+    "variants/V8b-second-entry-reset.ts",
+    "protocols/advisory.ts",
+    "protocols/listeners.ts",
+    "completion/zero",
+    "completion/one",
+    "completion/two",
+    "completion/partial",
+    "completion/saturation",
+    "completion/false"
+  ],
+  "reports": [
+    "record-alias",
+    "array-alias",
+    "call-frame",
+    "join-arms",
+    "short-circuit",
+    "fresh-snapshot",
+    "old-and-presence",
+    "boolean-presence",
+    "fresh-local",
+    "noop-store",
+    "restored-store",
+    "local-result",
+    "element-marker-field",
+    "pilots/search.ts",
+    "variants/V11-rejects.ts",
+    "protocols/listeners.ts",
+    "protocols/advisory.ts",
+    "valid.ts",
+    "bugs.ts"
+  ],
+  "native": [
+    "pilots/search.ts",
+    "variants/V11-rejects.ts"
+  ]
+}

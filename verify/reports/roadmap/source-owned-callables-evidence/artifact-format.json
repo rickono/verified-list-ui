@@ -1,0 +1,12 @@
+{
+  "initialStagedDiffCheck": {
+    "exit": 2,
+    "path": "acceptance/sources/undefined-call.js",
+    "line": 6,
+    "message": "trailing whitespace"
+  },
+  "resolution": "Compressed the exact source bytes. No source or proof hash changed.",
+  "finalStagedDiffCheck": {
+    "exit": 0
+  }
+}

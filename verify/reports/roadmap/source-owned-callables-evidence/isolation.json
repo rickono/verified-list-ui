@@ -1,0 +1,46 @@
+{
+  "sourceSha256": "fcee5d0dcfb56d2fd4a60446d609b034e8799149727bf7c88f24b19050ed3b98",
+  "postSha256": "55eb9a4985984c5aff318b16520c80fe2b11999d8990ac5f2741a5093bae2af3",
+  "report": {
+    "file": "owned/isolation-retained.js",
+    "sha256": "fcee5d0dcfb56d2fd4a60446d609b034e8799149727bf7c88f24b19050ed3b98",
+    "trusted": [
+      "Acorn parser",
+      "Node TypeScript type stripping",
+      "project type and module resolution and source snapshots",
+      "source-to-SMT translation",
+      "exact rational specification replay",
+      "Z3 and its WASM bindings",
+      "unmodified standard Number/Math/Object/Array builtins and prototypes",
+      "JavaScript runtime"
+    ],
+    "modules": [
+      {
+        "file": "owned/isolation-retained.js",
+        "sha256": "fcee5d0dcfb56d2fd4a60446d609b034e8799149727bf7c88f24b19050ed3b98",
+        "imports": []
+      }
+    ],
+    "dependencies": [],
+    "graphSha256": "30b38203a38073ef197d8754792d442a0b0822e605e1de938b6afa2fcd202233",
+    "outcomes": [
+      {
+        "fn": "fixture",
+        "file": "owned/isolation-retained.js",
+        "span": {
+          "start": 18,
+          "end": 300
+        },
+        "line": 2,
+        "column": 1,
+        "assumptions": [],
+        "status": "verified"
+      }
+    ]
+  },
+  "native": [
+    true,
+    true
+  ],
+  "scope": "Local retained captures with no escaping returns or inputs. Not a complete lifecycle factory proof."
+}

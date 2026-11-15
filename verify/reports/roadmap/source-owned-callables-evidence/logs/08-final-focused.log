@@ -1,0 +1,857 @@
+Waiting for the shared solver test lane.
+Acquired the solver test lane.
+TAP version 13
+# (node:29178) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: call-time domain proofs agree with concrete replay checks
+ok 1 - call-time domain proofs agree with concrete replay checks
+  ---
+  duration_ms: 7711.621042
+  type: 'test'
+  ...
+# (node:29240) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the module examples prove a bounded clamp wrapper and a nonempty first-element wrapper
+ok 2 - the module examples prove a bounded clamp wrapper and a nonempty first-element wrapper
+  ---
+  duration_ms: 1655.668584
+  type: 'test'
+  ...
+# Subtest: callers reuse verified scalar contracts through forward references and chains
+ok 3 - callers reuse verified scalar contracts through forward references and chains
+  ---
+  duration_ms: 341.952833
+  type: 'test'
+  ...
+# Subtest: a call must establish the helper's requires before using its ensures
+ok 4 - a call must establish the helper's requires before using its ensures
+  ---
+  duration_ms: 370.810625
+  type: 'test'
+  ...
+# Subtest: branches and short circuits check only calls that execute
+ok 5 - branches and short circuits check only calls that execute
+  ---
+  duration_ms: 437.787167
+  type: 'test'
+  ...
+# Subtest: weak helper contracts are opaque and produce proof gaps rather than false bugs
+ok 6 - weak helper contracts are opaque and produce proof gaps rather than false bugs
+  ---
+  duration_ms: 773.353042
+  type: 'test'
+  ...
+# Subtest: calls in array elements and builtin arguments retain their execution guards
+ok 7 - calls in array elements and builtin arguments retain their execution guards
+  ---
+  duration_ms: 443.420042
+  type: 'test'
+  ...
+# Subtest: slice receivers precede argument calls when selecting an unverified dependency
+ok 8 - slice receivers precede argument calls when selecting an unverified dependency
+  ---
+  duration_ms: 1117.462375
+  type: 'test'
+  ...
+# Subtest: incompatible branch facts cannot erase a caller's failing postcondition
+ok 9 - incompatible branch facts cannot erase a caller's failing postcondition
+  ---
+  duration_ms: 366.54825
+  type: 'test'
+  ...
+# Subtest: nested calls and contradictory helper requirements remain real call violations
+ok 10 - nested calls and contradictory helper requirements remain real call violations
+  ---
+  duration_ms: 371.490042
+  type: 'test'
+  ...
+# Subtest: undefined elements in fresh arrays must meet a dense callee's domain
+ok 11 - undefined elements in fresh arrays must meet a dense callee's domain
+  ---
+  duration_ms: 4662.63175
+  type: 'test'
+  ...
+# Subtest: named function expressions allow data bindings to shadow their private self name
+ok 12 - named function expressions allow data bindings to shadow their private self name
+  ---
+  duration_ms: 289.12825
+  type: 'test'
+  ...
+# Subtest: replay keeps helper, parameter, and private invocation names separate
+ok 13 - replay keeps helper, parameter, and private invocation names separate
+  ---
+  duration_ms: 284.23875
+  type: 'test'
+  ...
+# Subtest: violations inside a helper are attributed to that helper rather than the outer caller
+ok 14 - violations inside a helper are attributed to that helper rather than the outer caller
+  ---
+  duration_ms: 340.852
+  type: 'test'
+  ...
+# Subtest: a failed helper contract cannot support a verified caller or a transitive caller
+ok 15 - a failed helper contract cannot support a verified caller or a transitive caller
+  ---
+  duration_ms: 344.935667
+  type: 'test'
+  ...
+# Subtest: fresh helper arrays retain undefined elements and optional scalar arguments need definedness
+ok 16 - fresh helper arrays retain undefined elements and optional scalar arguments need definedness
+  ---
+  duration_ms: 1393.216375
+  type: 'test'
+  ...
+# Subtest: record arguments establish required own fields and preserve optional results
+ok 17 - record arguments establish required own fields and preserve optional results
+  ---
+  duration_ms: 488.289917
+  type: 'test'
+  ...
+# Subtest: unresolved, recursive, wrong-arity and shadowed calls remain unsupported
+ok 18 - unresolved, recursive, wrong-arity and shadowed calls remain unsupported
+  ---
+  duration_ms: 5.826666
+  type: 'test'
+  ...
+# Subtest: record, boolean, indexed and summary writers have checked location ownership
+ok 19 - record, boolean, indexed and summary writers have checked location ownership
+  ---
+  duration_ms: 4.971834
+  type: 'test'
+  ...
+# Subtest: both symbolic join arms retain record and array ownership; concrete joins select one arm
+ok 20 - both symbolic join arms retain record and array ownership; concrete joins select one arm
+  ---
+  duration_ms: 1.265792
+  type: 'test'
+  ...
+# Subtest: intervals distinguish repeated locations, no-op attempts and restored values from prior writes
+ok 21 - intervals distinguish repeated locations, no-op attempts and restored values from prior writes
+  ---
+  duration_ms: 0.972834
+  type: 'test'
+  ...
+# Subtest: exit writes are audited without flowing into the back-edge frame
+ok 22 - exit writes are audited without flowing into the back-edge frame
+  ---
+  duration_ms: 0.3635
+  type: 'test'
+  ...
+# Subtest: existing fresh allocations are writable while allocation and content changes stay distinct
+ok 23 - existing fresh allocations are writable while allocation and content changes stay distinct
+  ---
+  duration_ms: 1.377166
+  type: 'test'
+  ...
+# Subtest: cutpoints preserve allocator, roles, shape, presence, identity and prior views
+ok 24 - cutpoints preserve allocator, roles, shape, presence, identity and prior views
+  ---
+  duration_ms: 1.226541
+  type: 'test'
+  ...
+# Subtest: unknown versions, owners, missing tracking and heaps outside the interval fail internally
+ok 25 - unknown versions, owners, missing tracking and heaps outside the interval fail internally
+  ---
+  duration_ms: 0.741834
+  type: 'test'
+  ...
+# Subtest: a record named @elements cannot be confused with whole-array contents at a cutpoint
+ok 26 - a record named @elements cannot be confused with whole-array contents at a cutpoint
+  ---
+  duration_ms: 0.34525
+  type: 'test'
+  ...
+# Subtest: private record writer-log omission is detected even for an already-written location
+ok 27 - private record writer-log omission is detected even for an already-written location
+  ---
+  duration_ms: 13.098792
+  type: 'test'
+  ...
+# {"sha256":"23901a5f35eff9bbaa8129fe3332a0cf138ddb8db6ab7c37167d33aa37ce6b68","control":"passed","detected":true}
+# Subtest: private summary writer-log omission is detected at the same audit boundary
+ok 28 - private summary writer-log omission is detected at the same audit boundary
+  ---
+  duration_ms: 5.124625
+  type: 'test'
+  ...
+# {"sha256":"cd6226056acb887e65f4a3c3348b45dbd5ef30960d78891ae40fd32b6c675d6a","control":"passed","detected":true}
+# Subtest: private indexed writer-log omission fails for an existing fresh array
+ok 29 - private indexed writer-log omission fails for an existing fresh array
+  ---
+  duration_ms: 5.054792
+  type: 'test'
+  ...
+# {"sha256":"af42e07d818ab1fc5b5a2e63ee6b56f8ffa321eaa797f74ce285fc9c69ce9c23","control":"passed","detected":true}
+# Subtest: private join-log omission of arm a fails for its concrete target
+ok 30 - private join-log omission of arm a fails for its concrete target
+  ---
+  duration_ms: 5.247375
+  type: 'test'
+  ...
+# {"sha256":"909479dc04f38c0f110ab32fc87e52c9ebec61b9674515a1cb29d058b6257ffe","control":"passed","detected":true}
+# Subtest: private join-log omission of arm b fails for its concrete target
+ok 31 - private join-log omission of arm b fails for its concrete target
+  ---
+  duration_ms: 5.233292
+  type: 'test'
+  ...
+# {"sha256":"f0bc8ef017514ce0545b98ae1b2564af206c749f20494d39b09a25e2fa91863b","control":"passed","detected":true}
+# Subtest: private missing location data cannot construct a new content version
+ok 32 - private missing location data cannot construct a new content version
+  ---
+  duration_ms: 3.5135
+  type: 'test'
+  ...
+# {"sha256":"74c65016b01af07dcb4111c17232e689e62bec390fbb4adc20ceb09a8112fe97","control":"passed","detected":true}
+# Subtest: public straightline scenarios agree with independent native execution
+    # Subtest: record-alias
+    ok 1 - record-alias
+      ---
+      duration_ms: 440.879792
+      type: 'test'
+      ...
+    # Subtest: array-alias
+    ok 2 - array-alias
+      ---
+      duration_ms: 1239.661292
+      type: 'test'
+      ...
+    # Subtest: call-frame
+    ok 3 - call-frame
+      ---
+      duration_ms: 307.193959
+      type: 'test'
+      ...
+    # Subtest: join-arms
+    ok 4 - join-arms
+      ---
+      duration_ms: 308.013166
+      type: 'test'
+      ...
+    # Subtest: short-circuit
+    ok 5 - short-circuit
+      ---
+      duration_ms: 817.978291
+      type: 'test'
+      ...
+    # Subtest: fresh-snapshot
+    ok 6 - fresh-snapshot
+      ---
+      duration_ms: 1275.476667
+      type: 'test'
+      ...
+    # Subtest: old-and-presence
+    ok 7 - old-and-presence
+      ---
+      duration_ms: 300.15225
+      type: 'test'
+      ...
+    # Subtest: boolean-presence
+    ok 8 - boolean-presence
+      ---
+      duration_ms: 1051.807084
+      type: 'test'
+      ...
+    # Subtest: fresh-local
+    ok 9 - fresh-local
+      ---
+      duration_ms: 303.179041
+      type: 'test'
+      ...
+    # Subtest: noop-store
+    ok 10 - noop-store
+      ---
+      duration_ms: 291.228959
+      type: 'test'
+      ...
+    # Subtest: restored-store
+    ok 11 - restored-store
+      ---
+      duration_ms: 293.09425
+      type: 'test'
+      ...
+    # Subtest: local-result
+    ok 12 - local-result
+      ---
+      duration_ms: 271.489583
+      type: 'test'
+      ...
+    # Subtest: element-marker-field
+    ok 13 - element-marker-field
+      ---
+      duration_ms: 280.511333
+      type: 'test'
+      ...
+    1..13
+ok 33 - public straightline scenarios agree with independent native execution
+  ---
+  duration_ms: 7182.318292
+  type: 'test'
+  ...
+# {"id":"record-alias","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":2}
+# {"id":"array-alias","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":2}
+# {"id":"call-frame","outcomes":[{"fn":"set","status":"verified"},{"fn":"f","status":"verified"}],"nativeSamples":2}
+# {"id":"join-arms","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":2}
+# {"id":"short-circuit","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":2}
+# {"id":"fresh-snapshot","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":3}
+# {"id":"old-and-presence","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":3}
+# {"id":"boolean-presence","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":3}
+# {"id":"fresh-local","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":2}
+# {"id":"noop-store","outcomes":[{"fn":"f","status":"counterexample","reason":"frame-write","confirmed":true}],"nativeSamples":2}
+# {"id":"restored-store","outcomes":[{"fn":"f","status":"counterexample","reason":"frame-write","confirmed":true}],"nativeSamples":2}
+# {"id":"local-result","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":3}
+# {"id":"element-marker-field","outcomes":[{"fn":"f","status":"verified"}],"nativeSamples":1}
+# (node:29318) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a real first discarded trial leaves the same ordered queries as starting at the fixed point
+ok 34 - a real first discarded trial leaves the same ordered queries as starting at the fixed point
+  ---
+  duration_ms: 88.214125
+  type: 'test'
+  ...
+# {"trials":[{"events":["invariant-init","callback-fact","call","call","frame-inclusion","invariant-preserve","rank"],"declarations":10,"checks":0,"facts":3,"dependencies":["trial.ts\#positive"],"functions":1,"probes":1,"keys":["x","extra"],"widen":["last"],"grow":1,"returns":0},{"events":["invariant-init","callback-fact","call","call","frame-inclusion","invariant-preserve","rank"],"declarations":13,"checks":0,"facts":3,"dependencies":["trial.ts\#positive"],"functions":1,"probes":1,"keys":["x","extra"],"widen":[],"grow":0,"returns":0}],"committedObligations":["invariant-init","call","frame-inclusion","invariant-preserve","rank"],"queries":5,"committedFacts":3}
+# Subtest: discarded compiler trials cannot publish registry-only fields, roots, assertions or declarations
+ok 35 - discarded compiler trials cannot publish registry-only fields, roots, assertions or declarations
+  ---
+  duration_ms: 44.97825
+  type: 'test'
+  ...
+# Subtest: the heap owner rolls back field boundaries and provenance without reusing version names
+ok 36 - the heap owner rolls back field boundaries and provenance without reusing version names
+  ---
+  duration_ms: 0.689458
+  type: 'test'
+  ...
+# (node:29319) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: K compiler fails closed on record-ownership mutation
+ok 37 - K compiler fails closed on record-ownership mutation
+  ---
+  duration_ms: 113.8475
+  type: 'test'
+  ...
+# {"id":"record-ownership","controls":1,"detected":1,"sha256":"23901a5f35eff9bbaa8129fe3332a0cf138ddb8db6ab7c37167d33aa37ce6b68"}
+# Subtest: K compiler fails closed on array-ownership mutation
+ok 38 - K compiler fails closed on array-ownership mutation
+  ---
+  duration_ms: 54.389542
+  type: 'test'
+  ...
+# {"id":"array-ownership","controls":3,"detected":3,"sha256":"af42e07d818ab1fc5b5a2e63ee6b56f8ffa321eaa797f74ce285fc9c69ce9c23"}
+# Subtest: K compiler fails closed on summary-ownership mutation
+ok 39 - K compiler fails closed on summary-ownership mutation
+  ---
+  duration_ms: 42.734958
+  type: 'test'
+  ...
+# {"id":"summary-ownership","controls":1,"detected":1,"sha256":"cd6226056acb887e65f4a3c3348b45dbd5ef30960d78891ae40fd32b6c675d6a"}
+# Subtest: K compiler fails closed on join-left mutation
+ok 40 - K compiler fails closed on join-left mutation
+  ---
+  duration_ms: 41.830542
+  type: 'test'
+  ...
+# {"id":"join-left","controls":1,"detected":1,"sha256":"909479dc04f38c0f110ab32fc87e52c9ebec61b9674515a1cb29d058b6257ffe"}
+# Subtest: K compiler fails closed on join-right mutation
+ok 41 - K compiler fails closed on join-right mutation
+  ---
+  duration_ms: 39.081084
+  type: 'test'
+  ...
+# {"id":"join-right","controls":1,"detected":1,"sha256":"f0bc8ef017514ce0545b98ae1b2564af206c749f20494d39b09a25e2fa91863b"}
+# Subtest: original source and native behavior: late-assignment
+ok 42 - original source and native behavior: late-assignment
+  ---
+  duration_ms: 320.808875
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: empty-body
+ok 43 - original source and native behavior: empty-body
+  ---
+  duration_ms: 372.852041
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: changed-body
+ok 44 - original source and native behavior: changed-body
+  ---
+  duration_ms: 385.481792
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: early-assignment
+ok 45 - original source and native behavior: early-assignment
+  ---
+  duration_ms: 328.342792
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: branch-statements
+ok 46 - original source and native behavior: branch-statements
+  ---
+  duration_ms: 381.686167
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: branch-expression
+ok 47 - original source and native behavior: branch-expression
+  ---
+  duration_ms: 351.886166
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: optional-assignment
+ok 48 - original source and native behavior: optional-assignment
+  ---
+  duration_ms: 366.698666
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: declaration-is-undefined
+ok 49 - original source and native behavior: declaration-is-undefined
+  ---
+  duration_ms: 298.060958
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: mixed-pure-callback
+ok 50 - original source and native behavior: mixed-pure-callback
+  ---
+  duration_ms: 302.715833
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: current-scalar
+ok 51 - original source and native behavior: current-scalar
+  ---
+  duration_ms: 313.984542
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: function-expression
+ok 52 - original source and native behavior: function-expression
+  ---
+  duration_ms: 318.600542
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: per-invocation
+ok 53 - original source and native behavior: per-invocation
+  ---
+  duration_ms: 401.532
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: shadowed-declaration
+ok 54 - original source and native behavior: shadowed-declaration
+  ---
+  duration_ms: 332.903458
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: function-local-shadow
+ok 55 - original source and native behavior: function-local-shadow
+  ---
+  duration_ms: 328.587125
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: shadowed-outer-write
+ok 56 - original source and native behavior: shadowed-outer-write
+  ---
+  duration_ms: 329.478417
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: reassignment
+ok 57 - original source and native behavior: reassignment
+  ---
+  duration_ms: 377.479916
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: identity-one-expression
+ok 58 - original source and native behavior: identity-one-expression
+  ---
+  duration_ms: 445.765666
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: identity-alias
+ok 59 - original source and native behavior: identity-alias
+  ---
+  duration_ms: 376.546833
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: fp64
+ok 60 - original source and native behavior: fp64
+  ---
+  duration_ms: 368.651125
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: undefined-scalar
+ok 61 - original source and native behavior: undefined-scalar
+  ---
+  duration_ms: 356.940208
+  type: 'test'
+  ...
+# Subtest: body edits change actual postconditions, compiled writes, and replay tokens
+ok 62 - body edits change actual postconditions, compiled writes, and replay tokens
+  ---
+  duration_ms: 2.673958
+  type: 'test'
+  ...
+# Subtest: verifyFile compiles the exact ordinary JS fixture
+ok 63 - verifyFile compiles the exact ordinary JS fixture
+  ---
+  duration_ms: 356.208167
+  type: 'test'
+  ...
+# Subtest: compiler unit allocates a fresh unbounded Int for each evaluation at one source site
+ok 64 - compiler unit allocates a fresh unbounded Int for each evaluation at one source site
+  ---
+  duration_ms: 1.654084
+  type: 'test'
+  ...
+# Subtest: undefined call and pre-declaration read cannot verify; obligations retain original spans
+ok 65 - undefined call and pre-declaration read cannot verify; obligations retain original spans
+  ---
+  duration_ms: 728.864458
+  type: 'test'
+  ...
+# Subtest: ordered original-body calls cannot borrow a later contradictory helper fact
+ok 66 - ordered original-body calls cannot borrow a later contradictory helper fact
+  ---
+  duration_ms: 415.914166
+  type: 'test'
+  ...
+# Subtest: requires-only feasibility excludes allocation, cells, and later helper facts
+ok 67 - requires-only feasibility excludes allocation, cells, and later helper facts
+  ---
+  duration_ms: 1.191458
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: escape-return
+ok 68 - fails closed at an original span: escape-return
+  ---
+  duration_ms: 0.535917
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-arithmetic
+ok 69 - fails closed at an original span: function-arithmetic
+  ---
+  duration_ms: 0.417542
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-coercion
+ok 70 - fails closed at an original span: function-coercion
+  ---
+  duration_ms: 0.297583
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-array
+ok 71 - fails closed at an original span: function-array
+  ---
+  duration_ms: 0.528209
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-field
+ok 72 - fails closed at an original span: function-field
+  ---
+  duration_ms: 0.5385
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-field-write
+ok 73 - fails closed at an original span: function-field-write
+  ---
+  duration_ms: 1.247125
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: recursion
+ok 74 - fails closed at an original span: recursion
+  ---
+  duration_ms: 0.580417
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: async
+ok 75 - fails closed at an original span: async
+  ---
+  duration_ms: 0.316666
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: bind
+ok 76 - fails closed at an original span: bind
+  ---
+  duration_ms: 0.52775
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: unsupported-called-body
+ok 77 - fails closed at an original span: unsupported-called-body
+  ---
+  duration_ms: 0.483458
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: pure-capture
+ok 78 - fails closed at an original span: pure-capture
+  ---
+  duration_ms: 0.48225
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: mutable-sort
+ok 79 - fails closed at an original span: mutable-sort
+  ---
+  duration_ms: 0.523125
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: collection-capture
+ok 80 - fails closed at an original span: collection-capture
+  ---
+  duration_ms: 0.502833
+  type: 'test'
+  ...
+# Subtest: owned closures cannot enter H pure callback parameters
+ok 81 - owned closures cannot enter H pure callback parameters
+  ---
+  duration_ms: 1.164083
+  type: 'test'
+  ...
+# Subtest: loops with owned allocation or invocation are explicitly unsupported at the source loop
+ok 82 - loops with owned allocation or invocation are explicitly unsupported at the source loop
+  ---
+  duration_ms: 2.622458
+  type: 'test'
+  ...
+# Subtest: both unchanged pinned p-event modules remain unsupported at the strict directive
+ok 83 - both unchanged pinned p-event modules remain unsupported at the strict directive
+  ---
+  duration_ms: 4.853208
+  type: 'test'
+  ...
+# Subtest: H immutable primitive snapshots still work beside owned stateful closures
+ok 84 - H immutable primitive snapshots still work beside owned stateful closures
+  ---
+  duration_ms: 355.658833
+  type: 'test'
+  ...
+# Subtest: typed function content uses Int, joins both writes, retains the other cell, and derives exact effects
+ok 85 - typed function content uses Int, joins both writes, retains the other cell, and derives exact effects
+  ---
+  duration_ms: 5.291458
+  type: 'test'
+  ...
+# Subtest: unknown, detached, wrong-slot, foreign-owner and rolled-back function content is rejected
+ok 86 - unknown, detached, wrong-slot, foreign-owner and rolled-back function content is rejected
+  ---
+  duration_ms: 1.245791
+  type: 'test'
+  ...
+# Subtest: private omission of function-slot write log fails the audit on back edge and return
+ok 87 - private omission of function-slot write log fails the audit on back edge and return
+  ---
+  duration_ms: 10.361833
+  type: 'test'
+  ...
+# {"sha256":"596d281b936585fb8ab4b2b13ce59945e5e69f5bc58f2914bda737f48326234e","control":"passed","detected":true}
+# Subtest: private omission of one joined function log cannot hide either branch
+ok 88 - private omission of one joined function log cannot hide either branch
+  ---
+  duration_ms: 5.813625
+  type: 'test'
+  ...
+# {"sha256":"f0bc8ef017514ce0545b98ae1b2564af206c749f20494d39b09a25e2fa91863b","control":"passed","detected":true}
+# Subtest: private missing location in the new writer cannot construct a content version
+ok 89 - private missing location in the new writer cannot construct a content version
+  ---
+  duration_ms: 4.281
+  type: 'test'
+  ...
+# {"sha256":"560d0cb49c68e303c5f3ce56dd910ae0162c36778e4a3036fb498e36a2a64f47","control":"passed","detected":true}
+# (node:29360) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a generic upstream contract proves first-above-threshold through an immutable closure and alias
+ok 90 - a generic upstream contract proves first-above-threshold through an immutable closure and alias
+  ---
+  duration_ms: 5930.482375
+  type: 'test'
+  ...
+# Subtest: predicate types resolve through aliases and captures retain boolean/undefined semantics
+ok 91 - predicate types resolve through aliases and captures retain boolean/undefined semantics
+  ---
+  duration_ms: 252.346416
+  type: 'test'
+  ...
+# Subtest: named NaN and negative-zero callbacks compose without losing numerical identity
+ok 92 - named NaN and negative-zero callbacks compose without losing numerical identity
+  ---
+  duration_ms: 408.812292
+  type: 'test'
+  ...
+# Subtest: distinct predicate applications get distinct results and replay real table witnesses
+ok 93 - distinct predicate applications get distinct results and replay real table witnesses
+  ---
+  duration_ms: 1210.663125
+  type: 'test'
+  ...
+# Subtest: applications inside every stay closed under quantifiers and logical polarity
+ok 94 - applications inside every stay closed under quantifiers and logical polarity
+  ---
+  duration_ms: 866.964042
+  type: 'test'
+  ...
+# Subtest: a callback cannot use its own contradictory fact to prove full-domain admission
+ok 95 - a callback cannot use its own contradictory fact to prove full-domain admission
+  ---
+  duration_ms: 847.005792
+  type: 'test'
+  ...
+# Subtest: a helper's narrow domain inside a closure is checked by direct callback probe replay
+ok 96 - a helper's narrow domain inside a closure is checked by direct callback probe replay
+  ---
+  duration_ms: 498.0345
+  type: 'test'
+  ...
+# Subtest: admission probes match the executing call site, not an unreachable call to the same helper
+ok 97 - admission probes match the executing call site, not an unreachable call to the same helper
+  ---
+  duration_ms: 558.037333
+  type: 'test'
+  ...
+# Subtest: bad named callbacks block callers after replay, including callers of callers
+ok 98 - bad named callbacks block callers after replay, including callers of callers
+  ---
+  duration_ms: 569.860708
+  type: 'test'
+  ...
+# Subtest: import aliases preserve distinct callback identities even when paths sanitize to the same name
+ok 99 - import aliases preserve distinct callback identities even when paths sanitize to the same name
+  ---
+  duration_ms: 555.0695
+  type: 'test'
+  ...
+# Subtest: unsafe direct local closure calls fail explicitly, while typed predicate boundaries replay undefined
+ok 100 - unsafe direct local closure calls fail explicitly, while typed predicate boundaries replay undefined
+  ---
+  duration_ms: 344.930667
+  type: 'test'
+  ...
+# Subtest: unsupported callback captures, signatures, erased syntax and function-value contexts fail closed
+ok 101 - unsupported callback captures, signatures, erased syntax and function-value contexts fail closed
+  ---
+  duration_ms: 12.616709
+  type: 'test'
+  ...
+# Subtest: predicate witness limits do not enter proofs and data-only reports need no table trust
+ok 102 - predicate witness limits do not enter proofs and data-only reports need no table trust
+  ---
+  duration_ms: 334.818375
+  type: 'test'
+  ...
+# Subtest: the CLI serializes tables and reports callback-domain failures without exposing function source
+ok 103 - the CLI serializes tables and reports callback-domain failures without exposing function source
+  ---
+  duration_ms: 1059.970666
+  type: 'test'
+  ...
+# (node:29424) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary TypeScript: bounded doubling and all clamp branches verify
+ok 104 - ordinary TypeScript: bounded doubling and all clamp branches verify
+  ---
+  duration_ms: 703.324125
+  type: 'test'
+  ...
+# Subtest: the user's exact double contract fails on NaN
+ok 105 - the user's exact double contract fails on NaN
+  ---
+  duration_ms: 464.313917
+  type: 'test'
+  ...
+# Subtest: equality alone permits overflow when NaN is excluded
+ok 106 - equality alone permits overflow when NaN is excluded
+  ---
+  duration_ms: 378.127083
+  type: 'test'
+  ...
+# Subtest: finite-result contract finds an actual overflow from a finite input
+ok 107 - finite-result contract finds an actual overflow from a finite input
+  ---
+  duration_ms: 416.939083
+  type: 'test'
+  ...
+# Subtest: a branch bug is confirmed against the original source
+ok 108 - a branch bug is confirmed against the original source
+  ---
+  duration_ms: 599.549292
+  type: 'test'
+  ...
+# Subtest: JavaScript with JSDoc types verifies without rewriting the function
+ok 109 - JavaScript with JSDoc types verifies without rewriting the function
+  ---
+  duration_ms: 392.438833
+  type: 'test'
+  ...
+# Subtest: signed zero survives solving, JSON-safe reporting, and actual replay
+ok 110 - signed zero survives solving, JSON-safe reporting, and actual replay
+  ---
+  duration_ms: 2365.847958
+  type: 'test'
+  ...
+# Subtest: Object.is distinguishes zero signs while numeric equality does not
+ok 111 - Object.is distinguishes zero signs while numeric equality does not
+  ---
+  duration_ms: 373.4815
+  type: 'test'
+  ...
+# Subtest: local constants, nested returns, booleans, and block scopes retain their meaning
+ok 112 - local constants, nested returns, booleans, and block scopes retain their meaning
+  ---
+  duration_ms: 553.319542
+  type: 'test'
+  ...
+# Subtest: internal replay bindings cannot collide with source parameters
+ok 113 - internal replay bindings cannot collide with source parameters
+  ---
+  duration_ms: 379.801958
+  type: 'test'
+  ...
+# Subtest: contradictory requirements are vacuous, never verified
+ok 114 - contradictory requirements are vacuous, never verified
+  ---
+  duration_ms: 326.8735
+  type: 'test'
+  ...
+# Subtest: every supported binary operator agrees with JavaScript on numerical edge cases
+ok 115 - every supported binary operator agrees with JavaScript on numerical edge cases
+  ---
+  duration_ms: 3457.355375
+  type: 'test'
+  ...
+# Subtest: supported numeric builtins agree with JavaScript
+ok 116 - supported numeric builtins agree with JavaScript
+  ---
+  duration_ms: 699.001
+  type: 'test'
+  ...
+# Subtest: unsupported source and specification features fail explicitly
+ok 117 - unsupported source and specification features fail explicitly
+  ---
+  duration_ms: 5.474625
+  type: 'test'
+  ...
+# Subtest: unmodeled top-level execution and missing contracts cannot be silently ignored
+ok 118 - unmodeled top-level execution and missing contracts cannot be silently ignored
+  ---
+  duration_ms: 1.400542
+  type: 'test'
+  ...
+# Subtest: unsupported diagnostics point into the original TypeScript source
+ok 119 - unsupported diagnostics point into the original TypeScript source
+  ---
+  duration_ms: 0.308208
+  type: 'test'
+  ...
+# Subtest: exhausted resource budget is unknown
+ok 120 - exhausted resource budget is unknown
+  ---
+  duration_ms: 0.368417
+  type: 'test'
+  ...
+# Subtest: the CLI exits successfully only for verified files and preserves special values in JSON
+ok 121 - the CLI exits successfully only for verified files and preserves special values in JSON
+  ---
+  duration_ms: 1723.359833
+  type: 'test'
+  ...
+1..121
+# tests 134
+# suites 0
+# pass 134
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65612.112666
