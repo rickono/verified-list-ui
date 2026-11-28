@@ -148,8 +148,11 @@ postcondition proof. The fixes are:
   any function the assigned value carries. Operator operands, conditional
   tests and property names carry nothing.
   A call or construction may invoke anything its callee or arguments may
-  carry, except static calls on `Number`, `Math`, `Object` and `Array`. These
-  only read their arguments and return a boolean or number.
+  carry, except static calls on `Number`, `Math`, `Object` and `Array`. The
+  supported ones only read their arguments and return a boolean or number.
+  Compiling any other static call, such as `Array.from([1], f)`, is
+  unsupported, so in a body that no call selects the graph also skips
+  recursion through it.
 - The graph assumes a call's result carries no function, because compiled code
   rejects function-valued returns. In a body that no call selects, recursion
   through a call result, such as `const f = (() => () => f())();`, is
