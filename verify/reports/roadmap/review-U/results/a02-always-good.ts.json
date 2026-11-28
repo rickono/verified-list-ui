@@ -1,0 +1,186 @@
+{
+ "file": "a02-always-good.ts",
+ "sourceSha256": "a6595a94e07ad6e3856734d2d5f3a68e37917edb467a3e7dfaa349a1eae8f260",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "executableSha256": "2a3fad4e52a8c421cc71543597944e9d86d8313d1b8c8c252ff9ac7f07a993c9",
+ "assumptions": {
+  "numericDomain": "JavaScript binary64 (including NaN, infinities, signed zero and 2^53 identity collisions)",
+  "eventBound": null,
+  "scheduler": "JS run-to-completion; external actions with microtasks drained before the next environment action",
+  "entryCalls": "external only; no entry-to-entry or recursive calls; unboundedly repeated",
+  "activationPool": "unbounded multiset; distinct identities per invocation, unary pending invariants",
+  "initial": {
+   "x": "0"
+  },
+  "environment": [
+   {
+    "op": "op",
+    "params": [],
+    "result": "number",
+    "resolves": [
+     "result >= 0"
+    ],
+    "rejects": "may-reject",
+    "settles": "may-never-settle",
+    "settlementOrder": "any",
+    "settlementCount": "at most once per request",
+    "settlesUse": "not declared; no progress guarantee"
+   }
+  ],
+  "entries": [
+   {
+    "entry": "inc",
+    "params": []
+   }
+  ],
+  "fairness": "none used by safety; settles eventually is recorded only",
+  "unsupported": [
+   "references",
+   "imports",
+   "handlers",
+   "cancellation",
+   "ordering/abort contracts",
+   "entry contracts",
+   "liveness",
+   "pairwise/uniqueness/count induction",
+   "nested awaits",
+   "entry-to-entry calls",
+   "unverified helpers"
+  ],
+  "sha256": "357d2d4d345494d711e8f1f68b87e69a6bc77a21952395fe2b00f9b9cff9739b"
+ },
+ "unitsSha256": "ce6767d7395a89a4484e44857334d1c50533436a01aa01a7a75b9ae9943b396a",
+ "properties": [
+  {
+   "kind": "state",
+   "text": "x >= 0",
+   "span": {
+    "start": 102,
+    "end": 117
+   }
+  },
+  {
+   "kind": "always",
+   "text": "x >= old(x)",
+   "span": {
+    "start": 118,
+    "end": 139
+   }
+  }
+ ],
+ "units": [
+  {
+   "unit": "$init",
+   "kind": "init",
+   "span": {
+    "start": 102,
+    "end": 117
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    {
+     "roots": [],
+     "nodes": {}
+    }
+   ]
+  },
+  {
+   "unit": "inc$0",
+   "kind": "entry",
+   "span": {
+    "start": 170,
+    "end": 180
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "x": [
+         "num",
+         "0000000000000000"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "unit": "inc$1",
+   "kind": "resume",
+   "span": {
+    "start": 211,
+    "end": 221
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    "0000000000000000",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "x": [
+         "num",
+         "0000000000000000"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "unit": "$reject",
+   "kind": "stutter",
+   "span": {
+    "start": 102,
+    "end": 117
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "x": [
+         "num",
+         "0000000000000000"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "status": "verified",
+ "scope": "safety for arbitrary-length sequences and unboundedly many activations under the recorded assumptions"
+}

@@ -1,0 +1,20 @@
+{
+ "file": "c10-loop-safety.ts",
+ "sourceSha256": "4d6d46190e75a920ed035ab1d1677776a01510ee27052e863d182488ff7eb382",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "This compiler entry does not support loops without parsed contracts.",
+ "span": {
+  "start": 51,
+  "end": 99
+ },
+ "line": 3,
+ "column": 25
+}

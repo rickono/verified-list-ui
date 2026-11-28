@@ -1,8 +1,8 @@
 # Source verifier roadmap
 
-Status as of 2026-11-14: R/S/T are integrated. U is ready in PR18 after535/535 hosted tests and a fresh ten-stage model-bound campaign; actual merge pending. V has a pinned native lifecycle regression and a selected source-bridge design, with the first callable-cell compiler unit in progress. W remains open.
+Status as of 2026-11-28: R, S, T and U are integrated in the scoped C1/C2a domain. U landed through PRs #18 and #20: source-linked safety by induction over arbitrary modeled sequences, replay-confirmed counterexample traces and completion conditional on explicit settlement and resumption premises. V has a pinned native lifecycle regression and local closures that own mutable state (PR #19); production admission of the real factory is still unsupported. W remains open.
 
-All prerequisites apply. Integrated nodes refer to their documented first-layer subsets. U can build on the landed stateful safety and explicit-environment foundation; V and W still require maintained real stateful source proofs. Transitively redundant edges are omitted.
+All prerequisites apply. Integrated nodes refer to their documented first-layer subsets. V builds on the landed temporal layer and still requires a maintained real stateful source proof; W requires both Q and V. Transitively redundant edges are omitted.
 
 ```mermaid
 flowchart TD
@@ -23,7 +23,7 @@ flowchart TD
   R["R: Event &amp; lifecycle semantics<br/>integrated"]
   S["S: Async ordering model<br/>integrated"]
   T["T: Environment contracts<br/>integrated"]
-  U["U: Temporal verification<br/>branch-ready"]
+  U["U: Temporal verification<br/>integrated"]
   V["V: Stateful app pilots<br/>PARTIAL"]
   W["W: Existing JS/TS verification"]
   NOW --> A
@@ -86,7 +86,11 @@ C1 is integrated: source-linked scalar await segments use init, step and interfe
 
 ## Stateful protocols and environment contracts
 
-R, S and T are integrated in the documented C1/C2a domain at `a60ae39`. The combined suite passes 510/510, including 8 abort-binding checks; the current-model numerical campaign passes 10 stages. Original native review PASS and proof review ISSUES are preserved with the coordinator's tested correction. [Acceptance, source bindings and limits](../verify/reports/roadmap/RST-landing.md). Conditional completion U and real stateful factory proof V remain open.
+R, S and T are integrated in the documented C1/C2a domain at `a60ae39`. The combined suite passes 510/510, including 8 abort-binding checks; the current-model numerical campaign passes 10 stages. Original native review PASS and proof review ISSUES are preserved with the coordinator's tested correction. [Acceptance, source bindings and limits](../verify/reports/roadmap/RST-landing.md). At that checkpoint, conditional completion U and real stateful factory proof V remained open; U is recorded below.
+
+## Temporal verification
+
+U is integrated in the documented C1/C2a domain at `6cfbb0c`, after conditional completion (PR #18) and source-owned local closures (PR #19). Safety is an induction over arbitrary modeled sequences, counterexamples are replay-confirmed traces, and completion is conditional on explicit settlement and resumption premises. The tested head passes 621/621 tests, 4/4 loop controls and 10 campaign stages; 22 independent review cases are retained. [Acceptance, review and limits](../verify/reports/roadmap/U-landing.md). V (a real stateful factory proof) and W remain open.
 
 ## Original branch results
 
@@ -105,7 +109,7 @@ These counts describe the original isolated branches. D's original partial resul
 [The graph data](verification-roadmap.json) contains the dependency edges, capability requirements, acceptance criteria and branch evidence. The integration baseline is `ff2518cd7494300084f2ab54da71f4d79185e586`.
 
 Ready packages: .
-Branches awaiting integration: U.
+Branches awaiting integration: none.
 
 To regenerate this document after editing the data:
 

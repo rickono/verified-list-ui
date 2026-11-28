@@ -1,0 +1,20 @@
+{
+ "file": "s02-locked.ts",
+ "sourceSha256": "bae4feea46acf7db030d287ec6c573999088634b735569be1026fc5af77f7e83",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "Returns before a later await are outside C1.",
+ "span": {
+  "start": 255,
+  "end": 262
+ },
+ "line": 10,
+ "column": 15
+}

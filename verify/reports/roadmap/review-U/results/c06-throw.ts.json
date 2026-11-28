@@ -1,0 +1,20 @@
+{
+ "file": "c06-throw.ts",
+ "sourceSha256": "223c648eaee794d433da6e0e4bced17f52e87aa96f11266330cf628fb1ef6194",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "Completion supports scalar acyclic segments; adoption and allocation effects are unsupported.",
+ "span": {
+  "start": 276,
+  "end": 292
+ },
+ "line": 11,
+ "column": 20
+}

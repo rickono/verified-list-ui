@@ -1,0 +1,20 @@
+{
+ "file": "c05-loop-forever.ts",
+ "sourceSha256": "ab82ff81a56883cf12bc110cdc6996379c8f38ed750b38f194ea262c1746cb81",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "This compiler entry does not support loops without parsed contracts.",
+ "span": {
+  "start": 259,
+  "end": 282
+ },
+ "line": 11,
+ "column": 3
+}

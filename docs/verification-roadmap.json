@@ -1,8 +1,8 @@
 {
   "title": "From source contracts to verification of existing JS/TS",
-  "asOf": "2026-11-14",
-  "status": "R/S/T are integrated. U is ready in PR18 after535/535 hosted tests and a fresh ten-stage model-bound campaign; actual merge pending. V has a pinned native lifecycle regression and a selected source-bridge design, with the first callable-cell compiler unit in progress. W remains open.",
-  "edgeMeaning": "All prerequisites apply. Integrated nodes refer to their documented first-layer subsets. U can build on the landed stateful safety and explicit-environment foundation; V and W still require maintained real stateful source proofs. Transitively redundant edges are omitted.",
+  "asOf": "2026-11-28",
+  "status": "R, S, T and U are integrated in the scoped C1/C2a domain. U landed through PRs #18 and #20: source-linked safety by induction over arbitrary modeled sequences, replay-confirmed counterexample traces and completion conditional on explicit settlement and resumption premises. V has a pinned native lifecycle regression and local closures that own mutable state (PR #19); production admission of the real factory is still unsupported. W remains open.",
+  "edgeMeaning": "All prerequisites apply. Integrated nodes refer to their documented first-layer subsets. V builds on the landed temporal layer and still requires a maintained real stateful source proof; W requires both Q and V. Transitively redundant edges are omitted.",
   "assumptions": [
     "Properties and environment assumptions are supplied explicitly; this is not automatic proof of arbitrary JavaScript.",
     "Each node is a work package, not an equal-duration task or one person.",
@@ -440,19 +440,20 @@
         "S",
         "T"
       ],
-      "status": "branch_ready",
+      "status": "integrated",
       "extension": true,
       "area": "Transition systems / backend integration",
       "detail": "Translate supported stateful source behavior into transition obligations. Check safety across event sequences and liveness under stated scheduling/fairness assumptions. Choose SMT, induction or model-checking backends by the property.",
       "doneWhen": "Source-linked state properties and counterexample traces are supported without a hidden event-count bound.",
-      "integrated": false,
+      "integrated": true,
       "capabilityDeps": [
         "R",
         "S",
         "T",
         "B"
       ],
-      "workInProgress": "PR18 ready after535/535 hosted tests,4/4 strict loop controls and10/10 current-model campaign stages. Source-owned immutable plans and numeric-preserving frontend snapshots correct prior findings. Native/standards reviewPASS on1f326fd; separate proof delegate rejected, partial finding corrected. Original acceptance unchanged; actual merge pending."
+      "resultSummary": "PRs #18 and #20 add conditional completion with producer-owned compiled plans over the C1 safety induction. Safety uses init, step, reject-stutter and keeps units with no depth, pool or execution count in a proof target. Counterexamples are reported only after native replay. Completion is conditional on per-request settlement premises and a continuing runtime; weak resumption is discharged by the fixed C1 profile.",
+      "integrationAcceptance": "Original doneWhen met within the documented first-layer C1/C2a domain; see U-landing.md. Loops in completion entries, Promise adoption, global leads-to, exact counts and protocol completion remain unsupported."
     },
     {
       "id": "V",
@@ -473,7 +474,7 @@
         "D",
         "P"
       ],
-      "workInProgress": "Historical p-event issue 7 cleanup regression reproduces on unchanged old/fixed source with real p-timeout 1.1.1. Production admission remains unsupported. Two source-bridge design packages are being compared; no corrected-factory proof yet."
+      "workInProgress": "Historical p-event issue 7 cleanup regression reproduces on unchanged old/fixed source with real p-timeout 1.1.1. PR #19 admits local closures that own mutable state. Production admission still needs Promise, CommonJS and closure admission; no corrected-factory proof yet."
     },
     {
       "id": "W",
@@ -833,5 +834,20 @@
     "campaignStages": 10,
     "modelIdentity": "0a6c4292dda0c31b8c9e846f430984758fb9b19e7bc7af6133b1f2b080991e03",
     "report": "../verify/reports/roadmap/RST-landing.md"
+  },
+  "temporalDelivery": {
+    "integrated": true,
+    "mergeCommits": {
+      "PR18": "5fa31096c96ef1a1f0ac6c23d031a52e48c4cd3a",
+      "PR19": "15782b15929332b0e21d53ddcb83e2af14765797",
+      "PR20": "6cfbb0c3d3d89d50595ceafd0103c673904ffdbb"
+    },
+    "testedCode": "862b48499c91012ce76f36b7a08c558720de3171",
+    "tests": 621,
+    "loopControls": 4,
+    "campaignStages": 10,
+    "ciRun": "46180173088 attempt 4",
+    "reviewCases": 22,
+    "report": "../verify/reports/roadmap/U-landing.md"
   }
 }

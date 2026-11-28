@@ -1,0 +1,20 @@
+{
+ "file": "a04-param-reassign.ts",
+ "sourceSha256": "4b9d337c317d7c0b07be01b69c8ef1d2cf61dbda0360ff9c2cb5666968022b65",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "Cannot write parameter binding a; parameter contracts describe entry arguments.",
+ "span": {
+  "start": 143,
+  "end": 144
+ },
+ "line": 7,
+ "column": 3
+}

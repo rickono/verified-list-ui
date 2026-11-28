@@ -1,0 +1,592 @@
+{
+ "file": "c07-arg-viability.ts",
+ "sourceSha256": "c2b392ebb7cfe47d00a5f745a586f288bd27696ccddcdfa31a490515a7fc50ba",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "executableSha256": "ac1ea9b7d21c50980cb66398894ce5f15f5d5cc59d660917108b0dc065a4cdf3",
+ "assumptions": {
+  "numericDomain": "JavaScript binary64 (including NaN, infinities, signed zero and 2^53 identity collisions)",
+  "eventBound": null,
+  "scheduler": "JS run-to-completion; external actions with microtasks drained before the next environment action",
+  "entryCalls": "external only; no entry-to-entry or recursive calls; unboundedly repeated",
+  "activationPool": "unbounded multiset; distinct identities per invocation, unary pending invariants",
+  "initial": {
+   "n": "0"
+  },
+  "environment": [
+   {
+    "op": "op",
+    "params": [
+     {
+      "name": "a",
+      "type": "number"
+     }
+    ],
+    "result": "number",
+    "resolves": [
+     "result > a"
+    ],
+    "rejects": "never-rejects",
+    "settles": "eventually",
+    "settlementOrder": "any",
+    "settlementCount": "at most once per request",
+    "settlesUse": "declared-unused for safety"
+   }
+  ],
+  "entries": [
+   {
+    "entry": "work",
+    "params": [
+     {
+      "name": "a",
+      "type": "number"
+     }
+    ]
+   }
+  ],
+  "fairness": "none used by safety; settles eventually is recorded only",
+  "unsupported": [
+   "references",
+   "imports",
+   "handlers",
+   "cancellation",
+   "ordering/abort contracts",
+   "entry contracts",
+   "pairwise/uniqueness/count induction",
+   "nested awaits",
+   "entry-to-entry calls",
+   "unverified helpers",
+   "temporal goals beyond per-invocation completion"
+  ],
+  "completion": {
+   "goals": [
+    {
+     "entry": "work",
+     "goal": "completes",
+     "span": {
+      "start": 166,
+      "end": 189
+     }
+    }
+   ],
+   "profile": {
+    "kind": "c1-action-cuts",
+    "version": 1,
+    "microtaskMode": "afterEvaluate",
+    "drain": "void 0;",
+    "resumption": "same-action-timed-drain",
+    "arrivals": "arbitrary-between-actions",
+    "eventBound": null,
+    "activationBound": null
+   },
+   "continuingRuntime": "assumed for completion",
+   "declaredEnvironmentCalls": "assumed total for completion",
+   "resumption": "checked only after finite source totality and complete exit correspondence",
+   "settlement": "assumed separately per reached request; no safety use"
+  },
+  "sha256": "5a0bb1e671cf7e0b5718fcc10d1d5041f3be16a666a55506a64c85dda5d383fc"
+ },
+ "unitsSha256": "3fa5183622d0ecc80ded6b18279aad46c736fba4a45a55e9a67955e5eb587c87",
+ "properties": [
+  {
+   "kind": "state",
+   "text": "n >= 0",
+   "span": {
+    "start": 121,
+    "end": 136
+   }
+  }
+ ],
+ "units": [
+  {
+   "unit": "$init",
+   "kind": "init",
+   "span": {
+    "start": 121,
+    "end": 136
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    {
+     "roots": [],
+     "nodes": {}
+    }
+   ]
+  },
+  {
+   "unit": "work$0",
+   "kind": "entry",
+   "span": {
+    "start": 232,
+    "end": 262
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    "0000000000000000",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "n": [
+         "num",
+         "0000000000000000"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "unit": "work$1",
+   "kind": "resume",
+   "span": {
+    "start": 265,
+    "end": 271
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    "9001374808000000",
+    "00145f1020000001",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "n": [
+         "num",
+         "0000000000000000"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "status": "unknown",
+ "scope": "safety for arbitrary-length sequences and unboundedly many activations under the recorded assumptions",
+ "reason": "outcome-viability",
+ "safety": {
+  "status": "verified",
+  "scope": "safety for arbitrary-length sequences and unboundedly many activations under the recorded assumptions",
+  "assumptionsUse": "temporal premises unused"
+ },
+ "completion": {
+  "manifestSha256": "3a898d1e73e412e68830ac9b34f3e281d96fe3ba34ad1893b4030c55e1885a31",
+  "binding": {
+   "sourceSha256": "c2b392ebb7cfe47d00a5f745a586f288bd27696ccddcdfa31a490515a7fc50ba",
+   "executableSha256": "ac1ea9b7d21c50980cb66398894ce5f15f5d5cc59d660917108b0dc065a4cdf3",
+   "assumptionsSha256": "5a0bb1e671cf7e0b5718fcc10d1d5041f3be16a666a55506a64c85dda5d383fc",
+   "safetyUnitsSha256": "3fa5183622d0ecc80ded6b18279aad46c736fba4a45a55e9a67955e5eb587c87",
+   "implementationSha256": "6b4a4ada5cae8ce620020f4d37cc5f75122c184f5197890632e7106b395f7fff",
+   "runtime": "v22.23.1",
+   "rule": "c1-per-invocation-completion-1",
+   "profileSha256": "bbaa22ba80b5121680aa7a8c6657e13a483673cd5e2f8e1d657fed2a4f4c5e45",
+   "goalsSha256": "859f47f12c39c519f875921701ca5f63701e51f8df716464d65e831e0c429175"
+  },
+  "closed": true,
+  "profile": {
+   "kind": "c1-action-cuts",
+   "version": 1,
+   "microtaskMode": "afterEvaluate",
+   "drain": "void 0;",
+   "resumption": "same-action-timed-drain",
+   "arrivals": "arbitrary-between-actions",
+   "eventBound": null,
+   "activationBound": null
+  },
+  "obligations": [
+   {
+    "id": "producer",
+    "kind": "producer-ownership",
+    "status": "checked",
+    "rule": "unchanged graph sealed by the source transition producer; same machine and source binding"
+   },
+   {
+    "id": "init",
+    "kind": "init",
+    "status": "discharged",
+    "safetyUnit": "$init",
+    "rule": "initial empty identity support"
+   },
+   {
+    "id": "work$0:safety",
+    "kind": "safety-step",
+    "status": "discharged",
+    "safetyUnit": "work$0"
+   },
+   {
+    "id": "work$0:totality",
+    "kind": "segment-totality",
+    "status": "unresolved",
+    "unit": "work$0",
+    "check": 0,
+    "querySha256": "943a46b1b72c28fbf8f360a4e599c9d1e10a2f449b6ed3cd06b3bf588f828df5"
+   },
+   {
+    "id": "work$0:exits",
+    "kind": "source-exit-coverage",
+    "status": "checked",
+    "entry": "work",
+    "segment": 0,
+    "action": "call",
+    "sourceSpan": {
+     "start": 197,
+     "end": 273
+    },
+    "sourceSha256": "c2b392ebb7cfe47d00a5f745a586f288bd27696ccddcdfa31a490515a7fc50ba"
+   },
+   {
+    "id": "work$0:terminal",
+    "kind": "terminal-equivalence",
+    "status": "checked",
+    "rule": "zero iff post-terminal; every live source location is positive"
+   },
+   {
+    "id": "work$0:creation",
+    "kind": "creation",
+    "status": "checked",
+    "rule": "fresh invocation; positive birth ordinal; call executes first segment"
+   },
+   {
+    "id": "work$0:0:own-progress",
+    "kind": "own-progress",
+    "status": "unresolved",
+    "unit": "work$0",
+    "check": 1,
+    "sourceExit": {
+     "kind": "waiting",
+     "span": {
+      "start": 232,
+      "end": 262
+     },
+     "path": "true",
+     "rankBefore": "2",
+     "rankAfter": "1"
+    },
+    "querySha256": "943a46b1b72c28fbf8f360a4e599c9d1e10a2f449b6ed3cd06b3bf588f828df5"
+   },
+   {
+    "id": "work$0:0:rank-nonnegative",
+    "kind": "rank-nonnegative",
+    "status": "unresolved",
+    "unit": "work$0",
+    "check": 2,
+    "sourceExit": {
+     "kind": "waiting",
+     "span": {
+      "start": 232,
+      "end": 262
+     },
+     "path": "true",
+     "rankBefore": "2",
+     "rankAfter": "1"
+    },
+    "querySha256": "943a46b1b72c28fbf8f360a4e599c9d1e10a2f449b6ed3cd06b3bf588f828df5"
+   },
+   {
+    "id": "work$0:0:outcome-viability",
+    "kind": "outcome-viability",
+    "status": "unresolved",
+    "unit": "work$0",
+    "check": 3,
+    "sourceExit": {
+     "kind": "waiting",
+     "span": {
+      "start": 232,
+      "end": 262
+     },
+     "path": "true",
+     "rankBefore": "2",
+     "rankAfter": "1"
+    },
+    "querySha256": "943a46b1b72c28fbf8f360a4e599c9d1e10a2f449b6ed3cd06b3bf588f828df5"
+   },
+   {
+    "id": "work$1:safety",
+    "kind": "safety-step",
+    "status": "discharged",
+    "safetyUnit": "work$1"
+   },
+   {
+    "id": "work$1:totality",
+    "kind": "segment-totality",
+    "status": "discharged",
+    "unit": "work$1",
+    "check": 0,
+    "querySha256": "f173b9df2bf2200f199cb31a7f5da42cce12962be1721761191338948d925b67"
+   },
+   {
+    "id": "work$1:exits",
+    "kind": "source-exit-coverage",
+    "status": "checked",
+    "entry": "work",
+    "segment": 1,
+    "action": "resolve",
+    "sourceSpan": {
+     "start": 197,
+     "end": 273
+    },
+    "sourceSha256": "c2b392ebb7cfe47d00a5f745a586f288bd27696ccddcdfa31a490515a7fc50ba"
+   },
+   {
+    "id": "work$1:terminal",
+    "kind": "terminal-equivalence",
+    "status": "checked",
+    "rule": "zero iff post-terminal; every live source location is positive"
+   },
+   {
+    "id": "work$1:deletion",
+    "kind": "deletion",
+    "status": "checked",
+    "rule": "only actor reaches terminal; other identities remain live"
+   },
+   {
+    "id": "work$1:0:own-progress",
+    "kind": "own-progress",
+    "status": "discharged",
+    "unit": "work$1",
+    "check": 1,
+    "sourceExit": {
+     "kind": "fallthrough",
+     "span": {
+      "start": 265,
+      "end": 271
+     },
+     "path": "true",
+     "rankBefore": "1",
+     "rankAfter": "0"
+    },
+    "querySha256": "f173b9df2bf2200f199cb31a7f5da42cce12962be1721761191338948d925b67"
+   },
+   {
+    "id": "work$1:0:rank-nonnegative",
+    "kind": "rank-nonnegative",
+    "status": "discharged",
+    "unit": "work$1",
+    "check": 2,
+    "sourceExit": {
+     "kind": "fallthrough",
+     "span": {
+      "start": 265,
+      "end": 271
+     },
+     "path": "true",
+     "rankBefore": "1",
+     "rankAfter": "0"
+    },
+    "querySha256": "f173b9df2bf2200f199cb31a7f5da42cce12962be1721761191338948d925b67"
+   },
+   {
+    "id": "work$0:observes:work:0:alias",
+    "kind": "identity-alias",
+    "status": "checked",
+    "cases": [
+     "distinct actor: frame"
+    ],
+    "rule": "allocation is fresh relative to every existing identity"
+   },
+   {
+    "id": "work$0:observes:work:0:nonincrease",
+    "kind": "interference-nonincrease",
+    "status": "checked",
+    "unit": "work$0",
+    "observed": {
+     "entry": "work",
+     "site": 0,
+     "rank": "1"
+    },
+    "rule": "distinct-identity frame: body writes scalar cells/actor locals; only actor control changes",
+    "aliases": "work$0:observes:work:0:alias"
+   },
+   {
+    "id": "work$1:observes:work:0:alias",
+    "kind": "identity-alias",
+    "status": "checked",
+    "cases": [
+     "same actor: own progress",
+     "distinct actor: frame"
+    ],
+    "rule": "request belongs to exactly one invocation; at most one settlement"
+   },
+   {
+    "id": "work$1:observes:work:0:nonincrease",
+    "kind": "interference-nonincrease",
+    "status": "checked",
+    "unit": "work$1",
+    "observed": {
+     "entry": "work",
+     "site": 0,
+     "rank": "1"
+    },
+    "rule": "distinct-identity frame: body writes scalar cells/actor locals; only actor control changes",
+    "aliases": "work$1:observes:work:0:alias"
+   },
+   {
+    "id": "work$0:keeps:work:0",
+    "kind": "pending-keeps",
+    "status": "checked",
+    "rule": "empty conjunction; no pending premise"
+   },
+   {
+    "id": "work$1:keeps:work:0",
+    "kind": "pending-keeps",
+    "status": "checked",
+    "rule": "empty conjunction; no pending premise"
+   },
+   {
+    "id": "profile",
+    "kind": "profile-correspondence",
+    "status": "checked",
+    "profile": {
+     "kind": "c1-action-cuts",
+     "version": 1,
+     "microtaskMode": "afterEvaluate",
+     "drain": "void 0;",
+     "resumption": "same-action-timed-drain",
+     "arrivals": "arbitrary-between-actions",
+     "eventBound": null,
+     "activationBound": null
+    },
+    "rule": "finite total source segments; native settlement and timed microtask drain are the same C1 action"
+   }
+  ],
+  "units": [
+   {
+    "unit": "work$0",
+    "querySha256": "943a46b1b72c28fbf8f360a4e599c9d1e10a2f449b6ed3cd06b3bf588f828df5",
+    "status": "counterexample",
+    "witness": [
+     "0",
+     "7ff8000000000041",
+     {
+      "roots": [
+       "0"
+      ],
+      "nodes": {
+       "0": {
+        "kind": "object",
+        "fields": {
+         "n": [
+          "num",
+          "0800000000000042"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "label": {
+     "kind": "outcome-viability",
+     "span": {
+      "start": 232,
+      "end": 262
+     },
+     "exit": 0
+    }
+   },
+   {
+    "unit": "work$1",
+    "querySha256": "f173b9df2bf2200f199cb31a7f5da42cce12962be1721761191338948d925b67",
+    "status": "verified",
+    "witness": [
+     "0",
+     "9001374808000000",
+     "00145f1020000001",
+     {
+      "roots": [
+       "0"
+      ],
+      "nodes": {
+       "0": {
+        "kind": "object",
+        "fields": {
+         "n": [
+          "num",
+          "0000000000000000"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "goals": [
+   {
+    "entry": "work",
+    "goal": "completes",
+    "span": {
+     "start": 166,
+     "end": 189
+    },
+    "status": "unknown",
+    "reason": "outcome-viability",
+    "scope": "each invocation returns normally (including suppressed writes) or reaches declared environment rejection",
+    "rank": {
+     "domain": "exact source-control integers",
+     "birth": "2",
+     "waiting": [
+      "1"
+     ],
+     "terminal": "0"
+    },
+    "assumptions": [
+     {
+      "kind": "per-reached-request-settlement",
+      "op": "op",
+      "classification": "assumed-unused",
+      "declared": true,
+      "scope": "each reached request occurrence, not operation-kind fairness"
+     },
+     {
+      "kind": "continuing-runtime",
+      "classification": "assumed-unused"
+     },
+     {
+      "kind": "total-declared-environment-calls",
+      "classification": "assumed-unused"
+     },
+     {
+      "kind": "weak-resumption",
+      "classification": "missing",
+      "requested": true,
+      "profileSha256": "bbaa22ba80b5121680aa7a8c6657e13a483673cd5e2f8e1d657fed2a4f4c5e45"
+     }
+    ],
+    "nativeConfirmed": false
+   }
+  ],
+  "nativeConfirmed": false,
+  "trusted": [
+   "finite-control completion rule and source/identity frame checker",
+   "compiler exit/definedness coverage",
+   "C1 native action and timed-drain correspondence",
+   "Z3 including quantified outcome viability"
+  ],
+  "limitations": [
+   "no checked infinite-word realizability",
+   "no global draining/success/commit/count theorem",
+   "protocol temporal mode unsupported"
+  ]
+ }
+}
