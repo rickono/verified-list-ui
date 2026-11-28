@@ -1,0 +1,12 @@
+{
+  "head": "776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2",
+  "baselineAncestor": "32bd5b260aa116ca88642a1479bed8d3fc447f4b",
+  "judgment": "56527cf90eac07d7d8ba664e7ebad0cad666a60d:verify/reports/roadmap/judgment-p-event-source/judgment.md",
+  "candidate": "69b1eedf990a894395618d69154a69bdeadbf5fc:verify/reports/roadmap/candidate-p-event-codex/",
+  "initialCompileProbe": {
+    "dependencyLink": "/Users/rick/verification-vibes/node_modules",
+    "exit": 1,
+    "error": "ERR_MODULE_NOT_FOUND: Cannot find package 'acorn' imported from verify/source.mjs",
+    "resolution": "Replaced the temporary link with /Users/rick/verification-vibes/verified-list-ui/node_modules; acorn 8.19.0 and z3-solver 5.3.3. No installs or external writes."
+  }
+}

@@ -80,8 +80,9 @@ export const undef = () => ({ sort: "undefined", present: "false" });
 const isReference = (v) => v.sort === "array" || v.sort === "object";
 const isRef = (v) => ["object", "array"].includes(v?.sort) && typeof v.ref === "string";
 const FP = "(_ FloatingPoint 11 53)";
-// Function values: {sort:"function", kind:"symbol"|"closure"|"named", type?}.
-// They are immutable, never stored, merged, compared or returned.
+// H pure predicates: {sort:"function", kind:"symbol"|"closure"|"named", type?}.
+// They are never stored, merged, compared or returned. Internal owned functions
+// use kind:"owned", native Int identity, and no pure-predicate certificate.
 export const isFunctionType = (t) => !!t && typeof t === "object" && t.kind === "function";
 export const sameSignature = (a, b) => a.params.length === b.params.length && a.params.every((p, i) => p === b.params[i]) && a.result === b.result;
 const noFunctions = (v, node, what) => { if (v.sort === "function") fail(`Function values cannot be ${what}; pass them directly as call arguments.`, node); };
@@ -144,6 +145,13 @@ function joinType(a, b, node) {
 export function merge(c, a, b, node) {
   if (c === "true") return a;
   if (c === "false") return b;
+  if (a.kind === "owned" || b.kind === "owned") {
+    if (a.sort === "undefined") a = {...b, present: "false"};
+    if (b.sort === "undefined") b = {...a, present: "false"};
+    if (a.kind !== "owned" || b.kind !== "owned") fail("Owned functions can merge only with owned functions or undefined.", node);
+    return {sort: "function", kind: "owned", ref: ite(c, a.ref, b.ref), present: ite(c, a.present, b.present),
+      targets: [...new Set([...a.targets, ...b.targets])]};
+  }
   if (a.sort === "function" || b.sort === "function") fail("Conditional merges of function values are unsupported.", node);
   if (a.sort === "undefined" && ["number", "boolean"].includes(b.sort)) a = { ...b, present: "false" };
   if (b.sort === "undefined" && ["number", "boolean"].includes(a.sort)) b = { ...a, present: "false" };
@@ -190,6 +198,15 @@ export function merge(c, a, b, node) {
 }
 
 function equal(a, b, sameValue, node) {
+  if (a.kind === "owned" || b.kind === "owned") {
+    const owned = (v) => v.kind === "owned";
+    if (a.sort === "function" && !owned(a) || b.sort === "function" && !owned(b)) fail("Pure predicates have no native identity encoding.", node);
+    const payload = owned(a) && owned(b) ? `(= ${a.ref} ${b.ref})` : "false";
+    // Arrays and objects are always present; they are never an owned function.
+    const present = (v) => isReference(v) ? "true" : v.present;
+    if (present(a) === undefined || present(b) === undefined) fail("This comparison with an owned function is unsupported.", node);
+    return bool(or(and(not(present(a)), not(present(b))), and(present(a), present(b), payload)));
+  }
   if (a.sort === "function" || b.sort === "function") fail("Function identity is not modeled; compare results instead.", node);
   // G heap slice: record identity is ref equality; a record is never a primitive.
   if (isRef(a) && isRef(b)) return bool(`(= ${a.ref} ${b.ref})`);
@@ -563,6 +580,7 @@ export function argument(type, v, node, fresh) {
   const wrong = () => fail(`This argument does not have the parameter's data type ${JSON.stringify(type)}.`, node);
   if (isFunctionType(type)) {
     if (v.sort !== "function") return wrong();
+    if (v.kind === "owned") fail("Owned stateful closures cannot be passed as pure callbacks.", node);
     // Closures take the contextual type; annotations must agree with it.
     if (v.kind === "closure") {
       const ann = v.annotations;

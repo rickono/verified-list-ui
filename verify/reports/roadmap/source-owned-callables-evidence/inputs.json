@@ -1,0 +1,46 @@
+{
+  "initialHead": "776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2",
+  "testedImplementationHead": "b7e82d12f774d495edc777f85a747727919711c0",
+  "node": "v22.23.1",
+  "dependencies": {
+    "acorn": "8.19.0",
+    "z3-solver": "5.3.3",
+    "typescript": "7.0.2"
+  },
+  "files": {
+    "/Users/rick/verification-vibes/artifacts/roadmap-20261113/common.md": "2f27742571e001ea3eeaa9e00e952bf36506bd68bb225e03f55102d6b8fa758c",
+    "/Users/rick/verification-vibes/artifacts/roadmap-20261113/p-event-source-selection.md": "90b828bc4c4759834a2ac4c19d2e5e8593a9e00024535858f069bb7a1079b893"
+  },
+  "gitInputs": [
+    {
+      "commit": "56527cf90eac07d7d8ba664e7ebad0cad666a60d",
+      "path": "verify/reports/roadmap/judgment-p-event-source/judgment.md",
+      "sha256": "e2f1b6d4cabdaea007441918cd67dd78682e778f55e67a0a2ab03f5a4357ebca"
+    },
+    {
+      "commit": "69b1eedf990a894395618d69154a69bdeadbf5fc",
+      "path": "verify/reports/roadmap/candidate-p-event-codex/design.md",
+      "sha256": "60b8b31a06e621c41e1b2b25f3b6cbff399157ac035b0515e48648aabe894dda"
+    },
+    {
+      "commit": "69b1eedf990a894395618d69154a69bdeadbf5fc",
+      "path": "verify/reports/roadmap/candidate-p-event-codex/implementation-contract.md",
+      "sha256": "29452e761171d594fa2c04acec8ba8da0bbb9f48dfb0be6c7e235641dac554f5"
+    },
+    {
+      "commit": "69b1eedf990a894395618d69154a69bdeadbf5fc",
+      "path": "verify/reports/roadmap/candidate-p-event-codex/evidence.md",
+      "sha256": "a71426994598d2b11dd4fd44a4eba293ad841179bc7f9861625a75584acd772e"
+    },
+    {
+      "commit": "69b1eedf990a894395618d69154a69bdeadbf5fc",
+      "path": "verify/reports/roadmap/candidate-p-event-codex/prototype/producer.mjs",
+      "sha256": "810aefb3cfe46596dcb5a0f7709ff0fd32634532ae81d7d62518faac54994299"
+    },
+    {
+      "commit": "69b1eedf990a894395618d69154a69bdeadbf5fc",
+      "path": "verify/reports/roadmap/candidate-p-event-codex/evidence/run-01/extension.patch",
+      "sha256": "e23404490921802a870a321740ec90e8eb53dfe28c8c52cd442bbfe67aca5e8a"
+    }
+  ]
+}

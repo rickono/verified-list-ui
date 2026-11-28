@@ -1,0 +1,142 @@
+Waiting for the shared solver test lane.
+Acquired the solver test lane.
+{
+  "cases": [
+    {
+      "id": "late-assignment",
+      "postSha256": "285dd19d511ac047790f210afdc2b6486ea3da116c5a18fcd3dbc4565104e57e",
+      "status": "verified"
+    },
+    {
+      "id": "empty-body",
+      "postSha256": "45db9cfe611dea8dd09dff6b04e4f94beea8c8f770f1b68f17a5e37ae5ada7c6",
+      "status": "counterexample"
+    },
+    {
+      "id": "changed-body",
+      "postSha256": "12d9b9bfec1566c6d4d48d80a475f89f5e087e89da3a2b8ba3a70057d2caa929",
+      "status": "counterexample"
+    },
+    {
+      "id": "early-assignment",
+      "postSha256": "81ec27a14cd15aab7b3bd4525d684b47da039aa63c9ac1b3e8828103f216e9a4",
+      "status": "verified"
+    },
+    {
+      "id": "branch-statements",
+      "postSha256": "403d4331dbf956868e4192f15a4dd8ce81cc7e8412ef6b143bd9d5af489a76b5",
+      "status": "verified"
+    },
+    {
+      "id": "branch-expression",
+      "postSha256": "90323a57801750cda2002fc6c2c85708d24d354d374dd2c1ef33c9cb28575d5e",
+      "status": "verified"
+    },
+    {
+      "id": "optional-assignment",
+      "postSha256": "7d640ac10d1fc3c90d50d034300e9596bd62a5eddbcb73494cde03fdaa8ebedf",
+      "status": "verified"
+    },
+    {
+      "id": "declaration-is-undefined",
+      "postSha256": "fb0de76915d38bced77b3e1871ca91af8cee091f04cc090b9a76f162903448b7",
+      "status": "verified"
+    },
+    {
+      "id": "mixed-pure-callback",
+      "postSha256": "da5dc9061cdb582fea3040f08fcd0c258516a408b2afe6932d0461d24b1d4f29",
+      "status": "verified"
+    },
+    {
+      "id": "current-scalar",
+      "postSha256": "54dd78cece48860bba44571ac400cd3dcbaf6aa74dba86cb797b8e738379968e",
+      "status": "verified"
+    },
+    {
+      "id": "function-expression",
+      "postSha256": "285dd19d511ac047790f210afdc2b6486ea3da116c5a18fcd3dbc4565104e57e",
+      "status": "verified"
+    },
+    {
+      "id": "per-invocation",
+      "postSha256": "a740ded653c780c23364ac154835ee2503a34a3744fe3c19c085cac627609766",
+      "status": "verified"
+    },
+    {
+      "id": "shadowed-declaration",
+      "postSha256": "cf38cd62b727345e74fe6f2c326b7d1f8630971996c0ff352f1777b0ef81b7d0",
+      "status": "verified"
+    },
+    {
+      "id": "function-local-shadow",
+      "postSha256": "3436db147885ae9f9f67abc712ce639b891ad81f3846e43c9d7197814a06d1fc",
+      "status": "verified"
+    },
+    {
+      "id": "shadowed-outer-write",
+      "postSha256": "87dee305433360c545abcc0366764f777038a827a57c0288832d20206f39f402",
+      "status": "verified"
+    },
+    {
+      "id": "reassignment",
+      "postSha256": "00a81c258912461b56541e4929932fb175e610a006f4d4b567b38b9e86d32bb8",
+      "status": "verified"
+    },
+    {
+      "id": "identity-one-expression",
+      "postSha256": "6d5970a67e06c9f3a68da785a618e0fe0caf0136756c1ef2096c565247c9b5ff",
+      "status": "verified"
+    },
+    {
+      "id": "identity-alias",
+      "postSha256": "d15614cbfdad8868dda94f9b05207d8da3024ac61c7595f45a0d21c94f6e91b7",
+      "status": "verified"
+    },
+    {
+      "id": "fp64",
+      "postSha256": "fbaafe27c20514d40adc6049b3d5fe4905faec14c24168864bd46dbc34a53306",
+      "status": "verified"
+    },
+    {
+      "id": "undefined-scalar",
+      "postSha256": "71a0dc35aaaad8bda130bc61786b75b0a4c46667b54653be7a1a15da25911b60",
+      "status": "verified"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "undefined-call",
+      "status": "unknown",
+      "native": {
+        "name": "TypeError",
+        "message": "cancel is not a function"
+      }
+    },
+    {
+      "id": "pre-declaration",
+      "status": "unknown",
+      "native": {
+        "name": "ReferenceError",
+        "message": "Cannot access 'x' before initialization"
+      }
+    }
+  ],
+  "pins": [
+    {
+      "sourceSha256": "ce6a001c40f13395cdb87a322c16e3a19f086498d74adadc4e89167f59a5affd",
+      "status": "unsupported",
+      "span": {
+        "start": 0,
+        "end": 13
+      }
+    },
+    {
+      "sourceSha256": "5a8c58248377106a9591233c97c17a521812c742ded80e22f2842ccf141364d4",
+      "status": "unsupported",
+      "span": {
+        "start": 0,
+        "end": 13
+      }
+    }
+  ]
+}

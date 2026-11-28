@@ -1,0 +1,246 @@
+Waiting for the shared solver test lane.
+Acquired the solver test lane.
+TAP version 13
+# Subtest: original source and native behavior: late-assignment
+ok 1 - original source and native behavior: late-assignment
+  ---
+  duration_ms: 226.400083
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: empty-body
+ok 2 - original source and native behavior: empty-body
+  ---
+  duration_ms: 219.079541
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: changed-body
+ok 3 - original source and native behavior: changed-body
+  ---
+  duration_ms: 232.15175
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: early-assignment
+ok 4 - original source and native behavior: early-assignment
+  ---
+  duration_ms: 181.396208
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: branch-statements
+ok 5 - original source and native behavior: branch-statements
+  ---
+  duration_ms: 212.726541
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: branch-expression
+ok 6 - original source and native behavior: branch-expression
+  ---
+  duration_ms: 189.339458
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: optional-assignment
+ok 7 - original source and native behavior: optional-assignment
+  ---
+  duration_ms: 198.080209
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: current-scalar
+ok 8 - original source and native behavior: current-scalar
+  ---
+  duration_ms: 169.855875
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: function-expression
+ok 9 - original source and native behavior: function-expression
+  ---
+  duration_ms: 176.694917
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: per-invocation
+ok 10 - original source and native behavior: per-invocation
+  ---
+  duration_ms: 359.995583
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: shadowed-declaration
+ok 11 - original source and native behavior: shadowed-declaration
+  ---
+  duration_ms: 2045.470166
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: shadowed-outer-write
+ok 12 - original source and native behavior: shadowed-outer-write
+  ---
+  duration_ms: 192.26475
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: reassignment
+ok 13 - original source and native behavior: reassignment
+  ---
+  duration_ms: 184.919584
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: identity-one-expression
+ok 14 - original source and native behavior: identity-one-expression
+  ---
+  duration_ms: 334.49975
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: identity-alias
+ok 15 - original source and native behavior: identity-alias
+  ---
+  duration_ms: 206.548417
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: fp64
+ok 16 - original source and native behavior: fp64
+  ---
+  duration_ms: 251.675625
+  type: 'test'
+  ...
+# Subtest: original source and native behavior: undefined-scalar
+ok 17 - original source and native behavior: undefined-scalar
+  ---
+  duration_ms: 187.569167
+  type: 'test'
+  ...
+# Subtest: body edits change actual postconditions, compiled writes, and replay tokens
+ok 18 - body edits change actual postconditions, compiled writes, and replay tokens
+  ---
+  duration_ms: 1.81325
+  type: 'test'
+  ...
+# Subtest: verifyFile compiles the exact ordinary JS fixture
+ok 19 - verifyFile compiles the exact ordinary JS fixture
+  ---
+  duration_ms: 222.403667
+  type: 'test'
+  ...
+# Subtest: compiler unit allocates a fresh unbounded Int for each evaluation at one source site
+ok 20 - compiler unit allocates a fresh unbounded Int for each evaluation at one source site
+  ---
+  duration_ms: 1.340875
+  type: 'test'
+  ...
+# Subtest: undefined call and pre-declaration read cannot verify; obligations retain original spans
+ok 21 - undefined call and pre-declaration read cannot verify; obligations retain original spans
+  ---
+  duration_ms: 458.278583
+  type: 'test'
+  ...
+# Subtest: ordered original-body calls cannot borrow a later contradictory helper fact
+ok 22 - ordered original-body calls cannot borrow a later contradictory helper fact
+  ---
+  duration_ms: 516.623541
+  type: 'test'
+  ...
+# Subtest: requires-only feasibility excludes allocation, cells, and later helper facts
+ok 23 - requires-only feasibility excludes allocation, cells, and later helper facts
+  ---
+  duration_ms: 3.414167
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: escape-return
+ok 24 - fails closed at an original span: escape-return
+  ---
+  duration_ms: 1.119917
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-arithmetic
+ok 25 - fails closed at an original span: function-arithmetic
+  ---
+  duration_ms: 0.958084
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-coercion
+ok 26 - fails closed at an original span: function-coercion
+  ---
+  duration_ms: 1.013541
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-array
+ok 27 - fails closed at an original span: function-array
+  ---
+  duration_ms: 0.575166
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-field
+ok 28 - fails closed at an original span: function-field
+  ---
+  duration_ms: 1.321958
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: function-field-write
+ok 29 - fails closed at an original span: function-field-write
+  ---
+  duration_ms: 2.541042
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: recursion
+ok 30 - fails closed at an original span: recursion
+  ---
+  duration_ms: 1.525958
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: async
+ok 31 - fails closed at an original span: async
+  ---
+  duration_ms: 2.292917
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: bind
+ok 32 - fails closed at an original span: bind
+  ---
+  duration_ms: 8.158833
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: unsupported-called-body
+ok 33 - fails closed at an original span: unsupported-called-body
+  ---
+  duration_ms: 5.80925
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: pure-capture
+ok 34 - fails closed at an original span: pure-capture
+  ---
+  duration_ms: 9.659958
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: mutable-sort
+ok 35 - fails closed at an original span: mutable-sort
+  ---
+  duration_ms: 5.805416
+  type: 'test'
+  ...
+# Subtest: fails closed at an original span: collection-capture
+ok 36 - fails closed at an original span: collection-capture
+  ---
+  duration_ms: 1.71975
+  type: 'test'
+  ...
+# Subtest: owned closures cannot enter H pure callback parameters
+ok 37 - owned closures cannot enter H pure callback parameters
+  ---
+  duration_ms: 8.352833
+  type: 'test'
+  ...
+# Subtest: loops with owned allocation or invocation are explicitly unsupported at the source loop
+ok 38 - loops with owned allocation or invocation are explicitly unsupported at the source loop
+  ---
+  duration_ms: 4.387958
+  type: 'test'
+  ...
+# Subtest: both unchanged pinned p-event modules remain unsupported at the strict directive
+ok 39 - both unchanged pinned p-event modules remain unsupported at the strict directive
+  ---
+  duration_ms: 7.142167
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6971.314333

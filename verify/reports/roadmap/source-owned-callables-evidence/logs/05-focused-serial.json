@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "/Users/rick/verification-vibes/artifacts/ready-now/serial-verify.py",
+    "--",
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/verify/owned-callables.test.mjs",
+    "tests/verify/owned-cell-audit.test.mjs",
+    "tests/verify/heap-write-audit.test.mjs",
+    "tests/verify/predicates.test.mjs",
+    "tests/verify/calls.test.mjs",
+    "tests/verify/source.test.mjs",
+    "tests/verify/loop-trials.test.mjs",
+    "tests/verify/mutating-loop-audit.test.mjs",
+    "tests/verify/call-domains.test.mjs"
+  ],
+  "head": "776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2",
+  "hashes": {
+    "verify/source.mjs": "bf3018af5fddd4eaa7723bd79ea31f8643b85abdd84cf3fd732eaf471f31a11e",
+    "verify/heap.mjs": "9726e305d59cdf2d96b72cd2f97d517b2e0b5100f4aec56e81082f71264a4f6c",
+    "verify/data.mjs": "fc32db734a64fbc182eca5ae9ad11824948c459943aed6e24abb2a3354862be5",
+    "pnpm-lock.yaml": "8a0e19b686e00939f10a597f1a9c3b8ae2c25c1dae10d340cba0a365830afa21",
+    "tests/verify/owned-callables.test.mjs": "46a86713e43769537b02fe4e8c9900bc0862b3f4ab7d6162e9719519da22cbcd",
+    "tests/verify/owned-cell-audit.test.mjs": "4497eb99e2e4582b7f4bb17c788ee1f15848e3ebf2c6ce588cf547a026e661bf"
+  },
+  "elapsedSeconds": 1692.5059869289398,
+  "exit": 1
+}

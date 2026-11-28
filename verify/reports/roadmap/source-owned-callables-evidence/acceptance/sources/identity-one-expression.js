@@ -1,0 +1,2 @@
+// ensures result
+function fixture(){let slot; let first; let second; const evaluate=()=>{slot=()=>0;}; evaluate(); first=slot; evaluate(); second=slot; return first !== second && first === first && Object.is(second,second);}

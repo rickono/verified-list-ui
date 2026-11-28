@@ -1,0 +1,20 @@
+[
+  {
+    "name": "control",
+    "heapSha256": "cea3bbebb674ab6cb2d47ed0245210ac2371362482cc4c47e70bae98c2b19b90",
+    "sourceSha256": "c9e9c1e334554dd27422fe6f39614fa2bfae5c3ecc8d586c89d024bee165f020",
+    "result": {
+      "status": "compiled",
+      "postSha256": "285dd19d511ac047790f210afdc2b6486ea3da116c5a18fcd3dbc4565104e57e"
+    }
+  },
+  {
+    "name": "missing-function-log",
+    "heapSha256": "925c12661a47724f6185c0bc94d4f901eea621e3ab2de368ea779a89defda95c",
+    "sourceSha256": "c9e9c1e334554dd27422fe6f39614fa2bfae5c3ecc8d586c89d024bee165f020",
+    "result": {
+      "status": "rejected",
+      "message": "Heap write audit: missing ownership for heap_cellFn_4063656c6c466e_v16"
+    }
+  }
+]

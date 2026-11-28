@@ -1,0 +1,1351 @@
+{
+  "head": "b7e82d12f774d495edc777f85a747727919711c0",
+  "rows": [
+    {
+      "id": "late-assignment",
+      "sourceSha256": "a0d6abeb67ca728995ad0a36d7476ea123c0c275724f36405efa9a801aface5c",
+      "postSha256": "285dd19d511ac047790f210afdc2b6486ea3da116c5a18fcd3dbc4565104e57e",
+      "querySha256": "8534a9b397aa0d78306f971c894723019ac5c17a4d777c4a0c1d8a595235373c",
+      "executableSha256": "169fa0cc21d38ab03a4e0fbfbdeeaad5ca0470bb991e47e09b375f9bff496165",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/late-assignment.js",
+        "sha256": "a0d6abeb67ca728995ad0a36d7476ea123c0c275724f36405efa9a801aface5c",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/late-assignment.js",
+            "sha256": "a0d6abeb67ca728995ad0a36d7476ea123c0c275724f36405efa9a801aface5c",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "f210cecd0d27c10390ae2aab5bf7fa6bb3b4cc7b7386225f4360f0d2d7a6bbe1",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/late-assignment.js",
+            "span": {
+              "start": 24,
+              "end": 152
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 7
+        }
+      ]
+    },
+    {
+      "id": "empty-body",
+      "sourceSha256": "091e3fa61fbedcc92c7b6e5a3219a007a941988d5af460d86a10bfc13628547a",
+      "postSha256": "45db9cfe611dea8dd09dff6b04e4f94beea8c8f770f1b68f17a5e37ae5ada7c6",
+      "querySha256": "d0d278a93c39e7655a18d4d5788551f930d893256dc52c93d4bd880589ad23cb",
+      "executableSha256": "1c510fa866a20d1ecec3cf89d8a8a46bfbe2e942c5f1e59a8961ebda0e4550f5",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/empty-body.js",
+        "sha256": "091e3fa61fbedcc92c7b6e5a3219a007a941988d5af460d86a10bfc13628547a",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/empty-body.js",
+            "sha256": "091e3fa61fbedcc92c7b6e5a3219a007a941988d5af460d86a10bfc13628547a",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "8f992a0cbf1dabccb6c8168f922dbd8fd502242ef8c298cae692e090e3b72a46",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/empty-body.js",
+            "span": {
+              "start": 24,
+              "end": 146
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "counterexample",
+            "inputs": {},
+            "result": "0",
+            "failed": [
+              {
+                "kind": "ensures",
+                "text": "result === 7",
+                "span": {
+                  "start": 11,
+                  "end": 23
+                },
+                "file": "owned/empty-body.js"
+              }
+            ],
+            "confirmed": true
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 0
+        }
+      ]
+    },
+    {
+      "id": "changed-body",
+      "sourceSha256": "5bc65f2a82b3f7a9307790cd853ceb8221673b9f07e8958a7cc5c9cd5fa74df0",
+      "postSha256": "12d9b9bfec1566c6d4d48d80a475f89f5e087e89da3a2b8ba3a70057d2caa929",
+      "querySha256": "5276160012e854079a45f046b14dd0f2b020ca9815efd709e0ad033ff6310745",
+      "executableSha256": "7b77c83e3a5257efee38522f0414b7d85790da1f6c5430b50f9aa4493f812468",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/changed-body.js",
+        "sha256": "5bc65f2a82b3f7a9307790cd853ceb8221673b9f07e8958a7cc5c9cd5fa74df0",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/changed-body.js",
+            "sha256": "5bc65f2a82b3f7a9307790cd853ceb8221673b9f07e8958a7cc5c9cd5fa74df0",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "940586eba64eada0c298e57a4c5ae8078f34f37164713ce9e37668034dd5e9e5",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/changed-body.js",
+            "span": {
+              "start": 24,
+              "end": 152
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "counterexample",
+            "inputs": {},
+            "result": "9",
+            "failed": [
+              {
+                "kind": "ensures",
+                "text": "result === 7",
+                "span": {
+                  "start": 11,
+                  "end": 23
+                },
+                "file": "owned/changed-body.js"
+              }
+            ],
+            "confirmed": true
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 9
+        }
+      ]
+    },
+    {
+      "id": "early-assignment",
+      "sourceSha256": "290cbb6ed52374fc5e6207551080f82efd1dbdf89edad810cd6b99aef2e08395",
+      "postSha256": "81ec27a14cd15aab7b3bd4525d684b47da039aa63c9ac1b3e8828103f216e9a4",
+      "querySha256": "105198df11aaecbfe28444b802b1ef37434e8c9ead8e47770218014997e65d34",
+      "executableSha256": "a6d1d821041efbcb0824480219b299a01cbc64b4b979114c6e546731f9c6bf11",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/early-assignment.js",
+        "sha256": "290cbb6ed52374fc5e6207551080f82efd1dbdf89edad810cd6b99aef2e08395",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/early-assignment.js",
+            "sha256": "290cbb6ed52374fc5e6207551080f82efd1dbdf89edad810cd6b99aef2e08395",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "7bc6501f75ab14fe574879e3417abab99da150808e8dc3bb371f201151acf20a",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/early-assignment.js",
+            "span": {
+              "start": 24,
+              "end": 152
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 7
+        }
+      ]
+    },
+    {
+      "id": "branch-statements",
+      "sourceSha256": "d6b8ed540a8e03eb23f633a5296fbfd18dc64c85c10381058ee15c232e51202b",
+      "postSha256": "403d4331dbf956868e4192f15a4dd8ce81cc7e8412ef6b143bd9d5af489a76b5",
+      "querySha256": "a43e526cae1de89209d1541673fa6ca5f6fd854dad2df952c65a1232a8db77ab",
+      "executableSha256": "c058b46d6cb0c15d719c7daa0b07125cd3adcf8d013ecf89f054f3e702640fb2",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/branch-statements.js",
+        "sha256": "d6b8ed540a8e03eb23f633a5296fbfd18dc64c85c10381058ee15c232e51202b",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/branch-statements.js",
+            "sha256": "d6b8ed540a8e03eb23f633a5296fbfd18dc64c85c10381058ee15c232e51202b",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "8bcbcc46a92e4e9f900b97b7f756ea8191f916df705a92732e7a51f930322ac7",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/branch-statements.js",
+            "span": {
+              "start": 66,
+              "end": 227
+            },
+            "line": 3,
+            "column": 1,
+            "assumptions": [
+              {
+                "kind": "param-type",
+                "name": "choose",
+                "type": "boolean"
+              }
+            ],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [
+            true
+          ],
+          "result": 7
+        },
+        {
+          "args": [
+            false
+          ],
+          "result": 9
+        }
+      ]
+    },
+    {
+      "id": "branch-expression",
+      "sourceSha256": "294023b0b514abf51871fca06e07a9170124bf55188fd2cdb65414c4657d3a1f",
+      "postSha256": "90323a57801750cda2002fc6c2c85708d24d354d374dd2c1ef33c9cb28575d5e",
+      "querySha256": "b59790a5247415d7da894573cb70d5cd4f3f94ba60528d11a6dae5cd2e67cbe3",
+      "executableSha256": "5e24c90c0e074d9b23c149ec86146593d5037ed1887d52a1ee586487a4673b6a",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/branch-expression.js",
+        "sha256": "294023b0b514abf51871fca06e07a9170124bf55188fd2cdb65414c4657d3a1f",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/branch-expression.js",
+            "sha256": "294023b0b514abf51871fca06e07a9170124bf55188fd2cdb65414c4657d3a1f",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "c0371649f9f55973bbc5291882d458d342cedf1c3c4302b940acf93e45a85651",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/branch-expression.js",
+            "span": {
+              "start": 66,
+              "end": 214
+            },
+            "line": 3,
+            "column": 1,
+            "assumptions": [
+              {
+                "kind": "param-type",
+                "name": "choose",
+                "type": "boolean"
+              }
+            ],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [
+            true
+          ],
+          "result": 7
+        },
+        {
+          "args": [
+            false
+          ],
+          "result": 9
+        }
+      ]
+    },
+    {
+      "id": "optional-assignment",
+      "sourceSha256": "e8aa741e9cc1218f29926288c9a5cc6c339154e7f95c80f24eea9f5d543cddf3",
+      "postSha256": "7d640ac10d1fc3c90d50d034300e9596bd62a5eddbcb73494cde03fdaa8ebedf",
+      "querySha256": "43efe5c868e9340b592f8094925517a736195bab8670e059bfe1e781f8c540b0",
+      "executableSha256": "e2198fd6474122cd63e3e8f43abad098d28c899d9b224ba7b856bbb7baa0507b",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/optional-assignment.js",
+        "sha256": "e8aa741e9cc1218f29926288c9a5cc6c339154e7f95c80f24eea9f5d543cddf3",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/optional-assignment.js",
+            "sha256": "e8aa741e9cc1218f29926288c9a5cc6c339154e7f95c80f24eea9f5d543cddf3",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "f0961e3862867b85c8c18800169d3c8fb5c31a9ce9c01dc93b6c6c33fac7ab41",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/optional-assignment.js",
+            "span": {
+              "start": 70,
+              "end": 201
+            },
+            "line": 4,
+            "column": 1,
+            "assumptions": [
+              {
+                "kind": "param-type",
+                "name": "choose",
+                "type": "boolean"
+              },
+              {
+                "kind": "requires",
+                "text": "choose",
+                "span": {
+                  "start": 39,
+                  "end": 45
+                },
+                "file": "owned/optional-assignment.js"
+              }
+            ],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [
+            true
+          ],
+          "result": 7
+        }
+      ]
+    },
+    {
+      "id": "declaration-is-undefined",
+      "sourceSha256": "8ffc762c6dd4860702c0dc68a47725d3bcd1a8a5fa2699c9f5c95c0f2c0faf46",
+      "postSha256": "fb0de76915d38bced77b3e1871ca91af8cee091f04cc090b9a76f162903448b7",
+      "querySha256": "fe42ef88f19e39b7638299b395a674525624d6004ff266c49d4cfb9b2b555a91",
+      "executableSha256": "0d5ad05ae7b94e94151aba20ab50f0f7b3368ba7af7d0618fa651a45aa3fc609",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/declaration-is-undefined.js",
+        "sha256": "8ffc762c6dd4860702c0dc68a47725d3bcd1a8a5fa2699c9f5c95c0f2c0faf46",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/declaration-is-undefined.js",
+            "sha256": "8ffc762c6dd4860702c0dc68a47725d3bcd1a8a5fa2699c9f5c95c0f2c0faf46",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "e783813b3dbe2689b25130e954c54f5c3bab173f62178311159d68f10b5c9fca",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/declaration-is-undefined.js",
+            "span": {
+              "start": 18,
+              "end": 127
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    },
+    {
+      "id": "mixed-pure-callback",
+      "sourceSha256": "5673e1368704fcfa6f1892723930bf201917eb4bb0376128cc0e50604ca4b6cd",
+      "postSha256": "da5dc9061cdb582fea3040f08fcd0c258516a408b2afe6932d0461d24b1d4f29",
+      "querySha256": "465fe54f432799192efb9a2ee6bb3e5948894947e20edad2b69b0529f6dcdddc",
+      "executableSha256": "6fa3898b8b03bfd1725efeb6839b41b0b1176a81a50c5eb3e60b2eb4ef291a03",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/mixed-pure-callback.js",
+        "sha256": "5673e1368704fcfa6f1892723930bf201917eb4bb0376128cc0e50604ca4b6cd",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/mixed-pure-callback.js",
+            "sha256": "5673e1368704fcfa6f1892723930bf201917eb4bb0376128cc0e50604ca4b6cd",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "cba30e850ab513357833cf6d0b4c35c1758c960a06f50f0d14717c972fd265e2",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/mixed-pure-callback.js",
+            "span": {
+              "start": 18,
+              "end": 135
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    },
+    {
+      "id": "current-scalar",
+      "sourceSha256": "cae1d9a8c1c77ec53aed52f287e51b47503eeba5abc703e534c9be5a4e2c931c",
+      "postSha256": "54dd78cece48860bba44571ac400cd3dcbaf6aa74dba86cb797b8e738379968e",
+      "querySha256": "0e06eaea9cbe6fd08d51818e026a745a4eca89c5ed571a5b1d971fa34f24ad4d",
+      "executableSha256": "ed7ddc382ba9d69fa5d566d0a0475b9c9779f50ec78ee20d46fdc9622f1aab17",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/current-scalar.js",
+        "sha256": "cae1d9a8c1c77ec53aed52f287e51b47503eeba5abc703e534c9be5a4e2c931c",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/current-scalar.js",
+            "sha256": "cae1d9a8c1c77ec53aed52f287e51b47503eeba5abc703e534c9be5a4e2c931c",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "693d1ae0ebaa593755f05dadbdb3f26d2ae6ac7e540f318d2dd90eb6177b9d73",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/current-scalar.js",
+            "span": {
+              "start": 24,
+              "end": 110
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 9
+        }
+      ]
+    },
+    {
+      "id": "function-expression",
+      "sourceSha256": "9aa4e10b6d0e732aa8578efa490117a0d15d46d32a5a00232ee4643bd8e4738c",
+      "postSha256": "285dd19d511ac047790f210afdc2b6486ea3da116c5a18fcd3dbc4565104e57e",
+      "querySha256": "4ff9fe32f86c9a2f51d8ba3617a5741a31b39809b20a3cdb679db13b7f2510d5",
+      "executableSha256": "086844113aca8c5bd2a876828d928589695c5a0155e6ae3f1e2bd7a000536844",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/function-expression.js",
+        "sha256": "9aa4e10b6d0e732aa8578efa490117a0d15d46d32a5a00232ee4643bd8e4738c",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/function-expression.js",
+            "sha256": "9aa4e10b6d0e732aa8578efa490117a0d15d46d32a5a00232ee4643bd8e4738c",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "57b69ffe3bbb89d122928f5ca835704c0cfaf806ba00f5823e73246c7620b686",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/function-expression.js",
+            "span": {
+              "start": 24,
+              "end": 168
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 7
+        }
+      ]
+    },
+    {
+      "id": "per-invocation",
+      "sourceSha256": "0f903a9f58fddb2be6b18727aee9dfd5cf80a857f39157167447bda9aac23683",
+      "postSha256": "a740ded653c780c23364ac154835ee2503a34a3744fe3c19c085cac627609766",
+      "querySha256": "ce4b70543cb9dd4322b592cc2ae7ab09c296f06f45cb4f7bd0703cd0a05c5031",
+      "executableSha256": "61c97f1614f38d04382e7d0bba940834d83e78afef12be2dde97c120d071af42",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/per-invocation.js",
+        "sha256": "0f903a9f58fddb2be6b18727aee9dfd5cf80a857f39157167447bda9aac23683",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/per-invocation.js",
+            "sha256": "0f903a9f58fddb2be6b18727aee9dfd5cf80a857f39157167447bda9aac23683",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "13773654b7bbb0f1490bc157590095dd41fa65559cdea42077a6a7d7951a54e2",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/per-invocation.js",
+            "span": {
+              "start": 18,
+              "end": 171
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    },
+    {
+      "id": "shadowed-declaration",
+      "sourceSha256": "39920b82d71c4c5cffb0748f4bcc98e50b332f0ea9f8fc9b394ef2ee33ebdbad",
+      "postSha256": "cf38cd62b727345e74fe6f2c326b7d1f8630971996c0ff352f1777b0ef81b7d0",
+      "querySha256": "3b266ee849c13cc8fa32f11e1d3fc927f378674f4362e01e4a4836885e33c36b",
+      "executableSha256": "87d2e10240ae7db26882d62d5f1a5eecb56ad2a27937aaee96997907fc2f1ff0",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/shadowed-declaration.js",
+        "sha256": "39920b82d71c4c5cffb0748f4bcc98e50b332f0ea9f8fc9b394ef2ee33ebdbad",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/shadowed-declaration.js",
+            "sha256": "39920b82d71c4c5cffb0748f4bcc98e50b332f0ea9f8fc9b394ef2ee33ebdbad",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "82c3835712910cab7d82bed8ee3b7cf373d53b7bc4bc488cfc4d7ce952496e01",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/shadowed-declaration.js",
+            "span": {
+              "start": 24,
+              "end": 145
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 7
+        }
+      ]
+    },
+    {
+      "id": "function-local-shadow",
+      "sourceSha256": "b364dd410a2994b8a1b8bcfad4b977efd79c1b792d2f481a491594efc9188215",
+      "postSha256": "3436db147885ae9f9f67abc712ce639b891ad81f3846e43c9d7197814a06d1fc",
+      "querySha256": "6d36a4a2379d7299c68c2cd92a97b9cb4ec2a6a40a4b01baf914583ed6b2cc5e",
+      "executableSha256": "bfae9227eb86a217a77ee7ce808f05623f48224be2c4e584ee7d20d601a4b651",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/function-local-shadow.js",
+        "sha256": "b364dd410a2994b8a1b8bcfad4b977efd79c1b792d2f481a491594efc9188215",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/function-local-shadow.js",
+            "sha256": "b364dd410a2994b8a1b8bcfad4b977efd79c1b792d2f481a491594efc9188215",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "ce1bd4e89f35074ebf372d1436690d6c8017082c3eab91deaaf7b2070c56f6a0",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/function-local-shadow.js",
+            "span": {
+              "start": 24,
+              "end": 156
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 7
+        }
+      ]
+    },
+    {
+      "id": "shadowed-outer-write",
+      "sourceSha256": "d001178cda39f1aeb2ad315701a16940027a48cf3ac898f1627392e034b2972b",
+      "postSha256": "87dee305433360c545abcc0366764f777038a827a57c0288832d20206f39f402",
+      "querySha256": "0c1ca5c716ca7f9890355cca0f5652d27bafe752bf6e6c444dc937be5c8d4211",
+      "executableSha256": "5022704de947d75990016c9cd07000333ea1ef01336425b7374be039bdcc0370",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/shadowed-outer-write.js",
+        "sha256": "d001178cda39f1aeb2ad315701a16940027a48cf3ac898f1627392e034b2972b",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/shadowed-outer-write.js",
+            "sha256": "d001178cda39f1aeb2ad315701a16940027a48cf3ac898f1627392e034b2972b",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "896027f549b9cfb91f685d8b08bdfeefd48cba3aa73b36f4ab18366cac2a0e22",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/shadowed-outer-write.js",
+            "span": {
+              "start": 24,
+              "end": 129
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 3
+        }
+      ]
+    },
+    {
+      "id": "reassignment",
+      "sourceSha256": "22677107bf6d7ce105b692341bffaeb48e07aeaba84a740b26c5e90bbfd58828",
+      "postSha256": "00a81c258912461b56541e4929932fb175e610a006f4d4b567b38b9e86d32bb8",
+      "querySha256": "74efde4dd5a910209deb2924d968d7fe9e0f3f61df022f080b97cf606228e203",
+      "executableSha256": "125910c0ff724513a58cbddad81d10d44f17ae1072b713d963296fd868d49b87",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/reassignment.js",
+        "sha256": "22677107bf6d7ce105b692341bffaeb48e07aeaba84a740b26c5e90bbfd58828",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/reassignment.js",
+            "sha256": "22677107bf6d7ce105b692341bffaeb48e07aeaba84a740b26c5e90bbfd58828",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "06b3e311c1a5de1779cfb0266c3e8b95e3df4663fcaf9efd72ac9d0fcbbbbb44",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/reassignment.js",
+            "span": {
+              "start": 24,
+              "end": 151
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": 9
+        }
+      ]
+    },
+    {
+      "id": "identity-one-expression",
+      "sourceSha256": "e68fcef67be56ce293d3b6df749b5a4ea5890fb6c6cad5b5b700d0286068f254",
+      "postSha256": "6d5970a67e06c9f3a68da785a618e0fe0caf0136756c1ef2096c565247c9b5ff",
+      "querySha256": "940ad0a1ea0cf8ef0cd93b58f92a4d994ed986c42edbeef9e60cfee854e35547",
+      "executableSha256": "22820834b0c03a209b728c7565e5c5b5598dacb8badf47cc685ebcee35a1ba39",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/identity-one-expression.js",
+        "sha256": "e68fcef67be56ce293d3b6df749b5a4ea5890fb6c6cad5b5b700d0286068f254",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/identity-one-expression.js",
+            "sha256": "e68fcef67be56ce293d3b6df749b5a4ea5890fb6c6cad5b5b700d0286068f254",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "afb1d8b6eed7979df868dda0f17cfb9a02109064923f82371ef5e69fab40d0c9",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/identity-one-expression.js",
+            "span": {
+              "start": 18,
+              "end": 225
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    },
+    {
+      "id": "identity-alias",
+      "sourceSha256": "7823c163ff6cd994ba6af1c05b3c4b15a7d2a5f3d48e887232e5fe26b4b802ac",
+      "postSha256": "d15614cbfdad8868dda94f9b05207d8da3024ac61c7595f45a0d21c94f6e91b7",
+      "querySha256": "9a66d322314f1e67bd41379eba0ef5a09e5cce903b11654c3460f41078f7b725",
+      "executableSha256": "b51768797717161524d74af7fc715b8c01b4e1f7f583b3f2a2c612f28701d227",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/identity-alias.js",
+        "sha256": "7823c163ff6cd994ba6af1c05b3c4b15a7d2a5f3d48e887232e5fe26b4b802ac",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/identity-alias.js",
+            "sha256": "7823c163ff6cd994ba6af1c05b3c4b15a7d2a5f3d48e887232e5fe26b4b802ac",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "744c2dd5b4f169960bf7629b3044bc2126dfcc263e306358ef8097693b6f892a",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/identity-alias.js",
+            "span": {
+              "start": 18,
+              "end": 127
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    },
+    {
+      "id": "fp64",
+      "sourceSha256": "39160715135b65f1b9690472d186b68070aab8a5c46bbda1412bf80192fdbca2",
+      "postSha256": "fbaafe27c20514d40adc6049b3d5fe4905faec14c24168864bd46dbc34a53306",
+      "querySha256": "3b9a9c28c349235b003d10eb9a70452981f96da5b952065c3f028ca68212f60d",
+      "executableSha256": "e7ed4487c91a981e0f17e5b80aedb5b6be2fa7493335b3fa09b4bb135a99e18c",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/fp64.js",
+        "sha256": "39160715135b65f1b9690472d186b68070aab8a5c46bbda1412bf80192fdbca2",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/fp64.js",
+            "sha256": "39160715135b65f1b9690472d186b68070aab8a5c46bbda1412bf80192fdbca2",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "29145153d5752b6beff5d6c4fbffb6ea3182938dbf18ff4486d01dda767f85be",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/fp64.js",
+            "span": {
+              "start": 18,
+              "end": 180
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    },
+    {
+      "id": "undefined-scalar",
+      "sourceSha256": "121385a7ad8d9169e1d327f1a72c4ab269cc0bfb34fcdd71972ef0f1e02885c6",
+      "postSha256": "71a0dc35aaaad8bda130bc61786b75b0a4c46667b54653be7a1a15da25911b60",
+      "querySha256": "bc01a437b4a6979ceb149837c6b1284e5e65b6568226f46e4b55aa09f1c19e5b",
+      "executableSha256": "0b066be59607987b667d2859c9f3a020b03cb0037b8e4cd533ebca16069ddda6",
+      "effects": {
+        "kind": "writes"
+      },
+      "allocates": true,
+      "report": {
+        "file": "owned/undefined-scalar.js",
+        "sha256": "121385a7ad8d9169e1d327f1a72c4ab269cc0bfb34fcdd71972ef0f1e02885c6",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/undefined-scalar.js",
+            "sha256": "121385a7ad8d9169e1d327f1a72c4ab269cc0bfb34fcdd71972ef0f1e02885c6",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "d6c77553465166197b43b099d572d26c5dd0748d10246bcb5bf21f9d6b792b3f",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/undefined-scalar.js",
+            "span": {
+              "start": 18,
+              "end": 130
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "verified"
+          }
+        ]
+      },
+      "native": [
+        {
+          "args": [],
+          "result": true
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "id": "undefined-call",
+      "sourceSha256": "8164f170dd6a73a7d739f114209e6f3d22d757c0e03bc731ec3ba28d88b681cb",
+      "report": {
+        "file": "owned/undefined-call.js",
+        "sha256": "8164f170dd6a73a7d739f114209e6f3d22d757c0e03bc731ec3ba28d88b681cb",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/undefined-call.js",
+            "sha256": "8164f170dd6a73a7d739f114209e6f3d22d757c0e03bc731ec3ba28d88b681cb",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "ea473195871c049672b141f3f07ae00b7102ef469bdac9aef97864b22ccdbc7a",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/undefined-call.js",
+            "span": {
+              "start": 24,
+              "end": 132
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "unknown",
+            "reason": "replay-mismatch",
+            "message": "JavaScript replay failed: cancel is not a function"
+          }
+        ]
+      },
+      "native": {
+        "name": "TypeError",
+        "message": "cancel is not a function"
+      }
+    },
+    {
+      "id": "pre-declaration",
+      "sourceSha256": "cfa5c50ce1e054a9f16069eaadf72255e84413a8e99fc2d4327efbef39ff4e9c",
+      "report": {
+        "file": "owned/pre-declaration.js",
+        "sha256": "cfa5c50ce1e054a9f16069eaadf72255e84413a8e99fc2d4327efbef39ff4e9c",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "owned/pre-declaration.js",
+            "sha256": "cfa5c50ce1e054a9f16069eaadf72255e84413a8e99fc2d4327efbef39ff4e9c",
+            "imports": []
+          }
+        ],
+        "dependencies": [],
+        "graphSha256": "e921f01a675ae59c51fa6147d1514829d5967350162904bbc852bd927a0b4ed7",
+        "outcomes": [
+          {
+            "fn": "fixture",
+            "file": "owned/pre-declaration.js",
+            "span": {
+              "start": 16,
+              "end": 92
+            },
+            "line": 2,
+            "column": 1,
+            "assumptions": [],
+            "status": "unknown",
+            "reason": "replay-mismatch",
+            "message": "JavaScript replay failed: Cannot access 'x' before initialization"
+          }
+        ]
+      },
+      "native": {
+        "name": "ReferenceError",
+        "message": "Cannot access 'x' before initialization"
+      }
+    }
+  ],
+  "pins": [
+    {
+      "path": "verify/reports/roadmap/p-event-regression/pins/p-event/before/index.js",
+      "sourceSha256": "ce6a001c40f13395cdb87a322c16e3a19f086498d74adadc4e89167f59a5affd",
+      "report": {
+        "file": "verify/reports/roadmap/p-event-regression/pins/p-event/before/index.js",
+        "sha256": "ce6a001c40f13395cdb87a322c16e3a19f086498d74adadc4e89167f59a5affd",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/p-event-regression/pins/p-event/before/index.js",
+            "sha256": "ce6a001c40f13395cdb87a322c16e3a19f086498d74adadc4e89167f59a5affd",
+            "imports": []
+          }
+        ],
+        "dependencies": [
+          {
+            "file": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/p-event-regression/pins/p-event/before/package.json",
+            "sha256": "1859dafb3b929deb82ae268daac01aead365581569c912634f0a652582fc3b7f",
+            "kind": "package"
+          }
+        ],
+        "graphSha256": "54fb88a79ea2cf5d9471f42350d8a83ab592c280ef7d64fa5cb828e5d5cce552",
+        "outcomes": [
+          {
+            "fn": null,
+            "file": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/p-event-regression/pins/p-event/before/index.js",
+            "status": "unsupported",
+            "span": {
+              "start": 0,
+              "end": 13
+            },
+            "line": 1,
+            "column": 1,
+            "message": "Only ordinary top-level functions and const function expressions are supported."
+          }
+        ]
+      }
+    },
+    {
+      "path": "verify/reports/roadmap/p-event-regression/pins/p-event/fixed/index.js",
+      "sourceSha256": "5a8c58248377106a9591233c97c17a521812c742ded80e22f2842ccf141364d4",
+      "report": {
+        "file": "verify/reports/roadmap/p-event-regression/pins/p-event/fixed/index.js",
+        "sha256": "5a8c58248377106a9591233c97c17a521812c742ded80e22f2842ccf141364d4",
+        "trusted": [
+          "Acorn parser",
+          "Node TypeScript type stripping",
+          "project type and module resolution and source snapshots",
+          "source-to-SMT translation",
+          "exact rational specification replay",
+          "Z3 and its WASM bindings",
+          "unmodified standard Number/Math/Object/Array builtins and prototypes",
+          "JavaScript runtime"
+        ],
+        "modules": [
+          {
+            "file": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/p-event-regression/pins/p-event/fixed/index.js",
+            "sha256": "5a8c58248377106a9591233c97c17a521812c742ded80e22f2842ccf141364d4",
+            "imports": []
+          }
+        ],
+        "dependencies": [
+          {
+            "file": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/p-event-regression/pins/p-event/fixed/package.json",
+            "sha256": "1859dafb3b929deb82ae268daac01aead365581569c912634f0a652582fc3b7f",
+            "kind": "package"
+          }
+        ],
+        "graphSha256": "e5d80525091be8a0fe376caeb4833bcdf76390427c988469d1886cfa58c66e3d",
+        "outcomes": [
+          {
+            "fn": null,
+            "file": "/Users/rick/.t3/worktrees/verified-list-ui/t3-989c3a98/verify/reports/roadmap/p-event-regression/pins/p-event/fixed/index.js",
+            "status": "unsupported",
+            "span": {
+              "start": 0,
+              "end": 13
+            },
+            "line": 1,
+            "column": 1,
+            "message": "Only ordinary top-level functions and const function expressions are supported."
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Ordinary local source callables only. The same-site identity unit is not a factory proof. No U/V/W or cleanup verdict."
+}

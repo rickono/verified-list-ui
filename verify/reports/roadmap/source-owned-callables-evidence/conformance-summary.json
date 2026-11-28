@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "fixtures": 58,
+    "functions": 574,
+    "nativeSamples": 667,
+    "counterexamples": 20
+  },
+  "failures": [],
+  "mutations": [
+    {
+      "id": "addition-is-subtraction",
+      "detected": true
+    },
+    {
+      "id": "samevalue-is-numeric-equality",
+      "detected": true
+    },
+    {
+      "id": "slice-default-skips-first",
+      "detected": true
+    },
+    {
+      "id": "spread-ignores-own-undefined",
+      "detected": true
+    },
+    {
+      "id": "call-obligations-erased",
+      "detected": true
+    },
+    {
+      "id": "unconfirmed-bug-accepted",
+      "detected": true
+    },
+    {
+      "id": "final-dependency-gate-erased",
+      "detected": true
+    },
+    {
+      "id": "replay-limit-becomes-proof-bound",
+      "detected": true
+    },
+    {
+      "id": "loop-preservation-erased",
+      "detected": true
+    },
+    {
+      "id": "loop-termination-erased",
+      "detected": true
+    },
+    {
+      "id": "predicate-zeros-collapsed",
+      "detected": true
+    },
+    {
+      "id": "predicate-number-keys-collapsed",
+      "detected": true
+    }
+  ],
+  "testedCode": "b7e82d12f774d495edc777f85a747727919711c0"
+}
