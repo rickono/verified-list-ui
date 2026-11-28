@@ -213,3 +213,29 @@ test('a nonrecursive chain of owned calls still verifies', async()=>{
 function fixture() { let out = 0; const a = () => { out = 1; }; const b = () => a(); b(); return out; }`);
   assert.equal(r.outcomes[0].status,'verified',JSON.stringify(r.outcomes[0]));
 });
+
+const dormant=(b)=>`// ensures result === 0
+function fixture() { const dormant = () => { ${b} }; return 0; }`;
+for(const [label,src] of [['a function field',dormant('const box = { next: undefined }; const f = () => box.next(); box.next = f; f();')],
+  ['an array element',dormant('const box = [undefined]; const f = () => box[0](); box[0] = f; f();')],
+  ['a callback parameter',dormant('const invoke = (p) => p(); const recur = () => invoke(recur); recur();')],
+  ['destructuring',dormant('const [f] = [() => f()]; f();')],
+  ['a constructor call',`// ensures result === 0
+function fixture() { const f = function () { new f(); }; return 0; }`]])
+  test(`uninvoked recursion through ${label} is unsupported`, async()=>{
+    const r=await check(src);
+    assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+  });
+
+test('compiling an uninvoked body leaves no writes or queries behind', async()=>{
+  const src=(post)=>`// ensures ${post}
+function fixture() { let out = 0; const f = () => { out = 5; }; return out; }`;
+  assert.equal((await check(src('result === 0'))).outcomes[0].status,'verified');
+  const bad=(await check(src('result === 5'))).outcomes[0];
+  assert.equal(bad.status,'counterexample',JSON.stringify(bad));
+  assert.equal(bad.confirmed,true);
+  const plain=`// ensures result === 0
+function fixture() { let out = 0; const f = () => { out = 5; }; return out; }`;
+  const withDormant=target(plain), baseline=target(plain.replace('const f = () => { out = 5; };','const f = () => { };'));
+  assert.equal(JSON.stringify(withDormant.postconditions),JSON.stringify(baseline.postconditions));
+});

@@ -138,6 +138,7 @@ function ownedClosure(node, env, cx) {
   cx.unit.events.push({guard: cx.guard, safe: "true", assume: made.facts,
     label: {kind: "owned-function-alloc", span: {start: node.start, end: node.end}}});
   const target = {node, env: new Map(env), scope: cx.scope, ref: made.ref, guard: cx.guard};
+  (cx.unit.ownedSites ??= {allocated: [], compiled: new Set()}).allocated.push({target, cx});
   return {sort: "function", kind: "owned", ref: made.ref, present: "true", targets: [target]};
 }
 
@@ -157,20 +158,7 @@ function applyOwned(f, node, env, cx) {
     // The preceding safety obligation establishes the sole target before
     // its body is usable. Multiple alternatives retain their selection paths.
     const path = f.targets.length === 1 ? cx.guard : and(cx.guard, f.present, selected(target));
-    const inner = new Map(target.env);
-    setHeap(inner, before);
-    if (target.node.id) inner.set(target.node.id.name, {declaration: target.node.id, kind: "self", value: SELF});
-    const scx = {...cx, scope: target.scope, guard: path, ownedCall: true, ownedCells: true,
-      ownedStack: [...(cx.ownedStack ?? []), target.node]};
-    if (target.node.body.type === "BlockStatement") {
-      varBindings(target.node.body, inner, scx);
-      const remaining = scopedStatements(target.node.body.body, [{path, env: inner}], results, scx);
-      for (const r of remaining) results.push({path: r.path, value: data.undef(), heap: getHeap(r.env, node)});
-    } else {
-      const value = expression(target.node.body, inner, scx);
-      if (value.sort === "function") fail("Function-valued returns are unsupported; owned functions cannot escape.", target.node.body);
-      results.push({path, value, heap: getHeap(inner, node)});
-    }
+    ownedBody(target, path, before, cx, node, results);
   }
   // Undefined is also the continuation placeholder for an unsafe call. Its
   // ordered callability check must be discharged before any later body facts.
@@ -181,6 +169,45 @@ function applyOwned(f, node, env, cx) {
   }
   setHeap(env, state);
   return value;
+}
+
+function ownedBody(target, path, before, cx, node, results) {
+  cx.unit.ownedSites?.compiled.add(target.node);
+  const inner = new Map(target.env);
+  setHeap(inner, before);
+  if (target.node.id) inner.set(target.node.id.name, {declaration: target.node.id, kind: "self", value: SELF});
+  const scx = {...cx, scope: target.scope, guard: path, ownedCall: true, ownedCells: true,
+    ownedStack: [...(cx.ownedStack ?? []), target.node]};
+  if (target.node.body.type === "BlockStatement") {
+    varBindings(target.node.body, inner, scx);
+    const remaining = scopedStatements(target.node.body.body, [{path, env: inner}], results, scx);
+    for (const r of remaining) results.push({path: r.path, value: data.undef(), heap: getHeap(r.env, node)});
+  } else {
+    const value = expression(target.node.body, inner, scx);
+    if (value.sort === "function") fail("Function-valued returns are unsupported; owned functions cannot escape.", target.node.body);
+    results.push({path, value, heap: getHeap(inner, node)});
+  }
+}
+
+// An owned body that no call selects is still dead source code. Compile it
+// once from its allocation state inside a rolled-back heap trial and a
+// discarded unit, so the ordinary compiler rejects what it would reject on a
+// call. Nothing from this pass reaches the target's queries.
+function dormantOwnedBodies(unit) {
+  const sites = unit.ownedSites;
+  if (!sites || sites.allocated.every(({target}) => sites.compiled.has(target.node))) return;
+  const trialUnit = {...unit, events: [], declarations: [], dependencies: new Set(), replayGuards: [], probes: [], loops: [],
+    functions: new Map(unit.functions), emittedFunctions: new Set(unit.emittedFunctions), pendingAxioms: []};
+  const transaction = heap.trial(trialUnit);
+  try {
+    for (let i = 0; i < sites.allocated.length; i++) {
+      const {target, cx} = sites.allocated[i];
+      if (sites.compiled.has(target.node)) continue;
+      ownedBody(target, target.guard, getHeap(target.env, target.node), {...cx, unit: trialUnit, checks: []}, target.node, []);
+    }
+  } finally {
+    transaction.rollback();
+  }
 }
 
 function writable(node, env, cx) {
@@ -1385,6 +1412,7 @@ function body(h, scope) {
       const value = expression(fn.body, bodyEnv, cx);
       returns.push({ path: "true", value, heap: bodyEnv.get(HEAP)?.value });
     }
+    if (ownedCells) dormantOwnedBodies(cx.unit ?? unit);
     if (ownedCells) heap.loopWrites(entryHeap, [], returns.map((r) => r.heap));
     if (returns.some((r) => r.value.sort === "function")) fail("Function-valued returns are unsupported.", fn.body);
     if (returns.some((r) => r.value.sort === "object" && !heap.isRef(r.value))) fail("Runtime records are returned by reference.", fn.body);
