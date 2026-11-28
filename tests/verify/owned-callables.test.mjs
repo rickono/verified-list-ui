@@ -239,3 +239,32 @@ function fixture() { let out = 0; const f = () => { out = 5; }; return out; }`;
   const withDormant=target(plain), baseline=target(plain.replace('const f = () => { out = 5; };','const f = () => { };'));
   assert.equal(JSON.stringify(withDormant.postconditions),JSON.stringify(baseline.postconditions));
 });
+
+for(const [label,src] of [
+  ['a record capture initialized after allocation',`// ensures result === 0
+function fixture() { const dormant = () => { const box = { f }; }; const f = () => 0; return 0; }`],
+  ['an array capture initialized after allocation',`// ensures result === 0
+function fixture() { const dormant = () => { const box = [f]; }; const f = () => 0; return 0; }`],
+  ['a second allocation of an already-called expression',`// ensures result === 0
+function fixture() {
+  let x; let slot;
+  const make = () => { slot = () => { const box = { x }; }; };
+  make(); slot(); x = () => 0; make();
+  return 0;
+}`],
+  ['a constructor in an unused callback',`// ensures result === 0
+function fixture() { const f = function () { const cb = (n) => new f(); }; return 0; }`]])
+  test(`dormant function storage or recursion through ${label} is unsupported`, async()=>{
+    const r=await check(src);
+    assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+  });
+
+test('the dormant pass leaves later query names unchanged', ()=>{
+  const src=(b)=>`// ensures result === 0
+function helper() { return 0; }
+
+// ensures result.every(x => x === 0)
+function fixture() { const dormant = () => { ${b} }; return [0]; }`;
+  const pc=(s)=>JSON.stringify(compile([parse('owned.js',s)]).targets.find(t=>t.name==='fixture').postconditions);
+  assert.equal(pc(src('helper();')),pc(src('')));
+});

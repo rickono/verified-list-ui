@@ -138,7 +138,7 @@ function ownedClosure(node, env, cx) {
   cx.unit.events.push({guard: cx.guard, safe: "true", assume: made.facts,
     label: {kind: "owned-function-alloc", span: {start: node.start, end: node.end}}});
   const target = {node, env: new Map(env), scope: cx.scope, ref: made.ref, guard: cx.guard};
-  (cx.unit.ownedSites ??= {allocated: [], compiled: new Set()}).allocated.push({target, cx});
+  (cx.unit.ownedSites ??= {allocated: []}).allocated.push({target, cx});
   return {sort: "function", kind: "owned", ref: made.ref, present: "true", targets: [target]};
 }
 
@@ -172,7 +172,6 @@ function applyOwned(f, node, env, cx) {
 }
 
 function ownedBody(target, path, before, cx, node, results) {
-  cx.unit.ownedSites?.compiled.add(target.node);
   const inner = new Map(target.env);
   setHeap(inner, before);
   if (target.node.id) inner.set(target.node.id.name, {declaration: target.node.id, kind: "self", value: SELF});
@@ -189,21 +188,33 @@ function ownedBody(target, path, before, cx, node, results) {
   }
 }
 
-// An owned body that no call selects is still dead source code. Compile it
-// once from its allocation state inside a rolled-back heap trial and a
-// discarded unit, so the ordinary compiler rejects what it would reject on a
-// call. Nothing from this pass reaches the target's queries.
-function dormantOwnedBodies(unit) {
+// Every allocated owned body is also compiled from the entry's final state,
+// whether or not a call selects it, so the ordinary compiler rejects what it
+// would reject on a call made at the end. Payload sorts only grow, so the
+// final heap holds every capture's eventual value. Bodies allocated during
+// this pass use their enclosing body's end state. The pass runs in a discarded
+// unit with its own fresh names, under a rolled-back heap trial, so nothing
+// reaches the target's queries.
+function dormantOwnedBodies(unit, returns, node) {
   const sites = unit.ownedSites;
-  if (!sites || sites.allocated.every(({target}) => sites.compiled.has(target.node))) return;
-  const trialUnit = {...unit, events: [], declarations: [], dependencies: new Set(), replayGuards: [], probes: [], loops: [],
-    functions: new Map(unit.functions), emittedFunctions: new Set(unit.emittedFunctions), pendingAxioms: []};
+  if (!sites?.allocated.length) return;
+  let next = 0;
+  const trialUnit = {...unit, fresh: (tag) => `${tag}_dormant${next++}`, events: [], declarations: [], dependencies: new Set(),
+    replayGuards: [], probes: [], loops: [], functions: new Map(unit.functions), emittedFunctions: new Set(unit.emittedFunctions), pendingAxioms: []};
   const transaction = heap.trial(trialUnit);
+  const joined = (results, state, at) => {
+    for (const r of results.slice().reverse()) state = heap.join(trialUnit, r.path, r.heap, state, at);
+    return state;
+  };
   try {
-    for (let i = 0; i < sites.allocated.length; i++) {
-      const {target, cx} = sites.allocated[i];
-      if (sites.compiled.has(target.node)) continue;
-      ownedBody(target, target.guard, getHeap(target.env, target.node), {...cx, unit: trialUnit, checks: []}, target.node, []);
+    const final = joined(returns.slice(0, -1), returns.at(-1).heap, node);
+    const queue = sites.allocated.map((site) => ({...site, state: final}));
+    while (queue.length) {
+      const {target, cx, state} = queue.shift();
+      const start = sites.allocated.length, results = [];
+      ownedBody(target, target.guard, state, {...cx, unit: trialUnit, checks: []}, target.node, results);
+      const end = joined(results, state, target.node);
+      for (const site of sites.allocated.slice(start)) queue.push({...site, state: end});
     }
   } finally {
     transaction.rollback();
@@ -1030,7 +1041,7 @@ function ownedRecursion(root) {
   const callees = new Map(fns.map((f) => {
     const out = new Set();
     walk(f.body, (n) => {
-      if (n.type !== "CallExpression") return;
+      if (n.type !== "CallExpression" && n.type !== "NewExpression") return;
       walk(n.callee, (c) => {
         if (isFn(c)) out.add(c);
         if (c.type === "Identifier") for (const g of reach(c.name)) out.add(g);
@@ -1412,7 +1423,7 @@ function body(h, scope) {
       const value = expression(fn.body, bodyEnv, cx);
       returns.push({ path: "true", value, heap: bodyEnv.get(HEAP)?.value });
     }
-    if (ownedCells) dormantOwnedBodies(cx.unit ?? unit);
+    if (ownedCells) dormantOwnedBodies(cx.unit ?? unit, returns, fn.body);
     if (ownedCells) heap.loopWrites(entryHeap, [], returns.map((r) => r.heap));
     if (returns.some((r) => r.value.sort === "function")) fail("Function-valued returns are unsupported.", fn.body);
     if (returns.some((r) => r.value.sort === "object" && !heap.isRef(r.value))) fail("Runtime records are returned by reference.", fn.body);
