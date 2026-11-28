@@ -30,6 +30,8 @@ test("zero/one/two awaits, empty prefixes, all entries and nested tail exits com
     assert.equal(r.completion.closed, true); assert.equal(r.assumptions.eventBound, null);
     assert.ok(r.completion.units.every((u) => ["verified", "vacuous"].includes(u.status)));
     assert.ok(r.completion.obligations.some((o) => o.kind === "own-progress" && o.status === "discharged"));
+    const totality = r.completion.obligations.filter((o) => o.kind === "segment-totality");
+    assert.ok(totality.length > 0 && totality.every((o) => o.check === 0 && o.status === "discharged"), JSON.stringify(totality));
     const m = machineOf(`${name}.ts`, read(name)), transitions = transitionsOf(m), plan = completionPlan(m, transitions);
     record(`targets-${name}`, plan);
     for (const t of plan.targets) {
@@ -93,6 +95,10 @@ test("viability is full-domain outcome existence, separate from safety and resum
     assert.equal(r.completion.goals[0].status, "unknown");
     assert.equal(r.completion.goals[0].reason, "outcome-viability", JSON.stringify(r));
     assert.ok(r.completion.units.some((u) => u.label?.kind === "outcome-viability" && u.status === "counterexample"));
+    // A failed segment query leaves its totality row unresolved, like its other checks.
+    const failed = new Set(r.completion.units.filter((u) => u.status === "counterexample").map((u) => u.unit));
+    const totality = r.completion.obligations.filter((o) => o.kind === "segment-totality" && failed.has(o.unit));
+    assert.ok(totality.length > 0 && totality.every((o) => o.status === "unresolved"), JSON.stringify(totality));
   }
   const positive = read("false").replace("resolves false", "resolves result > 0");
   assert.equal((await check("positive-outcome", positive)).status, "verified");

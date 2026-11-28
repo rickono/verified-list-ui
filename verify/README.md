@@ -168,8 +168,13 @@ cover arbitrary modeled sequences, without a hidden event-count bound.
 Reports separate `safety` from `completion.goals`. A missing settlement premise
 is a symbolic `liveness-gap`; an impossible outcome domain leaves completion
 unknown. Finite replay never confirms an infinite failure, and `nativeConfirmed`
-is false for completion. Loops, Promise adoption, global leads-to, exact counts
-and protocol completion remain unsupported. The [completion receipt](reports/roadmap/completion-ownership-integration.md)
+is false for completion. An optional `// fairness resumptions weak` line is
+recorded as `requested` and adds no premise or check: the fixed C1 profile
+discharges weak resumption either way. That discharge needs each segment's
+totality check, which shares one solver query with the segment's progress and
+outcome checks. When any of them fails, weak resumption is reported `missing`
+and the goal's `reason` names the failed check. Loops, Promise adoption,
+global leads-to, exact counts and protocol completion remain unsupported. The [completion receipt](reports/roadmap/completion-ownership-integration.md)
 records the source-bound compiler checks, trust, review limits and 535-test
 hosted validation.
 
