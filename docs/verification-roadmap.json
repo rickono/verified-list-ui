@@ -452,7 +452,7 @@
         "T",
         "B"
       ],
-      "resultSummary": "PRs #18 and #20 add conditional completion with producer-owned compiled plans over the C1 safety induction. Safety uses init, step, reject-stutter and keeps units with no depth, pool or execution count in a proof target. Counterexamples are reported only after native replay. Completion is conditional on per-request settlement premises and a continuing runtime; weak resumption is discharged by the fixed C1 profile.",
+      "resultSummary": "PRs #18 and #20 add conditional completion with producer-owned compiled plans over the C1 safety induction. Safety uses init, step, keeps and (when an operation declares rejects) reject-stutter units with no depth, pool or execution count in a proof target. Counterexamples are reported only after native replay. Completion is conditional on per-request settlement premises and a continuing runtime; weak resumption is discharged by the fixed C1 profile.",
       "integrationAcceptance": "Original doneWhen met within the documented first-layer C1/C2a domain; see U-landing.md. Loops in completion entries, Promise adoption, global leads-to, exact counts and protocol completion remain unsupported."
     },
     {
@@ -474,7 +474,7 @@
         "D",
         "P"
       ],
-      "workInProgress": "Historical p-event issue 7 cleanup regression reproduces on unchanged old/fixed source with real p-timeout 1.1.1. PR #19 admits local closures that own mutable state. Production admission still needs Promise, CommonJS and closure admission; no corrected-factory proof yet."
+      "workInProgress": "Historical p-event issue 7 cleanup regression reproduces on unchanged old/fixed source with real p-timeout 1.1.1. PR #19 admits source-owned local closures in ordinary functions; the unchanged pinned modules are still unsupported at their top-level 'use strict' directive, so module-level CommonJS and Promise admission are needed. No corrected-factory proof yet."
     },
     {
       "id": "W",

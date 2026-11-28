@@ -16,7 +16,8 @@ node verify/reports/roadmap/review-U/native-diff.mjs
 fixtures and the verified cases here. A violation in a module the verifier
 proves would be a soundness failure; none occurs. The only violation found is
 in `V8b-second-entry-reset`, a seeded-bug control that the verifier reports as
-a counterexample. The search bounds limit discovery only.
+a counterexample. `V10-rejects-sometimes` is rejected by the frontend and is not
+searched. The search bounds limit discovery only.
 
 | Case | Result | What it shows |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ a counterexample. The search bounds limit discovery only.
 | c08 second-op-no-settles | liveness-gap | only the second operation lacks settlement |
 | c09 deep-counter | unknown, induction-gap | violation needs more than the search depth; bounds disclosed |
 | c10 loop-safety | unsupported | loop without a parsed contract rejected |
-| c11 no-fairness | verified | fairness line is informational (`requested: false`) |
+| c11 no-fairness | verified | completion verifies without a fairness line (`requested: false`) |
 | c12 resolves-false-rejects | verified | rejection counts as completion |
 | s01 lost-update | counterexample | 4-action interleaving violates `n <= 1` |
 | s02 locked | unsupported | an early return before a later await is outside C1 |

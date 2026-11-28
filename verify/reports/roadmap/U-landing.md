@@ -23,7 +23,7 @@ plan rebuilt. PR #18 corrected that at the producer and records it in the
 
 - **Safety over arbitrary sequences.** Stateful safety is an induction, not a
   bounded search. It has an `$init` unit, one step per entry segment, a
-  `$reject` stutter, and one keeps unit per step and pending site against an
+  `$reject` stutter when an operation declares `rejects`, and one keeps unit per step and pending site against an
   arbitrary other activation. No depth, pool or execution count enters a
   proof target. `verified` requires every unit to be verified or vacuous.
 - **Source-linked properties.** `// state`, `// always` (with `old`) and
@@ -36,8 +36,9 @@ plan rebuilt. PR #18 corrected that at the producer and records it in the
   limit discovery only, and are disclosed in `searched` on results that do
   not verify.
 - **Explicit fairness for liveness.** Completion is conditional on
-  per-request `// settles eventually` premises and a continuing runtime. Both
-  are reported as assumptions with use classifications. A missing settlement
+  per-request `// settles eventually` premises, a continuing runtime and total
+  declared environment calls. Each is reported as an assumption with a use
+  classification. A missing settlement
   premise is a symbolic `liveness-gap`. An impossible outcome domain leaves
   the goal `unknown`. The weak-resumption premise is discharged by the fixed C1
   profile, and `// fairness resumptions weak` is recorded as `requested`.
@@ -46,7 +47,7 @@ plan rebuilt. PR #18 corrected that at the producer and records it in the
 
 ## Independent review
 
-A fresh-context reviewer examined the merged tree `f2638e4` for soundness on
+A fresh-context reviewer examined PR #19's head `f2638e4`, whose tree is main's at `15782b1`, for soundness on
 the proof axis. Its verdict was PASS: no verified safety or completion result
 that the admitted source fails, and no bound entering a proof. Its 22 cases are
 retained in [review-U](review-U/README.md), with reports regenerated on this
@@ -69,9 +70,9 @@ material and were not retried. Both reviews above used Claude subagents.
 
 ## Validation
 
-- Main's tree after PR #19 (`23c1e45`, run
+- Main's tree after PR #19 (commit `15782b1`, tree `23c1e45`, run
   [46172202033](https://github.com/rickono/verified-list-ui/actions/runs/46172202033)
-  attempt 2 on `f2638e4`): 621/621 tests, 4/4 loop controls and 10/10
+  attempt 2 on `f2638e4`, which has the same tree): 621/621 tests, 4/4 loop controls and 10/10
   numerical campaign stages. Attempt 1 failed only the recurring N21 solver
   timeout. Its compiled target hash is unchanged across `b5b801a`, `6215a62` and
   `f2638e4`, and it was rerun rather than relaxed.
@@ -82,7 +83,8 @@ material and were not retried. Both reviews above used Claude subagents.
   ran out of its 60-second request budget. Earlier main runs proved it in
   25 to 38 seconds, and attempt 4 proved it in 53.9 seconds. Its proof key,
   which covers every solver query and the trusted-code identity, is
-  byte-identical on main and on the PR head. A fresh run of main
+  byte-identical on main and on the PR head. A fresh run of main at `15782b1`,
+  the PR's base
   ([46186806923](https://github.com/rickono/verified-list-ui/actions/runs/46186806923))
   passed it in 27.4 seconds. In a local Linux container it times out on both
   trees. The budget was not changed. This solver sensitivity is a follow-up.
@@ -93,19 +95,26 @@ material and were not retried. Both reviews above used Claude subagents.
 
 ## Limits
 
-These are outside U's landed subset:
+These are outside U's landed subset. The [verifier README](../../README.md)
+has the full list.
 
+- general reference state, parameter writes and cell type changes;
+- loops without a parsed contract in stateful entries;
+- a return before a later await;
 - protocol-module completion;
 - loops in completion entries;
 - general Promise adoption;
 - global leads-to;
 - exact counts;
-- wall-clock guarantees.
+- wall-clock guarantees;
+- checked infinite-word realizability.
 
 Parser, frontend, compiler, the finite-control correspondence rule and Z3
 remain trusted.
 
 V and W remain open. V needs a real lifecycle or async bug reproduced from a
 source-linked trace, with corrected code that satisfies the stated property.
-The pinned p-event regression still needs Promise, CommonJS and closure
-admission.
+PR #19 admits source-owned local closures in ordinary functions, but the
+unchanged pinned p-event modules are still unsupported at their top-level
+`'use strict';` directive. Module-level CommonJS and Promise admission are
+still needed.

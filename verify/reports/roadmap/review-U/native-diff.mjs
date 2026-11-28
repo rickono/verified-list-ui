@@ -1,5 +1,5 @@
-// Native-only differential: bounded BFS (no Z3) over verified fixtures and
-// verified review cases. A property violation in a module the verifier proves
+// Native-only differential: bounded BFS (no Z3) over stateful fixtures, including
+// the seeded-bug control V8b, and verified review cases. A property violation in a module the verifier proves
 // would be a soundness failure. Bounds here only limit discovery.
 //   node verify/reports/roadmap/review-U/native-diff.mjs
 import { readFileSync } from "node:fs";
