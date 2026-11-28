@@ -121,6 +121,15 @@ function ownedClosure(node, env, cx) {
   if (cx.contract || cx.pure) fail("Owned function values cannot be created by contracts or pure callbacks.", node);
   if (cx.loop) fail("Owned-function allocation inside loops requires new induction and is unsupported.", node);
   if (node.async || node.generator || node.params.length) fail("Owned local functions must be synchronous, non-generator and take zero arguments.", node);
+  if (node.id) localName(node.id);
+  // Bodies compile only when invoked, so excluded syntax is rejected here,
+  // at allocation, even when no call ever selects this body.
+  walk(node.body, (n) => {
+    if (n.type === "VariableDeclaration" && n.kind === "var") fail("var hoisting with owned lexical cells is unsupported; use let or const.", n);
+    if (n.type === "FunctionDeclaration") fail("Local function declarations in owned function bodies are unsupported.", n);
+    if (LOOP_TYPES.has(n.type)) fail("Loops with owned lexical cells or functions require new induction and are unsupported.", n);
+    if (node.id && n.type === "Identifier" && n.name === node.id.name) fail("Recursive owned-function calls are unsupported.", n);
+  });
   const made = heap.freshIdentity(cx.unit, getHeap(env, node));
   setHeap(env, made.state);
   cx.unit.events.push({guard: cx.guard, safe: "true", assume: made.facts,
@@ -133,6 +142,7 @@ function ownedClosure(node, env, cx) {
 // effect summary to supply: all writes update the same persistent heap.
 function applyOwned(f, node, env, cx) {
   if (cx.contract || cx.pure) fail("Owned stateful closures cannot be used as pure predicates.", node);
+  if (f.kind !== "owned") fail("Only zero-argument owned local functions can be called directly.", node);
   if (cx.loop) fail("Owned-function invocation inside loops requires new induction and is unsupported.", node);
   if (node.arguments.length) fail("Owned local functions take exactly zero arguments.", node);
   const selected = (target) => and(target.guard, `(= ${f.ref} ${target.ref})`);

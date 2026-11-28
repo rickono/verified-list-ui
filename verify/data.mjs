@@ -202,7 +202,10 @@ function equal(a, b, sameValue, node) {
     const owned = (v) => v.kind === "owned";
     if (a.sort === "function" && !owned(a) || b.sort === "function" && !owned(b)) fail("Pure predicates have no native identity encoding.", node);
     const payload = owned(a) && owned(b) ? `(= ${a.ref} ${b.ref})` : "false";
-    return bool(or(and(not(a.present), not(b.present)), and(a.present, b.present, payload)));
+    // Arrays and objects are always present; they are never an owned function.
+    const present = (v) => isReference(v) ? "true" : v.present;
+    if (present(a) === undefined || present(b) === undefined) fail("This comparison with an owned function is unsupported.", node);
+    return bool(or(and(not(present(a)), not(present(b))), and(present(a), present(b), payload)));
   }
   if (a.sort === "function" || b.sort === "function") fail("Function identity is not modeled; compare results instead.", node);
   // G heap slice: record identity is ref equality; a record is never a primitive.

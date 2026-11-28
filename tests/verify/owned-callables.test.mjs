@@ -146,3 +146,46 @@ function fixture(){const threshold=7; const owned=()=>0; const pure=(n)=>n>thres
   const r=await check(source);assert.ok(r.outcomes.length);for(const o of r.outcomes)assert.equal(o.status,'verified',JSON.stringify(o));
   assert.equal(Function(`${source};return fixture;`)()(),true);
 });
+
+test('a named function expression cannot shadow a builtin or reserved name', async()=>{
+  const r=await check(`// @param {boolean} choose
+// ensures result
+function fixture(choose) {
+  const f = function Number() {
+    return Number.MAX_SAFE_INTEGER === 9007199254740991;
+  };
+  return choose ? f() : true;
+}`);
+  assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+  // Native: inside the body Number names the function, so choose=true is false.
+  assert.equal(Function(`return function(){const f=function Number(){return Number.MAX_SAFE_INTEGER===9007199254740991;};return f();}`)()(),false);
+});
+
+test('owned functions compare unequal to objects and arrays without invalid SMT', async()=>{
+  const ne=await check(`// ensures result
+function fixture() { const f = () => 0; const a = {x: 0}; const b = [0]; return f !== a && b !== f; }`);
+  assert.equal(ne.outcomes[0].status,'verified',JSON.stringify(ne.outcomes[0]));
+  const eq=await check(`// ensures result
+function fixture() { const f = () => 0; const a = {x: 0}; return f === a; }`);
+  assert.equal(eq.outcomes[0].status,'counterexample',JSON.stringify(eq.outcomes[0]));
+});
+
+test('direct calls of non-owned arrow functions are unsupported, not a crash', async()=>{
+  const r=await check(`// ensures true
+function fixture() { return ((x) => x > 0)(); }`);
+  assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+});
+
+for(const [label,body] of [['var','var x = 1; return x;'],['a loop','for (let i = 0; i < 1; i++) {} return 1;'],
+  ['a function declaration','function g() { return 1; } return g();']])
+  test(`an uninvoked owned body containing ${label} is unsupported`, async()=>{
+    const r=await check(`// ensures result === 0
+function fixture() { const f = () => { ${body} }; return 0; }`);
+    assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+  });
+
+test('an uninvoked named function expression that refers to itself is unsupported', async()=>{
+  const r=await check(`// ensures result === 0
+function fixture() { const f = function g() { return g(); }; return 0; }`);
+  assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+});
