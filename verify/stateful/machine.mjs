@@ -25,9 +25,25 @@ function sourceSnapshot(value, copies = new Map()) {
   for (const [key, item] of Object.entries(value)) copy[key] = sourceSnapshot(item, copies);
   return copy;
 }
+// Deep equality reads only enumerable string-keyed values. Any other own
+// property (a non-enumerable method override, a symbol, an accessor) could
+// change lowering behavior without changing that comparison.
+function plainData(value, seen = new Set()) {
+  if (!value || typeof value !== "object" || seen.has(value)) return true;
+  seen.add(value);
+  for (const key of Reflect.ownKeys(value)) {
+    const d = Object.getOwnPropertyDescriptor(value, key);
+    const intrinsic = (Array.isArray(value) && key === "length") || (value instanceof RegExp && key === "lastIndex");
+    if (!intrinsic && (typeof key !== "string" || !d.enumerable || !("value" in d))) return false;
+    if (!plainData(d.value, seen)) return false;
+  }
+  if (value instanceof Map) for (const [k, v] of value) if (!plainData(k, seen) || !plainData(v, seen)) return false;
+  if (value instanceof Set) for (const v of value) if (!plainData(v, seen)) return false;
+  return true;
+}
 export function temporalMachineIdentity(machine) {
   const owner = temporalMachines.get(machine);
-  return owner && isDeepStrictEqual(machine, owner.snapshot) ? owner.identity : undefined;
+  return owner && plainData(machine) && isDeepStrictEqual(machine, owner.snapshot) ? owner.identity : undefined;
 }
 
 const reserved = new Set([...globals, "EventTarget", "Event", "AbortController", "AbortSignal", "Object", "Array", "result", "old", "real"]);

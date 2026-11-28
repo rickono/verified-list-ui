@@ -79,15 +79,15 @@ export function executeNative(machine, envelope, timeoutMs) {
         if (!entry.params.every((p, i) => shape(args[i], p.type))) illegal("Invalid entry argument domain.");
         context.$args = args; run("$args = globalThis.$args;");
         if (machine.temporal) run(`{
-          const a = {id:String(++$nextActivation), entry:${JSON.stringify(entry.name)}, status:"live"};
-          $activations.push(a); $currentActivation = a;
+          const $activation = {id:String(++$nextActivation), entry:${JSON.stringify(entry.name)}, status:"live"};
+          $activations.push($activation); $currentActivation = $activation;
           try {
             $returned = ${entry.name}(...$args);
-            if ($returned instanceof Promise) $returned.then(() => { a.status = "returned"; }, e => {
-              a.status = e === $rejection ? "environment-rejected" : "fault"; $fault(e);
+            if ($returned instanceof Promise) $returned.then(() => { $activation.status = "returned"; }, e => {
+              $activation.status = e === $rejection ? "environment-rejected" : "fault"; $fault(e);
             });
-            else a.status = "returned";
-          } catch(e) { a.status = "fault"; $fault(e); }
+            else $activation.status = "returned";
+          } catch(e) { $activation.status = "fault"; $fault(e); }
         }`);
         else run(`try { $returned = ${entry.name}(...$args); if($returned instanceof Promise) $returned.catch($fault); } catch(e) { $fault(e); }`);
       } else if (action?.kind === "resolve" || action?.kind === "reject") {

@@ -186,3 +186,29 @@ test("source Number saturation does not merge semantic invocation/request identi
     assert.equal(r.outcomes[0].status, expected); record(`fp-${expected}`, { source, report: r });
   }
 });
+
+test("an entry named like a replay-harness local still replays its own invocation", async () => {
+  const source = "let n = 0;\n// state n === 0\n// leads a completes\nexport function a() {}\n";
+  assert.equal((await check("entry-named-a", source)).status, "verified");
+  const result = await native("entry-named-a", source, [call("a")]);
+  assert.equal(result.status, "ok", JSON.stringify(result));
+  assert.equal(result.trace.steps.at(-1).activations[0].status, "returned");
+});
+
+test("pending invariants combine with exhaustive terminal branches", async () => {
+  const source = `// @environment
+// settles eventually
+declare function op(): Promise<number>;
+let n = 0;
+// state n === 0
+// leads work completes
+export async function work() {
+  // pending n === 0
+  const a = await op();
+  if (a === 0) return; else return;
+}
+`;
+  const r = await check("pending-terminal-branches", source);
+  assert.equal(r.status, "verified", JSON.stringify(r));
+  assert.ok(r.completion.goals.every((g) => g.status === "verified"));
+});

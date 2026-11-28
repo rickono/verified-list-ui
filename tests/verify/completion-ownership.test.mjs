@@ -107,3 +107,17 @@ test("source provenance preserves signed zero and nonfinite numeric literal iden
     assert.throws(() => transitionsOf(m), /Source-bound completion requires the unchanged frontend/);
   }
 });
+
+test("non-enumerable, symbol and accessor changes to the frontend machine remove source ownership", () => {
+  for (const change of [
+    (m) => Object.defineProperty(m.entries[0].awaits, "map", { value: () => [] }),
+    (m) => { m.entries[0][Symbol("foreign")] = true; },
+    (m) => Object.defineProperty(m.entries[0], "name", { get: () => "work", enumerable: true }),
+  ]) {
+    const { m, graph } = compiled();
+    assert.equal(owned(completionPlan(m, graph)), "checked");
+    change(m);
+    assert.equal(temporalMachineIdentity(m), undefined);
+    assert.equal(owned(completionPlan(m, graph)), "missing");
+  }
+});

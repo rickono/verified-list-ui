@@ -772,7 +772,7 @@ function statements(list, states, returns, cx) {
   for (const node of list) {
     // An internal wrapper can supply fallthrough after a source tail whose
     // branches all return. Only the compiler knows whether that exit exists.
-    if (!states.length && cx.control && node.completionFallthrough) continue;
+    if (!states.length && node.completionFallthrough) continue;
     if (!states.length) fail("Unreachable statements are outside the supported source subset.", node);
     if (node.type === "ReturnStatement") {
       if (!node.argument) fail("Every path must return a supported value.", node);
