@@ -241,25 +241,21 @@ function fixture() { let out = 0; const f = () => { out = 5; }; return out; }`;
 });
 
 for(const [label,src] of [
-  ['a record capture initialized after allocation',`// ensures result === 0
-function fixture() { const dormant = () => { const box = { f }; }; const f = () => 0; return 0; }`],
-  ['an array capture initialized after allocation',`// ensures result === 0
-function fixture() { const dormant = () => { const box = [f]; }; const f = () => 0; return 0; }`],
-  ['a second allocation of an already-called expression',`// ensures result === 0
-function fixture() {
-  let x; let slot;
-  const make = () => { slot = () => { const box = { x }; }; };
-  make(); slot(); x = () => 0; make();
-  return 0;
-}`],
-  ['a constructor in an unused callback',`// ensures result === 0
-function fixture() { const f = function () { const cb = (n) => new f(); }; return 0; }`]])
-  test(`dormant function storage or recursion through ${label} is unsupported`, async()=>{
+  ['a constructor in an unused callback',dormant('const f = function () { const cb = (n) => new f(); };')],
+  ['a non-thrown constructor',dormant('const d = new Date(0);')],
+  ['a destructuring declaration',dormant('const { a } = { a: 0 };')],
+  ['a destructuring assignment',dormant('let a = 0; [a] = [1];')]])
+  test(`an uninvoked owned body containing ${label} is unsupported`, async()=>{
     const r=await check(src);
     assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
   });
 
-test('the dormant pass leaves later query names unchanged', ()=>{
+test('an uninvoked body may still throw a literal Error', async()=>{
+  const r=await check(dormant('throw new Error("never");'));
+  assert.equal(r.outcomes[0].status,'verified',JSON.stringify(r.outcomes[0]));
+});
+
+test('an uninvoked body leaves later query names unchanged', ()=>{
   const src=(b)=>`// ensures result === 0
 function helper() { return 0; }
 

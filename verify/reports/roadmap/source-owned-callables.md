@@ -1,10 +1,10 @@
 # Source-owned local callables
 
 Status: **ISSUES**. The ordinary-source unit is implemented at `b7e82d1`.
-Unit acceptance, focused regressions, and the complete-report compatibility check
-pass. The broader final suite is not green. Independent root review and
-integration remain pending. This report makes no U, V, W, factory, or cleanup
-completion claim.
+Its admission was then tightened after independent review (see "Review
+fixes"). Unit acceptance, focused regressions, and the complete-report
+compatibility check pass. The broader final suite recorded below is not green.
+This report makes no U, V, W, factory, or cleanup completion claim.
 
 The prepared parent was exactly `776fa71e9f8c8c7f83f60ac6a864a53cbb0b56b2`.
 Baseline `32bd5b260aa116ca88642a1479bed8d3fc447f4b` is an ancestor, and `verify/`
@@ -131,7 +131,39 @@ stdout is retained. This separate pass does not replace the failed full-suite
 receipt.
 
 
+## Review fixes
+
+Independent review with gpt-6.2-sol found admission gaps but no false
+postcondition proof. The fixes are:
+
+- Named function expressions reject builtin and reserved names.
+- Comparing an owned function with an object or array is false, not invalid SMT.
+- A direct call of a non-owned arrow function fails closed and does not crash.
+- Every owned body is checked syntactically at allocation, even when no call
+  selects it. It must not contain `var`, loops, function declarations, nested
+  async, generator or parameterized functions, destructuring, or any `new`
+  except a thrown one.
+- Recursion is rejected before any call by a name-based graph. Every name in a
+  declaration pattern or on an assignment's left side, including field and
+  element targets, may hold any function in the assigned value. A call or
+  construction may invoke anything its callee or arguments may hold.
+
+A trial that compiled bodies no call selects was removed. It changed query
+names, crashed the final heap audit on dead-branch cells, lost false-branch
+payload sorts, and recompiled exponentially. This follows the README's rule
+for thrown values, which rejects excluded syntax on dead paths without
+modeling those paths. Here, too, dead bodies get syntax checks only.
+
 ## Explicit limits
+
+Restrictions that depend on payload sorts, and storing owned functions in
+fields, arrays, or callbacks, are checked only where a call compiles the body.
+A body that no call selects never runs, so it cannot affect a verdict. The
+syntax and recursion checks above still apply to it.
+
+The body of an unused pure callback is also unchecked. This predates this
+unit: `const cb = (n) => new Foo(); return 0;` verifies at `b5b801a`. It is a
+separate follow-up.
 
 This unit supports primitive local state and internal nonescaping callable cells.
 Payload sorts remain stable after the first non-undefined assignment. Incompatible

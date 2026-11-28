@@ -123,8 +123,15 @@ function ownedClosure(node, env, cx) {
   if (node.async || node.generator || node.params.length) fail("Owned local functions must be synchronous, non-generator and take zero arguments.", node);
   if (node.id) localName(node.id);
   // Bodies compile only when invoked, so excluded syntax is rejected here,
-  // at allocation, even when no call ever selects this body.
+  // at allocation, even when no call ever selects this body. Restrictions
+  // that depend on payload sorts apply where a call compiles the body; a
+  // body that no call selects never runs.
+  const thrown = new Set();
   walk(node.body, (n) => {
+    if (n.type === "ThrowStatement") thrown.add(n.argument);
+    if (n.type === "NewExpression" && !thrown.has(n)) fail("Unsupported NewExpression. Only pure, explicitly modeled data operations are accepted.", n);
+    if (n.type === "VariableDeclarator" && n.id.type !== "Identifier") localName(n.id);
+    if (n.type === "AssignmentExpression" && ["ObjectPattern", "ArrayPattern"].includes(n.left.type)) fail("Destructuring assignments are unsupported.", n.left);
     if (n.type === "VariableDeclaration" && n.kind === "var") fail("var hoisting with owned lexical cells is unsupported; use let or const.", n);
     if (n.type === "FunctionDeclaration") fail("Local function declarations in owned function bodies are unsupported.", n);
     if (LOOP_TYPES.has(n.type)) fail("Loops with owned lexical cells or functions require new induction and are unsupported.", n);
@@ -138,7 +145,6 @@ function ownedClosure(node, env, cx) {
   cx.unit.events.push({guard: cx.guard, safe: "true", assume: made.facts,
     label: {kind: "owned-function-alloc", span: {start: node.start, end: node.end}}});
   const target = {node, env: new Map(env), scope: cx.scope, ref: made.ref, guard: cx.guard};
-  (cx.unit.ownedSites ??= {allocated: []}).allocated.push({target, cx});
   return {sort: "function", kind: "owned", ref: made.ref, present: "true", targets: [target]};
 }
 
@@ -158,7 +164,20 @@ function applyOwned(f, node, env, cx) {
     // The preceding safety obligation establishes the sole target before
     // its body is usable. Multiple alternatives retain their selection paths.
     const path = f.targets.length === 1 ? cx.guard : and(cx.guard, f.present, selected(target));
-    ownedBody(target, path, before, cx, node, results);
+    const inner = new Map(target.env);
+    setHeap(inner, before);
+    if (target.node.id) inner.set(target.node.id.name, {declaration: target.node.id, kind: "self", value: SELF});
+    const scx = {...cx, scope: target.scope, guard: path, ownedCall: true, ownedCells: true,
+      ownedStack: [...(cx.ownedStack ?? []), target.node]};
+    if (target.node.body.type === "BlockStatement") {
+      varBindings(target.node.body, inner, scx);
+      const remaining = scopedStatements(target.node.body.body, [{path, env: inner}], results, scx);
+      for (const r of remaining) results.push({path: r.path, value: data.undef(), heap: getHeap(r.env, node)});
+    } else {
+      const value = expression(target.node.body, inner, scx);
+      if (value.sort === "function") fail("Function-valued returns are unsupported; owned functions cannot escape.", target.node.body);
+      results.push({path, value, heap: getHeap(inner, node)});
+    }
   }
   // Undefined is also the continuation placeholder for an unsafe call. Its
   // ordered callability check must be discharged before any later body facts.
@@ -169,56 +188,6 @@ function applyOwned(f, node, env, cx) {
   }
   setHeap(env, state);
   return value;
-}
-
-function ownedBody(target, path, before, cx, node, results) {
-  const inner = new Map(target.env);
-  setHeap(inner, before);
-  if (target.node.id) inner.set(target.node.id.name, {declaration: target.node.id, kind: "self", value: SELF});
-  const scx = {...cx, scope: target.scope, guard: path, ownedCall: true, ownedCells: true,
-    ownedStack: [...(cx.ownedStack ?? []), target.node]};
-  if (target.node.body.type === "BlockStatement") {
-    varBindings(target.node.body, inner, scx);
-    const remaining = scopedStatements(target.node.body.body, [{path, env: inner}], results, scx);
-    for (const r of remaining) results.push({path: r.path, value: data.undef(), heap: getHeap(r.env, node)});
-  } else {
-    const value = expression(target.node.body, inner, scx);
-    if (value.sort === "function") fail("Function-valued returns are unsupported; owned functions cannot escape.", target.node.body);
-    results.push({path, value, heap: getHeap(inner, node)});
-  }
-}
-
-// Every allocated owned body is also compiled from the entry's final state,
-// whether or not a call selects it, so the ordinary compiler rejects what it
-// would reject on a call made at the end. Payload sorts only grow, so the
-// final heap holds every capture's eventual value. Bodies allocated during
-// this pass use their enclosing body's end state. The pass runs in a discarded
-// unit with its own fresh names, under a rolled-back heap trial, so nothing
-// reaches the target's queries.
-function dormantOwnedBodies(unit, returns, node) {
-  const sites = unit.ownedSites;
-  if (!sites?.allocated.length) return;
-  let next = 0;
-  const trialUnit = {...unit, fresh: (tag) => `${tag}_dormant${next++}`, events: [], declarations: [], dependencies: new Set(),
-    replayGuards: [], probes: [], loops: [], functions: new Map(unit.functions), emittedFunctions: new Set(unit.emittedFunctions), pendingAxioms: []};
-  const transaction = heap.trial(trialUnit);
-  const joined = (results, state, at) => {
-    for (const r of results.slice().reverse()) state = heap.join(trialUnit, r.path, r.heap, state, at);
-    return state;
-  };
-  try {
-    const final = joined(returns.slice(0, -1), returns.at(-1).heap, node);
-    const queue = sites.allocated.map((site) => ({...site, state: final}));
-    while (queue.length) {
-      const {target, cx, state} = queue.shift();
-      const start = sites.allocated.length, results = [];
-      ownedBody(target, target.guard, state, {...cx, unit: trialUnit, checks: []}, target.node, results);
-      const end = joined(results, state, target.node);
-      for (const site of sites.allocated.slice(start)) queue.push({...site, state: end});
-    }
-  } finally {
-    transaction.rollback();
-  }
 }
 
 function writable(node, env, cx) {
@@ -1014,10 +983,12 @@ function walk(node, visit) {
 }
 
 // Owned bodies compile only when called, so recursion is rejected before any
-// call. Owned functions flow only through names: function fields, arrays,
-// callbacks and returns are unsupported. This over-approximates by name,
-// ignoring shadowing. A name may hold every function expression in any value
-// assigned to it, and every function that any name in that value may hold.
+// call, including in bodies no call selects. This over-approximates value flow
+// by name, ignoring shadowing. Every name in a declaration pattern or on an
+// assignment's left side (fields and elements included) may hold every
+// function expression in the assigned value, and every function that any
+// name in that value may hold. A call or construction may invoke anything
+// its callee or arguments may hold.
 function ownedRecursion(root) {
   const isFn = (n) => n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression";
   const fns = [], holds = new Map(), aliases = new Map();
@@ -1028,8 +999,9 @@ function ownedRecursion(root) {
   });
   walk(root, (n) => {
     if (isFn(n)) { fns.push(n); if (n.id) add(holds, n.id.name, n); }
-    if (n.type === "VariableDeclarator" && n.id.type === "Identifier" && n.init) assigned(n.id.name, n.init);
-    if (n.type === "AssignmentExpression" && strip(n.left).type === "Identifier") assigned(strip(n.left).name, n.right);
+    const targets = (pattern, value) => walk(pattern, (t) => { if (t.type === "Identifier") assigned(t.name, value); });
+    if (n.type === "VariableDeclarator" && n.init) targets(n.id, n.init);
+    if (n.type === "AssignmentExpression") targets(n.left, n.right);
   });
   const reach = (name, seen = new Set()) => {
     if (seen.has(name)) return new Set();
@@ -1042,7 +1014,7 @@ function ownedRecursion(root) {
     const out = new Set();
     walk(f.body, (n) => {
       if (n.type !== "CallExpression" && n.type !== "NewExpression") return;
-      walk(n.callee, (c) => {
+      for (const part of [n.callee, ...n.arguments]) walk(part, (c) => {
         if (isFn(c)) out.add(c);
         if (c.type === "Identifier") for (const g of reach(c.name)) out.add(g);
       });
@@ -1423,7 +1395,6 @@ function body(h, scope) {
       const value = expression(fn.body, bodyEnv, cx);
       returns.push({ path: "true", value, heap: bodyEnv.get(HEAP)?.value });
     }
-    if (ownedCells) dormantOwnedBodies(cx.unit ?? unit, returns, fn.body);
     if (ownedCells) heap.loopWrites(entryHeap, [], returns.map((r) => r.heap));
     if (returns.some((r) => r.value.sort === "function")) fail("Function-valued returns are unsupported.", fn.body);
     if (returns.some((r) => r.value.sort === "object" && !heap.isRef(r.value))) fail("Runtime records are returned by reference.", fn.body);
