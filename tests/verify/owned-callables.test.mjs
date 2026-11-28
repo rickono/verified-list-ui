@@ -255,7 +255,9 @@ for(const [label,body] of [
   ['a field that shares a function name','const f = () => g(); const g = () => 1; const box = { g: 0 }; box.g = f(); return box.g;'],
   ['an identity result assigned to captured state','let x = 0; const f = () => Math.abs(x); x = Object.is(f, f) ? 1 : 0; return f();'],
   ['an identity check of itself','const f = () => Object.is(f, f) ? 1 : 0; return f();'],
-  ['a strict-equality result assigned to captured state','let x = 0; const f = () => Math.abs(x); x = f === f ? 1 : 0; return f();']])
+  ['a strict-equality result assigned to captured state','let x = 0; const f = () => Math.abs(x); x = f === f ? 1 : 0; return f();'],
+  ['an Array.isArray check of itself','const f = () => Array.isArray(f) ? 0 : 1; return f();'],
+  ['a Number predicate result assigned to captured state','let x = false; const f = () => Number.isFinite(x) ? 0 : 1; x = Number.isNaN(f); return f();']])
   test(`${label} is not mistaken for recursion`, async()=>{
     const src=`// ensures result === 1
 function fixture() { ${body} }`;

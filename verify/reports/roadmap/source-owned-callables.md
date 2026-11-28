@@ -148,7 +148,8 @@ postcondition proof. The fixes are:
   any function the assigned value carries. Operator operands, conditional
   tests and property names carry nothing.
   A call or construction may invoke anything its callee or arguments may
-  carry, except `Object.is`, which neither invokes nor returns its arguments.
+  carry, except static calls on `Number`, `Math`, `Object` and `Array`. These
+  only read their arguments and return a boolean or number.
 - The graph assumes a call's result carries no function, because compiled code
   rejects function-valued returns. In a body that no call selects, recursion
   through a call result, such as `const f = (() => () => f())();`, is

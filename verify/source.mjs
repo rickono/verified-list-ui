@@ -991,14 +991,16 @@ function walk(node, visit) {
 // compiled code rejects function-valued returns, so this misses recursion
 // through call results only in bodies that never run. Operator operands,
 // conditional tests and property names carry nothing. A call or construction
-// may invoke anything its callee or arguments may carry, except Object.is.
+// may invoke anything its callee or arguments may carry, except a static
+// builtin call such as Object.is or Number.isFinite.
 function ownedRecursion(root) {
   const isFn = (n) => n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression";
   const fns = [], holds = new Map(), aliases = new Map();
   const add = (map, name, v) => { if (!map.has(name)) map.set(name, new Set()); map.get(name).add(v); };
-  // Object.is neither invokes nor returns its arguments, and Object is reserved.
-  const identity = (n) => n.type === "CallExpression" && n.callee.type === "MemberExpression" && !n.callee.computed
-    && n.callee.object.type === "Identifier" && n.callee.object.name === "Object" && n.callee.property.name === "is";
+  // Static calls on the reserved builtins go through data.builtin, whose
+  // supported calls only read their arguments and return a boolean or number.
+  const staticBuiltin = (n) => n.type === "CallExpression" && n.callee.type === "MemberExpression" && !n.callee.computed
+    && n.callee.object.type === "Identifier" && BUILTINS.has(n.callee.object.name);
   // Visits each function literal (without entering it) and name whose value
   // the expression may carry. Operators, tests and literals carry none;
   // unknown node types conservatively carry everything inside them.
@@ -1007,7 +1009,7 @@ function ownedRecursion(root) {
     if (!n || typeof n !== "object") return;
     if (Array.isArray(n)) return n.forEach((c) => refs(c, visit));
     if (isFn(n) || n.type === "Identifier") return visit(n);
-    if (NONE.has(n.type) || identity(n)) return;
+    if (NONE.has(n.type) || staticBuiltin(n)) return;
     if (n.type === "ConditionalExpression") return refs([n.consequent, n.alternate], visit);
     if (n.type === "SequenceExpression") return refs(n.expressions.at(-1), visit);
     if (n.type === "MemberExpression") return refs(n.object, visit);
@@ -1047,7 +1049,7 @@ function ownedRecursion(root) {
   const callees = new Map(fns.map((f) => {
     const out = new Set();
     walk(f.body, (n) => {
-      if (n.type !== "CallExpression" && n.type !== "NewExpression" || identity(n)) return;
+      if (n.type !== "CallExpression" && n.type !== "NewExpression" || staticBuiltin(n)) return;
       refs([n.callee, ...n.arguments], (c) => {
         if (isFn(c)) out.add(c);
         else for (const g of reach(c.name)) out.add(g);
