@@ -1,0 +1,243 @@
+{
+ "file": "s03-shallow.ts",
+ "sourceSha256": "08a9d75a3d82c887329aaa6bd088fa3b65e294490d4c924f51d09f3dbd0f47b0",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "executableSha256": "5180f45bb6b0457bc3ef4ab86f307f9e07a7492258adcc8136fbef18b2e4573d",
+ "assumptions": {
+  "numericDomain": "JavaScript binary64 (including NaN, infinities, signed zero and 2^53 identity collisions)",
+  "eventBound": null,
+  "scheduler": "JS run-to-completion; external actions with microtasks drained before the next environment action",
+  "entryCalls": "external only; no entry-to-entry or recursive calls; unboundedly repeated",
+  "activationPool": "unbounded multiset; distinct identities per invocation, unary pending invariants",
+  "initial": {
+   "x": "0"
+  },
+  "environment": [],
+  "entries": [
+   {
+    "entry": "inc",
+    "params": []
+   }
+  ],
+  "fairness": "none used by safety; settles eventually is recorded only",
+  "unsupported": [
+   "references",
+   "imports",
+   "handlers",
+   "cancellation",
+   "ordering/abort contracts",
+   "entry contracts",
+   "liveness",
+   "pairwise/uniqueness/count induction",
+   "nested awaits",
+   "entry-to-entry calls",
+   "unverified helpers"
+  ],
+  "sha256": "b749d6ec714163fe3a1f3614f71ae33bc0b717a1fb4598e8d5dd8d6a68ddc99b"
+ },
+ "unitsSha256": "aeb639549dd2c3200629c4d5a8a586b9b9d5dec11c9d332938687173d440cfa3",
+ "properties": [
+  {
+   "kind": "state",
+   "text": "x < 3",
+   "span": {
+    "start": 11,
+    "end": 25
+   }
+  }
+ ],
+ "units": [
+  {
+   "unit": "$init",
+   "kind": "init",
+   "span": {
+    "start": 11,
+    "end": 25
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    {
+     "roots": [],
+     "nodes": {}
+    }
+   ]
+  },
+  {
+   "unit": "inc$0",
+   "kind": "entry",
+   "span": {
+    "start": 50,
+    "end": 60
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "counterexample",
+   "witness": [
+    "0",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "x": [
+         "num",
+         "3fffffffffffffff"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "label": {
+    "kind": "ensures",
+    "span": {
+     "start": 11,
+     "end": 25
+    },
+    "abstract": false
+   }
+  }
+ ],
+ "status": "counterexample",
+ "confirmed": "strict native replay of the unchanged executable source",
+ "violated": {
+  "kind": "state",
+  "text": "x < 3",
+  "span": {
+   "start": 11,
+   "end": 25
+  }
+ },
+ "trace": {
+  "version": 1,
+  "sourceSha256": "08a9d75a3d82c887329aaa6bd088fa3b65e294490d4c924f51d09f3dbd0f47b0",
+  "executableSha256": "5180f45bb6b0457bc3ef4ab86f307f9e07a7492258adcc8136fbef18b2e4573d",
+  "assumptionsSha256": "b749d6ec714163fe3a1f3614f71ae33bc0b717a1fb4598e8d5dd8d6a68ddc99b",
+  "actions": [
+   {
+    "kind": "call",
+    "entry": "inc",
+    "args": []
+   },
+   {
+    "kind": "call",
+    "entry": "inc",
+    "args": []
+   },
+   {
+    "kind": "call",
+    "entry": "inc",
+    "args": []
+   }
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "action": {
+     "kind": "init"
+    },
+    "state": {
+     "x": {
+      "type": "number",
+      "bits": "0000000000000000"
+     }
+    }
+   },
+   {
+    "step": 1,
+    "action": {
+     "kind": "call",
+     "entry": "inc",
+     "args": []
+    },
+    "state": {
+     "x": {
+      "type": "number",
+      "bits": "3ff0000000000000"
+     }
+    }
+   },
+   {
+    "step": 2,
+    "action": {
+     "kind": "call",
+     "entry": "inc",
+     "args": []
+    },
+    "state": {
+     "x": {
+      "type": "number",
+      "bits": "4000000000000000"
+     }
+    }
+   },
+   {
+    "step": 3,
+    "action": {
+     "kind": "call",
+     "entry": "inc",
+     "args": []
+    },
+    "state": {
+     "x": {
+      "type": "number",
+      "bits": "4008000000000000"
+     }
+    }
+   }
+  ]
+ },
+ "searched": {
+  "maxDepth": 4,
+  "numbers": [
+   {
+    "type": "number",
+    "bits": "0000000000000000"
+   },
+   {
+    "type": "number",
+    "bits": "3ff0000000000000"
+   },
+   {
+    "type": "number",
+    "bits": "7ff8000000000000"
+   },
+   {
+    "type": "number",
+    "bits": "7ff0000000000000"
+   },
+   {
+    "type": "number",
+    "bits": "fff0000000000000"
+   },
+   {
+    "type": "number",
+    "bits": "8000000000000000"
+   },
+   {
+    "type": "number",
+    "bits": "3fffffffffffffff"
+   }
+  ],
+  "entryArguments": [
+   0,
+   1
+  ],
+  "maxExecutions": 5000,
+  "depth": 3,
+  "executions": 4
+ },
+ "abstract": [
+  "inc$0"
+ ]
+}

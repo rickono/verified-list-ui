@@ -1,0 +1,239 @@
+{
+ "file": "s05-stale-pending-safe.ts",
+ "sourceSha256": "89f86ff6a584a17546c86b289a313bc5b04e59f10beeb537fe9eed314438bf39",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "executableSha256": "0363477bcd8aef74814a095abad2057096017ef0e57787059e8800f1a94d029b",
+ "assumptions": {
+  "numericDomain": "JavaScript binary64 (including NaN, infinities, signed zero and 2^53 identity collisions)",
+  "eventBound": null,
+  "scheduler": "JS run-to-completion; external actions with microtasks drained before the next environment action",
+  "entryCalls": "external only; no entry-to-entry or recursive calls; unboundedly repeated",
+  "activationPool": "unbounded multiset; distinct identities per invocation, unary pending invariants",
+  "initial": {
+   "n": "0",
+   "ok": "true"
+  },
+  "environment": [
+   {
+    "op": "op",
+    "params": [],
+    "result": "number",
+    "resolves": [
+     "true"
+    ],
+    "rejects": "never-rejects",
+    "settles": "may-never-settle",
+    "settlementOrder": "any",
+    "settlementCount": "at most once per request",
+    "settlesUse": "not declared; no progress guarantee"
+   }
+  ],
+  "entries": [
+   {
+    "entry": "work",
+    "params": []
+   }
+  ],
+  "fairness": "none used by safety; settles eventually is recorded only",
+  "unsupported": [
+   "references",
+   "imports",
+   "handlers",
+   "cancellation",
+   "ordering/abort contracts",
+   "entry contracts",
+   "liveness",
+   "pairwise/uniqueness/count induction",
+   "nested awaits",
+   "entry-to-entry calls",
+   "unverified helpers"
+  ],
+  "sha256": "5879b3f4c8252cc0e2122b1c31c669844e41c01e6c484ecd3b5ffcb939d35310"
+ },
+ "unitsSha256": "e4b7f9f3a077260ab9c67d678d6ce68bbbc94f79fd3cb6b18530c2aba8abcdeb",
+ "properties": [
+  {
+   "kind": "state",
+   "text": "ok",
+   "span": {
+    "start": 99,
+    "end": 110
+   }
+  }
+ ],
+ "units": [
+  {
+   "unit": "$init",
+   "kind": "init",
+   "span": {
+    "start": 99,
+    "end": 110
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    {
+     "roots": [],
+     "nodes": {}
+    }
+   ]
+  },
+  {
+   "unit": "work$0",
+   "kind": "entry",
+   "span": {
+    "start": 144,
+    "end": 150
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "n": [
+         "num",
+         "0000000000000000"
+        ],
+        "ok": [
+         "bool",
+         "true"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "unit": "work$1",
+   "kind": "resume",
+   "span": {
+    "start": 188,
+    "end": 212
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    "0000000000000000",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "n": [
+         "num",
+         "3ff0000000000000"
+        ],
+        "ok": [
+         "bool",
+         "true"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "unit": "work$0$keeps$work$1",
+   "kind": "interference",
+   "span": {
+    "start": 144,
+    "end": 150
+   },
+   "keeps": {
+    "entry": "work",
+    "span": {
+     "start": 174,
+     "end": 185
+    }
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "n": [
+         "num",
+         "3ff0000000000000"
+        ],
+        "ok": [
+         "bool",
+         "true"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "unit": "work$1$keeps$work$1",
+   "kind": "interference",
+   "span": {
+    "start": 188,
+    "end": 212
+   },
+   "keeps": {
+    "entry": "work",
+    "span": {
+     "start": 174,
+     "end": 185
+    }
+   },
+   "scope": "abstract induction obligation; satisfiable is not an application counterexample",
+   "status": "verified",
+   "witness": [
+    "0",
+    "0000000000000000",
+    {
+     "roots": [
+      "0"
+     ],
+     "nodes": {
+      "0": {
+       "kind": "object",
+       "fields": {
+        "n": [
+         "num",
+         "3ff0000000000000"
+        ],
+        "ok": [
+         "bool",
+         "true"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "status": "verified",
+ "scope": "safety for arbitrary-length sequences and unboundedly many activations under the recorded assumptions"
+}

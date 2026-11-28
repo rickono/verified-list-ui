@@ -1,0 +1,20 @@
+{
+ "file": "c01-undef-write.ts",
+ "sourceSha256": "47ce9dbbbcb9190d37680f44ff2c4d3cf98dc5acef0d77a96a2dac4d4a3cef17",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "Storing undefined into required field x would change its shape.",
+ "span": {
+  "start": 66,
+  "end": 79
+ },
+ "line": 4,
+ "column": 23
+}

@@ -1,0 +1,20 @@
+{
+ "file": "c02-bool-write.ts",
+ "sourceSha256": "efdc77a6e7cc0d7fd483cd275201a98a4858d936cbd4461de89a19856bbbca51",
+ "trusted": [
+  "Acorn and Node type stripping",
+  "closed stateful frontend and AST binding rewrites",
+  "existing source body/expression/heap compiler",
+  "representative init/step/keeps induction",
+  "existing proof scheduler and Z3 binary64 backend",
+  "strict native JavaScript replay and timed process containment"
+ ],
+ "status": "unsupported",
+ "message": "Heap writes must preserve the field sort (number).",
+ "span": {
+  "start": 66,
+  "end": 74
+ },
+ "line": 4,
+ "column": 23
+}
