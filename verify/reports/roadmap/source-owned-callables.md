@@ -145,10 +145,14 @@ postcondition proof. The fixes are:
   except a thrown one.
 - Recursion is rejected before any call by a name-based graph. Each name bound
   by a declaration pattern, or at the root of an assignment target, may hold
-  any function the assigned value carries. A call's result carries no
-  function, because compiled code rejects function-valued returns. Property
-  names are not references. A call or construction may invoke anything its
-  callee or arguments may carry.
+  any function the assigned value carries. Operator operands, conditional
+  tests and property names carry nothing.
+  A call or construction may invoke anything its callee or arguments may
+  carry, except `Object.is`, which neither invokes nor returns its arguments.
+- The graph assumes a call's result carries no function, because compiled code
+  rejects function-valued returns. In a body that no call selects, recursion
+  through a call result, such as `const f = (() => () => f())();`, is
+  therefore not detected. That body never runs, so it cannot affect a verdict.
 
 A trial that compiled bodies no call selects was removed. It changed query
 names, crashed the final heap audit on dead-branch cells, lost false-branch

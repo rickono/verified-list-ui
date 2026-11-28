@@ -987,22 +987,33 @@ function walk(node, visit) {
 // by name, ignoring shadowing. Each name bound by a declaration pattern, or at
 // the root of an assignment target (so `box` in `box.next = f`), may hold every
 // function the assigned value may carry. A value carries the function literals
-// and names it references, but not a call's callee: compiled code rejects
-// function-valued returns. Property names are not references. A call or
-// construction may invoke anything its callee or arguments may carry.
+// and names in positions a function can flow through, but not a call's callee:
+// compiled code rejects function-valued returns, so this misses recursion
+// through call results only in bodies that never run. Operator operands,
+// conditional tests and property names carry nothing. A call or construction
+// may invoke anything its callee or arguments may carry, except Object.is.
 function ownedRecursion(root) {
   const isFn = (n) => n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression";
   const fns = [], holds = new Map(), aliases = new Map();
   const add = (map, name, v) => { if (!map.has(name)) map.set(name, new Set()); map.get(name).add(v); };
-  // Visits each function literal (without entering it) and referenced name.
-  const refs = (n, visit, callees = false) => {
+  // Object.is neither invokes nor returns its arguments, and Object is reserved.
+  const identity = (n) => n.type === "CallExpression" && n.callee.type === "MemberExpression" && !n.callee.computed
+    && n.callee.object.type === "Identifier" && n.callee.object.name === "Object" && n.callee.property.name === "is";
+  // Visits each function literal (without entering it) and name whose value
+  // the expression may carry. Operators, tests and literals carry none;
+  // unknown node types conservatively carry everything inside them.
+  const NONE = new Set(["Literal", "TemplateLiteral", "BinaryExpression", "UnaryExpression", "UpdateExpression", "ThisExpression"]);
+  const refs = (n, visit) => {
     if (!n || typeof n !== "object") return;
-    if (Array.isArray(n)) return n.forEach((c) => refs(c, visit, callees));
+    if (Array.isArray(n)) return n.forEach((c) => refs(c, visit));
     if (isFn(n) || n.type === "Identifier") return visit(n);
-    if (n.type === "MemberExpression") return refs(n.object, visit, callees), n.computed && refs(n.property, visit, callees);
-    if (n.type === "Property") return n.computed && refs(n.key, visit, callees), refs(n.value, visit, callees);
-    if ((n.type === "CallExpression" || n.type === "NewExpression") && !callees) return refs(n.arguments, visit);
-    for (const [key, v] of Object.entries(n)) if (key !== "start" && key !== "end" && v && typeof v === "object") refs(v, visit, callees);
+    if (NONE.has(n.type) || identity(n)) return;
+    if (n.type === "ConditionalExpression") return refs([n.consequent, n.alternate], visit);
+    if (n.type === "SequenceExpression") return refs(n.expressions.at(-1), visit);
+    if (n.type === "MemberExpression") return refs(n.object, visit);
+    if (n.type === "Property") return refs(n.value, visit);
+    if (n.type === "CallExpression" || n.type === "NewExpression") return refs(n.arguments, visit);
+    for (const [key, v] of Object.entries(n)) if (key !== "start" && key !== "end" && v && typeof v === "object") refs(v, visit);
   };
   const names = (p, out = []) => {
     if (p?.type === "Identifier") out.push(p.name);
@@ -1036,11 +1047,11 @@ function ownedRecursion(root) {
   const callees = new Map(fns.map((f) => {
     const out = new Set();
     walk(f.body, (n) => {
-      if (n.type !== "CallExpression" && n.type !== "NewExpression") return;
+      if (n.type !== "CallExpression" && n.type !== "NewExpression" || identity(n)) return;
       refs([n.callee, ...n.arguments], (c) => {
         if (isFn(c)) out.add(c);
         else for (const g of reach(c.name)) out.add(g);
-      }, true);
+      });
     });
     return [f, out];
   }));
