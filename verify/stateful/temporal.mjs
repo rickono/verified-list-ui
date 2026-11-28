@@ -66,7 +66,12 @@ export function completionPlan(machine, transitions) {
     const bound = !!c && c.entry === entry.name && c.segment === k && c.action === action
       && c.rankBefore === entry.segments.length - k && c.cutpoints === 0 && c.callees.length === 0 && c.identityFrame === true && identityFrame(a.unit.target);
     if (action !== "reject") add(`${name}:safety`, "safety-step", !!a.unit, { safetyUnit: name });
-    add(`${name}:totality`, "segment-totality", bound && c.checks[0]?.kind === "segment-totality", { unit: name });
+    const target = bound ? { ...a.unit.target, postconditions: c.checks.map((o) => o.smt),
+      obligations: c.checks.map(({ kind, span, exit }) => ({ kind, span, exit })) } : undefined;
+    const querySha256 = target && queryIdentity(target);
+    // Totality is check 0 of the segment query, so its row follows that query's result.
+    add(`${name}:totality`, "segment-totality", bound && c.checks[0]?.kind === "segment-totality",
+      { unit: name, ...(bound ? { check: 0, querySha256 } : {}) });
     const returns = [];
     if (action !== "reject") for (const s of entry.segments[k]) walk(s, (n) => { if (n.type === "ReturnStatement") returns.push(n); });
     const after = entry.awaits[k], before = entry.awaits[k - 1];
@@ -93,9 +98,6 @@ export function completionPlan(machine, transitions) {
     if (action === "call") add(`${name}:creation`, "creation", covered, { rule: "fresh invocation; positive birth ordinal; call executes first segment" });
     if (action === "reject" || !after) add(`${name}:deletion`, "deletion", covered, { rule: "only actor reaches terminal; other identities remain live" });
     if (bound) {
-      const target = { ...a.unit.target, postconditions: c.checks.map((o) => o.smt),
-        obligations: c.checks.map(({ kind, span, exit }) => ({ kind, span, exit })) };
-      const querySha256 = queryIdentity(target);
       targets.push({ unit: name, querySha256, target });
       for (const [i, e] of exits.entries()) {
         for (const [field, kind] of [["progress", "own-progress"], ["nonnegative", "rank-nonnegative"],
