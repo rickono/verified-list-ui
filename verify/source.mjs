@@ -984,24 +984,47 @@ function walk(node, visit) {
 
 // Owned bodies compile only when called, so recursion is rejected before any
 // call, including in bodies no call selects. This over-approximates value flow
-// by name, ignoring shadowing. Every name in a declaration pattern or on an
-// assignment's left side (fields and elements included) may hold every
-// function expression in the assigned value, and every function that any
-// name in that value may hold. A call or construction may invoke anything
-// its callee or arguments may hold.
+// by name, ignoring shadowing. Each name bound by a declaration pattern, or at
+// the root of an assignment target (so `box` in `box.next = f`), may hold every
+// function the assigned value may carry. A value carries the function literals
+// and names it references, but not a call's callee: compiled code rejects
+// function-valued returns. Property names are not references. A call or
+// construction may invoke anything its callee or arguments may carry.
 function ownedRecursion(root) {
   const isFn = (n) => n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression";
   const fns = [], holds = new Map(), aliases = new Map();
   const add = (map, name, v) => { if (!map.has(name)) map.set(name, new Set()); map.get(name).add(v); };
-  const assigned = (name, value) => walk(value, (n) => {
-    if (isFn(n)) add(holds, name, n);
-    if (n.type === "Identifier") add(aliases, name, n.name);
-  });
+  // Visits each function literal (without entering it) and referenced name.
+  const refs = (n, visit, callees = false) => {
+    if (!n || typeof n !== "object") return;
+    if (Array.isArray(n)) return n.forEach((c) => refs(c, visit, callees));
+    if (isFn(n) || n.type === "Identifier") return visit(n);
+    if (n.type === "MemberExpression") return refs(n.object, visit, callees), n.computed && refs(n.property, visit, callees);
+    if (n.type === "Property") return n.computed && refs(n.key, visit, callees), refs(n.value, visit, callees);
+    if ((n.type === "CallExpression" || n.type === "NewExpression") && !callees) return refs(n.arguments, visit);
+    for (const [key, v] of Object.entries(n)) if (key !== "start" && key !== "end" && v && typeof v === "object") refs(v, visit, callees);
+  };
+  const names = (p, out = []) => {
+    if (p?.type === "Identifier") out.push(p.name);
+    else if (p?.type === "MemberExpression") names(p.object, out);
+    else if (p?.type === "ArrayPattern") p.elements.forEach((e) => names(e, out));
+    else if (p?.type === "ObjectPattern") p.properties.forEach((q) => names(q.type === "RestElement" ? q.argument : q.value, out));
+    else if (p?.type === "AssignmentPattern") names(p.left, out);
+    else if (p?.type === "RestElement") names(p.argument, out);
+    else if (p?.type === "ParenthesizedExpression") names(p.expression, out);
+    return out;
+  };
+  const assigned = (pattern, value) => {
+    for (const name of names(pattern)) refs(value, (n) => {
+      if (isFn(n)) add(holds, name, n);
+      else add(aliases, name, n.name);
+    });
+  };
   walk(root, (n) => {
     if (isFn(n)) { fns.push(n); if (n.id) add(holds, n.id.name, n); }
-    const targets = (pattern, value) => walk(pattern, (t) => { if (t.type === "Identifier") assigned(t.name, value); });
-    if (n.type === "VariableDeclarator" && n.init) targets(n.id, n.init);
-    if (n.type === "AssignmentExpression") targets(n.left, n.right);
+    if (n.type === "VariableDeclarator" && n.init) assigned(n.id, n.init);
+    if (n.type === "AssignmentExpression") assigned(n.left, n.right);
+    if (n.type === "AssignmentPattern") assigned(n.left, n.right);
   });
   const reach = (name, seen = new Set()) => {
     if (seen.has(name)) return new Set();
@@ -1014,10 +1037,10 @@ function ownedRecursion(root) {
     const out = new Set();
     walk(f.body, (n) => {
       if (n.type !== "CallExpression" && n.type !== "NewExpression") return;
-      for (const part of [n.callee, ...n.arguments]) walk(part, (c) => {
+      refs([n.callee, ...n.arguments], (c) => {
         if (isFn(c)) out.add(c);
-        if (c.type === "Identifier") for (const g of reach(c.name)) out.add(g);
-      });
+        else for (const g of reach(c.name)) out.add(g);
+      }, true);
     });
     return [f, out];
   }));

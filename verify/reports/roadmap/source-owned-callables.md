@@ -143,10 +143,12 @@ postcondition proof. The fixes are:
   selects it. It must not contain `var`, loops, function declarations, nested
   async, generator or parameterized functions, destructuring, or any `new`
   except a thrown one.
-- Recursion is rejected before any call by a name-based graph. Every name in a
-  declaration pattern or on an assignment's left side, including field and
-  element targets, may hold any function in the assigned value. A call or
-  construction may invoke anything its callee or arguments may hold.
+- Recursion is rejected before any call by a name-based graph. Each name bound
+  by a declaration pattern, or at the root of an assignment target, may hold
+  any function the assigned value carries. A call's result carries no
+  function, because compiled code rejects function-valued returns. Property
+  names are not references. A call or construction may invoke anything its
+  callee or arguments may carry.
 
 A trial that compiled bodies no call selects was removed. It changed query
 names, crashed the final heap audit on dead-branch cells, lost false-branch

@@ -250,6 +250,17 @@ for(const [label,src] of [
     assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
   });
 
+for(const [label,body] of [
+  ['scalar feedback through a call result','let x = 0; const step = () => Math.abs(x) + 1; x = step(); return x;'],
+  ['a field that shares a function name','const f = () => g(); const g = () => 1; const box = { g: 0 }; box.g = f(); return box.g;']])
+  test(`${label} is not mistaken for recursion`, async()=>{
+    const src=`// ensures result === 1
+function fixture() { ${body} }`;
+    assert.equal(Function(`${src}; return fixture;`)()(),1);
+    const r=await check(src);
+    assert.equal(r.outcomes[0].status,'verified',JSON.stringify(r.outcomes[0]));
+  });
+
 test('an uninvoked body may still throw a literal Error', async()=>{
   const r=await check(dormant('throw new Error("never");'));
   assert.equal(r.outcomes[0].status,'verified',JSON.stringify(r.outcomes[0]));
