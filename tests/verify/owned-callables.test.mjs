@@ -189,3 +189,27 @@ test('an uninvoked named function expression that refers to itself is unsupporte
 function fixture() { const f = function g() { return g(); }; return 0; }`);
   assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
 });
+
+for(const [label,decl] of [['through its enclosing binding','const f = function g() { return f(); };'],
+  ['as an anonymous arrow','const f = () => f();'],['mutually through a let cell','let a; const b = () => a(); a = () => b();'],
+  ['through an alias','let a; const b = () => a(); const c = b; a = () => c();']])
+  test(`uninvoked owned recursion ${label} is unsupported`, async()=>{
+    const r=await check(`// ensures result === 0
+function fixture() { ${decl} return 0; }`);
+    assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+    assert.match(r.outcomes[0].message,/Recursive owned-function calls/);
+  });
+
+for(const [label,decl] of [['async arrow','const nested = async () => 0;'],['generator','const nested = function* () { yield 0; };'],
+  ['parameterized function expression','const nested = function (x) { return x; };']])
+  test(`an uninvoked owned body containing a nested ${label} is unsupported`, async()=>{
+    const r=await check(`// ensures result === 0
+function fixture() { const f = () => { ${decl} return 0; }; return 0; }`);
+    assert.equal(r.outcomes[0].status,'unsupported',JSON.stringify(r.outcomes[0]));
+  });
+
+test('a nonrecursive chain of owned calls still verifies', async()=>{
+  const r=await check(`// ensures result === 1
+function fixture() { let out = 0; const a = () => { out = 1; }; const b = () => a(); b(); return out; }`);
+  assert.equal(r.outcomes[0].status,'verified',JSON.stringify(r.outcomes[0]));
+});

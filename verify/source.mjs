@@ -128,6 +128,9 @@ function ownedClosure(node, env, cx) {
     if (n.type === "VariableDeclaration" && n.kind === "var") fail("var hoisting with owned lexical cells is unsupported; use let or const.", n);
     if (n.type === "FunctionDeclaration") fail("Local function declarations in owned function bodies are unsupported.", n);
     if (LOOP_TYPES.has(n.type)) fail("Loops with owned lexical cells or functions require new induction and are unsupported.", n);
+    if ((n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression") && (n.async || n.generator))
+      fail("Nested functions must be synchronous and non-generator.", n);
+    if (n.type === "FunctionExpression" && n.params.length) fail("Owned local functions must be synchronous, non-generator and take zero arguments.", n);
     if (node.id && n.type === "Identifier" && n.name === node.id.name) fail("Recursive owned-function calls are unsupported.", n);
   });
   const made = heap.freshIdentity(cx.unit, getHeap(env, node));
@@ -972,6 +975,53 @@ function walk(node, visit) {
   }
 }
 
+// Owned bodies compile only when called, so recursion is rejected before any
+// call. Owned functions flow only through names: function fields, arrays,
+// callbacks and returns are unsupported. This over-approximates by name,
+// ignoring shadowing. A name may hold every function expression in any value
+// assigned to it, and every function that any name in that value may hold.
+function ownedRecursion(root) {
+  const isFn = (n) => n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression";
+  const fns = [], holds = new Map(), aliases = new Map();
+  const add = (map, name, v) => { if (!map.has(name)) map.set(name, new Set()); map.get(name).add(v); };
+  const assigned = (name, value) => walk(value, (n) => {
+    if (isFn(n)) add(holds, name, n);
+    if (n.type === "Identifier") add(aliases, name, n.name);
+  });
+  walk(root, (n) => {
+    if (isFn(n)) { fns.push(n); if (n.id) add(holds, n.id.name, n); }
+    if (n.type === "VariableDeclarator" && n.id.type === "Identifier" && n.init) assigned(n.id.name, n.init);
+    if (n.type === "AssignmentExpression" && strip(n.left).type === "Identifier") assigned(strip(n.left).name, n.right);
+  });
+  const reach = (name, seen = new Set()) => {
+    if (seen.has(name)) return new Set();
+    seen.add(name);
+    const out = new Set(holds.get(name) ?? []);
+    for (const a of aliases.get(name) ?? []) for (const f of reach(a, seen)) out.add(f);
+    return out;
+  };
+  const callees = new Map(fns.map((f) => {
+    const out = new Set();
+    walk(f.body, (n) => {
+      if (n.type !== "CallExpression") return;
+      walk(n.callee, (c) => {
+        if (isFn(c)) out.add(c);
+        if (c.type === "Identifier") for (const g of reach(c.name)) out.add(g);
+      });
+    });
+    return [f, out];
+  }));
+  const state = new Map();
+  const visit = (f) => {
+    if (state.get(f) === "done") return;
+    if (state.get(f) === "open") fail("Recursive owned-function calls are unsupported.", f);
+    state.set(f, "open");
+    for (const g of callees.get(f) ?? []) visit(g);
+    state.set(f, "done");
+  };
+  fns.forEach((f) => visit(f));
+}
+
 // Syntactic over-approximation, including false-guarded and shadowed writes.
 function writtenNames(nodes) {
   const names = new Set();
@@ -1323,6 +1373,7 @@ function body(h, scope) {
     const returns = [];
     let ownedCells = false;
     walk(fn.body, (n) => { if (n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression" && n.params.length === 0) ownedCells = true; });
+    if (ownedCells) ownedRecursion(fn.body);
     const cx = { ...spec, ownedCells, contract: h.spec, phase: "body", checks: [], loops: h.loops, ...(h.control ? { control: h.control } : {}) };
     if (fn.body.type === "BlockStatement") {
       const bodyEnv = new Map(env);
