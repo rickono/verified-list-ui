@@ -170,11 +170,14 @@ is a symbolic `liveness-gap`; an impossible outcome domain leaves completion
 unknown. Finite replay never confirms an infinite failure, and `nativeConfirmed`
 is false for completion. An optional `// fairness resumptions weak` line is
 recorded as `requested` and adds no premise or check: the fixed C1 profile
-discharges weak resumption either way. That discharge needs each segment's
-totality check, which shares one solver query with the segment's progress and
-outcome checks. When any of them fails, weak resumption is reported `missing`
-and the goal's `reason` names the failed check. Loops, Promise adoption,
-global leads-to, exact counts and protocol completion remain unsupported. The [completion receipt](reports/roadmap/completion-ownership-integration.md)
+discharges weak resumption either way. That discharge needs every structural
+plan obligation and every segment query to be proved. Each segment's
+totality, progress, rank and outcome checks share one query, so when any of
+them fails, or safety does not verify first, weak resumption is reported
+`missing` alongside the cause. The goal's `reason` is then
+`safety-prerequisite`, `outcome-viability` or `completion-obligation`.
+Loops, Promise adoption, global leads-to, exact counts and protocol
+completion remain unsupported. The [completion receipt](reports/roadmap/completion-ownership-integration.md)
 records the source-bound compiler checks, trust, review limits and 535-test
 hosted validation.
 
